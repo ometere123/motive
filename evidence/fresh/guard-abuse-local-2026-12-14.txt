@@ -1,0 +1,41 @@
+expired: TX HASH:    YqotIZxP0p0ZJgd27TNqOVtN1ogq9Y2mH5kQBG3koFM=
+GAS USED:   1179525
+signer: TX HASH:    xFLRia9bLu5Fv4c3KaniDD3Qw9tm8mtjXgF+T6EF2pY=
+GAS USED:   1176808
+invalid: TX HASH:    9b/2nYwwk7A3+ZY+tcic9WkV2bZHjpYLyp3je8Q9RlY=
+GAS USED:   1328902
+negative: TX HASH:    SrPLJWforU1cy+xv71DdhVkQoVnrKXhIPwWidBrdqBw=
+GAS USED:   6044136
+attached: TX HASH:    KpaxXxyNjrEIhh3EhDDudaLGYuo3ePzYiWvmbX6jQ7A=
+GAS USED:   1785063
+intermediary: TX HASH:    kcMTPIaQ4Fs3jEEHFARmmJI3UHsDAusMQ3DgtCyMlaE=
+GAS USED:   2019258
+native-wrong-exact: TX HASH:    5775PuiUQY0l39ICwyj+V78b7Kq25Uo275sWICcmYGY=
+GAS USED:   6611048
+native-wrong-floor: TX HASH:    1lWqnxMtCIncjVAKf1pS+CTR+8kHj59h8sKBDbKpoaQ=
+GAS USED:   6611078
+native-ok-exact: TX HASH:    Kb7GtTxLSex08map0gej8CT3CBc3BWdrBsfzT9TtG7o=
+GAS USED:   6608043
+native-ok-floor: TX HASH:    amyUgo+rgoM3XDuSnQKPf2uBOwy9eTIT/1DvZW48vdc=
+GAS USED:   6608073
+allowance-wrong: TX HASH:    92RgAG2IdvLb6GrV5t1l4dIfs0Qtu+8gu48736lLDrc=
+GAS USED:   14144001
+allowance-ok: TX HASH:    UjGWmHFfl4IXaJw5iBYj5orS/A5r6wIL0LwmFAgALBw=
+GAS USED:   14140996
+overflow: TX HASH:    HCihQQtuxLBsg9v/s2abXka+aIEu9DLKjzC638vVv7c=
+GAS USED:   947559
+longarg: TX HASH:    GXkVw3fURUKiF1BUO+D9PS98HIbG2wCZ3tL4fRbXEl4=
+GAS USED:   1371436
+fail: TX HASH:    D6nqyOni3J1rghnzDnOSi9FLy5/gFjUJNHTA9FfYA5w=
+GAS USED:   17560792
+replay: rejected, balance unchanged
+success: TX HASH:    pQL9VMwPagDXhfU4nRZ5GZn2IECXipq7CRLhOn1kKhw=
+GAS USED:   17557787
+STORAGE FEE:    104300ugnot
+TOTAL TX COST:  129300ugnot
+PASS: local upstream WUGNOT deposit rollback and success, and expired deadline. Not public-chain execution.
+composition-fail: TX HASH:    bmErXZTGqR1XRjqioztkuu/645QhAEkJXxcGDFbsXqg=
+GAS USED:   28233871
+composition-success: TX HASH:    XaYUImUBCF8v2BfD1dO/2GygawjQRVPX56C7OyuR+uM=
+GAS USED:   28230866
+PASS: local WUGNOT and native transfer composition rolls back and commits as a single transaction.
