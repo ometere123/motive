@@ -40,12 +40,8 @@
   ],
   "sends": [
     {
-      "to": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
-      "maxUgnot": "2000000"
-    },
-    {
-      "to": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
-      "maxUgnot": "2000000"
+      "to": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+      "maxUgnot": "1500000"
     }
   ]
 }
