@@ -30,7 +30,7 @@ try {
   assert.equal(await page.getByText('Deposit',{exact:true}).count(),1);
   if(width===390 && theme==='light') {
     await page.getByRole('button',{name:'Discover realms'}).click();
-    await page.getByRole('button',{name:'gno.land/r/example/app'}).waitFor();
+    await page.getByRole('button',{name:/^app 1 package/}).waitFor();
     const manifest={schemaVersion:1,id:'test',version:1,name:'Fixture manifest',network:'onyx-1',realm:'gno.land/r/gnoland/wugnot',publisher:'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5',components:[{type:'text',text:'Preview text'},{type:'read',label:'View',readId:'realm-render'},{type:'action',label:'Deposit',adapterId:'deposit'}]};
     await page.locator('#manifest-file').setInputFiles({name:'manifest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(manifest))});
     await page.getByRole('heading',{name:'Fixture manifest'}).waitFor();
