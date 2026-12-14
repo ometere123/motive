@@ -5,8 +5,8 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | ID | Requirement | Fresh status | Evidence / next action |
 |---|---|---|---|
 | F01 | Pinned compatible Gno toolchain and endpoint versions | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| F02 | Local multi-message execution across two realms | PASS (local only) | evidence/fresh/native-local-2026-12-14.log (verify-local.sh, pinned gno 296f29a on dev chain). Onyx/public repeat: F04. |
-| F03 | Terminating final assertion fails | PASS (local only) | evidence/fresh/native-local-2026-12-14.log: final failure rolled back earlier mutation; corrected tx committed. Fee/sequence comparison not yet recorded. |
+| F02 | Local multi-message execution across two realms | PASS (local + onyx-1) | Multi-message across independent realms on Onyx: evidence/onyx/README.md (Dokimi+WUGNOT). |
+| F03 | Terminating final assertion fails | PASS (local + onyx-1) | Final assertion failure rolled back earlier mutations on Onyx (registry, native sends, Dokimi+WUGNOT); corrected txs committed. Fee: failing tx charged gas fee; sequences in receipts. |
 | F04 | Repeat F02/F03 on Onyx | PASS (onyx-1) | evidence/onyx/README.md: failing final assertion rolled back an earlier registry mutation (block 1862982), corrected tx committed. Commit recorded in git log. |
 | F05 | Read-only guard observes state changed in preceding message | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | F06 | Direct-user and intermediary caller context differentiated | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
@@ -40,7 +40,7 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | D13 | Manifest actions share host review and wallet | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D14 | Install/uninstall app and version | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D15 | Publisher wizard validates live contract | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| D16 | Publish independent integration without host redeploy | PARTIAL (onyx-1) | Independent account published a validated manifest on-chain without a host redeploy; host loading it live from the registry still to be shown. |
+| D16 | Publish independent integration without host redeploy | PASS (onyx-1) | Independent account published canonical v2; built host lists it live from the on-chain registry and reads it without redeploy: `node scripts/e2e-registry-live.mjs` (public network + local build), evidence/onyx/registry-app-live.png. |
 | D17 | Fork and deprecate | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D18 | Curation and provenance | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D19 | Open integration SDK | NOT RUN | Partial: @motive-gno/schema/@motive-gno/sdk published; create-app scaffold validates and prints the registry digest in a clean install. Loading a live published app is not demonstrated. |

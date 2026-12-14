@@ -1,0 +1,40 @@
+
+
+
+
+
+
+(3 uint64)
+
+
+
+
+
+
+
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   27883259
+HEIGHT:     1863176
+STORAGE DELTA:  8274 bytes
+STORAGE FEE:    827400ugnot
+TOTAL TX COST:  1827400ugnot
+EVENTS:     [{"type":"PlanLocked","attrs":[{"key":"id","value":"3"},{"key":"owner","value":"g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er"},{"key":"digest","value":"4c9a8d5a5bcb02c16c860dbcd36febc99e960da1e778cc1ad9b4c4530650e66b"}],"pkg_path":"gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1"},{"bytes_delta":6193,"fee_delta":{"denom":"ugnot","amount":619300},"pkg_path":"gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1"},{"from":"g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er","to":"g15vj5q08amlvyd0nx6zjgcvwq2d0gt9fcchrvum","coins":[{"denom":"ugnot","amount":100000}]},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/gnoland/wugnot.wugnot.0000000"},{"key":"from","value":""},{"key":"to","value":"g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er"},{"key":"value","value":"100000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"bytes_delta":2081,"fee_delta":{"denom":"ugnot","amount":208100},"pkg_path":"gno.land/r/gnoland/wugnot"}]
+INFO:       
+
+
+
+
+
+
+TX HASH:    O9/KVIuUGsMsMN86mANCJe6lWjfxRixG2gXU4d957yg=
+
+owner=g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er
+account=10078
+sequence=9
+balanceBefore=283858500
+balanceAfter=281931100
+spentUgnot=1927400
+sequenceAfter=10
+digest=5cc84e55d7ba9ed30df49fac091bb9f11efbe589537bd182092eb5384847428b

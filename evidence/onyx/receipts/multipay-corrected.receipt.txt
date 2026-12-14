@@ -1,0 +1,33 @@
+
+
+
+
+
+
+
+
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   21527326
+HEIGHT:     1863701
+EVENTS:     [{"from":"g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er","to":"g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr","coins":[{"denom":"ugnot","amount":150000}]},{"from":"g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er","to":"g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d","coins":[{"denom":"ugnot","amount":250000}]}]
+INFO:       
+
+
+
+
+
+
+TX HASH:    VII2XxbIglZPLwRTVtzEVFS7jhMLzGRRoyttRROS1Vg=
+
+owner=g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er
+account=10078
+sequence=11
+balanceBefore=281431100
+balanceAfter=280531100
+spentUgnot=900000
+sequenceAfter=12
+digest=ac95721a5685dd34a01180f74c4ba20207eeb88e79f8b77a83839b3a98dd0eae

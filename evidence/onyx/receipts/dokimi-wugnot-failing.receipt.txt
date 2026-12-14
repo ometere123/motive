@@ -1,0 +1,49 @@
+GAS WANTED: 50000000
+GAS USED:   27886284
+HEIGHT:     1863170
+EVENTS:     []
+INFO:       
+
+
+
+
+
+vm.version=v1.9.0-rc.2
+TX HASH:    AMm3nH+TT7alcRMGOYbSDba3RQX6hgcziRsN8caxAfE=
+--= Error =--
+Data: wugnot balance mismatch
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:true,log:,events:[]
+msg:1,success:true,log:,events:[]
+msg:2,success:true,log:,events:[]
+msg:3,success:true,log:,events:[]
+msg:4,success:true,log:,events:[]
+msg:5,success:true,log:,events:[]
+msg:6,success:false,log:--= Error =--
+Data: errors.FmtError{format:"wugnot balance mismatch", args:[]interface {}(nil)}
+Msg Traces:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103 - VM panic: wugnot balance mismatch
+Stacktrace:
+panic: wugnot balance mismatch
+AssertWugnotExact at gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1/outcomes.gno:40
+
+
+Stack Trace:
+    0  github.com/gnolang/gno/tm2/pkg/errors/errors.go:88
+    1  github.com/gnolang/gno/tm2/pkg/errors/errors.go:103
+    2  github.com/gnolang/gno/gno.land/pkg/sdk/vm/keeper.go:1602
+    3  github.com/gnolang/gno/gno.land/pkg/sdk/vm/keeper.go:1556
+    4  runtime/panic.go:783
+    5  github.com/gnolang/gno/gnovm/pkg/gnolang/machine.go:1896
+... 26 more lines elided,events:[]
+--= /Error =--
+
+
+owner=g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er
+account=10078
+sequence=8
+balanceBefore=284858500
+balanceAfter=283858500
+spentUgnot=1000000
+sequenceAfter=9
+digest=2e290d808845c639d90c6b6e14b415858b7ff2962922500f0d0f0d32014f336e

@@ -83,6 +83,49 @@
       "status": "committed",
       "hash": "dB5Vo2L4NqT2zT8ee7gIGW/kWkJGK5bubLR+yvvRaKA=",
       "spentUgnot": "1700000"
+    },
+    {
+      "digest": "83e0e15b4f451b79cd1cf689c9a55a04c4f261c85badd98bee88261fe33bccb7",
+      "account": "10078",
+      "sequence": "8",
+      "reservedUgnot": "3100000",
+      "status": "abandoned"
+    },
+    {
+      "digest": "2e290d808845c639d90c6b6e14b415858b7ff2962922500f0d0f0d32014f336e",
+      "account": "10078",
+      "sequence": "8",
+      "reservedUgnot": "3100000",
+      "status": "failed-charged",
+      "hash": "AMm3nH+TT7alcRMGOYbSDba3RQX6hgcziRsN8caxAfE=",
+      "spentUgnot": "1000000"
+    },
+    {
+      "digest": "5cc84e55d7ba9ed30df49fac091bb9f11efbe589537bd182092eb5384847428b",
+      "account": "10078",
+      "sequence": "9",
+      "reservedUgnot": "3100000",
+      "status": "committed",
+      "hash": "O9/KVIuUGsMsMN86mANCJe6lWjfxRixG2gXU4d957yg=",
+      "spentUgnot": "1927400"
+    },
+    {
+      "digest": "fc6c9a53ebc2a91c1b6bd05a5ae5cbf8cfda157d0f17f9aeb029865d97a33847",
+      "account": "10078",
+      "sequence": "10",
+      "reservedUgnot": "900000",
+      "status": "failed-charged",
+      "hash": "p9EUtnoOEf4Q1kxwHHMTU4biLOrp7ls0huG+v3Yb2tU=",
+      "spentUgnot": "500000"
+    },
+    {
+      "digest": "ac95721a5685dd34a01180f74c4ba20207eeb88e79f8b77a83839b3a98dd0eae",
+      "account": "10078",
+      "sequence": "11",
+      "reservedUgnot": "900000",
+      "status": "committed",
+      "hash": "VII2XxbIglZPLwRTVtzEVFS7jhMLzGRRoyttRROS1Vg=",
+      "spentUgnot": "900000"
     }
   ]
 }

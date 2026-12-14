@@ -60,4 +60,29 @@ describe('signer policy', () => {
     expect(await signedMatches({...t, msg: [...t.msg, ...t.msg], signatures: [{}]}, d.digest)).toBe(false);
     expect(await signedMatches({...t, signatures: []}, d.digest)).toBe(false);
   });
+
+  describe('funded WUGNOT deposit rules', () => {
+    const wug = 'gno.land/r/gnoland/wugnot';
+    const fp: Policy = {...policy, guardPkgs: [guard], allow: {sends: [], calls: [{pkg: guard, func: 'AssertDeadline'}, {pkg: guard, func: 'AssertWugnotExact'}, {pkg: wug, func: 'Deposit', maxSendUgnot: '2000000'}]}};
+    const c = (pkg: string, func: string, send = '', max_deposit = '') => ({'@type': '/vm.m_call', caller: owner, pkg_path: pkg, func, args: [], send, max_deposit});
+    const tx = (msg: unknown[]) => ({msg, fee: {gas_wanted: '30000000', gas_fee: '500000ugnot'}, memo: ''});
+    const good = () => [c(guard, 'AssertDeadline'), c(guard, 'AssertWugnotExact'), c(wug, 'Deposit', '1000000ugnot', '1000000ugnot'), c(guard, 'AssertWugnotExact')];
+    const run = (msg: unknown[], p = fp) => authorize(req({tx: tx(msg)}), p, newLedger(owner));
+    it('authorizes a guarded exact deposit', async () => { expect((await run(good())).ok).toBe(true); });
+    it('refuses amounts above the allowlisted maximum', async () => { const m = good(); m[2] = c(wug, 'Deposit', '2000001ugnot'); expect((await run(m)).ok).toBe(false); });
+    it('refuses funds on a call without maxSendUgnot', async () => { const m = good(); m[1] = c(guard, 'AssertWugnotExact', '1ugnot'); expect((await run(m)).ok).toBe(false); });
+    it('refuses a deposit without earlier guards', async () => { expect((await run(good().slice(2))).ok).toBe(false); expect((await run([good()[0], good()[2], good()[3]])).ok).toBe(false); });
+    it('refuses a deposit without a final guard', async () => { expect((await run(good().slice(0, 3))).ok).toBe(false); });
+    it('refuses two funded calls and non-ugnot funds', async () => { const m = good(); m.splice(3, 0, c(wug, 'Deposit', '1000ugnot')); expect((await run(m)).ok).toBe(false); const n = good(); n[2] = c(wug, 'Deposit', '5foo'); expect((await run(n)).ok).toBe(false); });
+    it('counts attached funds in the budget reservation', async () => { const d = await run(good()); expect(d.ok && d.reserveUgnot).toBe(String(500000 + 1000000 + 1000000)); });
+  });
+});
+describe('digest normalization', () => {
+  it('treats omitted, null and empty call args as the same signed content', async () => {
+    const m = (args?: string[] | null) => ({msg: [{'@type': '/vm.m_call', caller: owner, pkg_path: guard, func: 'AssertNativeExact', send: '', max_deposit: '', ...(args === undefined ? {} : {args})}], fee: pkgTx().fee, memo: ''});
+    const {txDigest} = await import('./policy.ts');
+    const a = await txDigest(m([]) as never), b = await txDigest(m() as never), c = await txDigest(m(null) as never);
+    expect(a).toBe(b); expect(a).toBe(c);
+    expect(await txDigest(m(['x']) as never)).not.toBe(a);
+  });
 });

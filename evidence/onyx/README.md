@@ -15,3 +15,11 @@ Reconciliation: balance delta of 3,261,200 ugnot not visible in per-tx receipts 
 - `receipts/payment-failing`: [MsgSend 2,000,000 -> demo, outcomes.AssertNativeAtLeast(demo, 9,000,000)] failed in block 1863009; demo balance stayed 0 (send reverted).
 - `receipts/payment-corrected`: same send with minimum 2,000,000 committed; demo balance is exactly 2,000,000 (not 4,000,000), proving the failed send was rolled back.
 - Independent publication: the demo key itself called `registry.Publish(app, wugnot-wrap-review, 1, digest, manifest)` at block 1863023 (tx MnpO32BH3tZP98/OzeZCre2IVsvH5DbrPdUEajEkTqk=) with `examples/apps/wugnot-wrap-review.onyx.json` (CLI-validated). No MOTIVE frontend redeploy was involved. Limitation: the host UI loading this entry live from the registry is not yet demonstrated.
+
+## Dokimi + WUGNOT composition, multi-recipient payment (onyx-1)
+- `receipts/dokimi-wugnot-failing`: 7 messages [AssertDeadline, dokimioutcomes.AssertCount, AssertWugnotExact(0), **Dokimi.Register** (independent app), **WUGNOT.Deposit 100,000 ugnot** (independent app), dokimioutcomes.AssertPlan, AssertWugnotExact(wrong final)]. Msgs 0-5 succeeded in the VM, the final guard panicked ("wugnot balance mismatch"), block 1863170, so both independent-app mutations were reverted.
+- `receipts/dokimi-wugnot-corrected`: same plan with the correct final amount committed. Read-back: `Dokimi.Count()` = 3 (one new experiment, owner = deployer) and `WUGNOT.BalanceOf(deployer)` = 100000 (one deposit, not two).
+- `receipts/multipay-failing` / `multipay-corrected`: two native sends (150,000 and 250,000 ugnot) to two isolated demo accounts guarded by exact before/after balances; the failing run (final guard off by 1) left both balances unchanged, the corrected run committed.
+- Signer policy now permits attached funds only for an allowlisted call with a maximum, preceded by a deadline guard and a WUGNOT baseline guard, followed by a final guard, one funded call per tx (`signer/policy.ts`, 20 tests).
+- GnoSwap: not offered. No verified liquidity, quote or allowance route on Onyx (INTEGRATIONS.md); it is not allowlisted.
+- Spend reconciliation: ledger entries sum to 19,468,900 ugnot and equal 300,000,000 funded minus the on-chain balance 280,531,100. Remaining under the 28,772,200 ceiling: 9,303,300 ugnot. Demo-account funding is counted once at send time.

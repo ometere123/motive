@@ -14,7 +14,10 @@
   "budgetUgnot": {
     "aggregateAuthorized": "30000000",
     "historicalObservedDebit": "1227800",
-    "remainingUpperBound": "28772200"
+    "remainingUpperBound": "28772200",
+    "spentSinceFundingUgnot": "19468900",
+    "remainingUgnotUnderCeiling": "9303300",
+    "note": "Chain debit = 300000000 funded minus on-chain balance. Demo-account funding (publisher, recipient) is counted once, when sent from the release wallet; fees paid by demo accounts come from that funding and are not counted again."
   },
   "historicalAddress": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
   "note": "This is a null deployment manifest, not an active signer or a verified release. Only public configuration belongs here.",

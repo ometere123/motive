@@ -12,14 +12,15 @@ export const CHAIN_ID = 'onyx-1';
 const coins = z.string().regex(/^(?:[1-9][0-9]{0,18}ugnot)?$/);
 const msg = z.discriminatedUnion('@type', [
   z.object({'@type': z.literal('/vm.m_addpkg'), creator: z.string(), package: z.object({name: z.string(), path: z.string(), files: z.array(z.object({name: z.string(), body: z.string()})).min(1).max(8), type: z.unknown().optional()}).passthrough(), send: coins, max_deposit: coins}).strict(),
-  z.object({'@type': z.literal('/vm.m_call'), caller: z.string(), pkg_path: z.string(), func: z.string(), args: z.array(z.string()).nullable(), send: coins, max_deposit: coins}).strict(),
+  z.object({'@type': z.literal('/vm.m_call'), caller: z.string(), pkg_path: z.string(), func: z.string(), args: z.array(z.string()).nullable().optional(), send: coins, max_deposit: coins}).strict(),
   z.object({'@type': z.literal('/bank.MsgSend'), from_address: z.string(), to_address: z.string(), amount: z.string().regex(/^[1-9][0-9]{0,18}ugnot$/)}).strict(),
 ]);
 export const txSchema = z.object({msg: z.array(msg).min(1).max(8), fee: z.object({gas_wanted: z.string().regex(/^[1-9][0-9]{0,15}$/), gas_fee: z.string().regex(/^[1-9][0-9]{0,18}ugnot$/)}).strict(), memo: z.string().max(256), signatures: z.null().optional()}).strict();
 export type Tx = z.infer<typeof txSchema>;
 
-export type Allow = {calls: ReadonlyArray<{pkg: string; func: string}>; sends: ReadonlyArray<{to: string; maxUgnot: string}>};
-export type Policy = {owner: string; remainingUgnot: bigint; allow: Allow; maxFeeUgnot: bigint};
+/** A call may attach funds only when its entry names maxSendUgnot; funded calls are additionally structurally constrained (see authorize). */
+export type Allow = {calls: ReadonlyArray<{pkg: string; func: string; maxSendUgnot?: string}>; sends: ReadonlyArray<{to: string; maxUgnot: string}>};
+export type Policy = {owner: string; guardPkgs?: ReadonlyArray<string>; remainingUgnot: bigint; allow: Allow; maxFeeUgnot: bigint};
 const ugnot = (c: string) => (c ? BigInt(c.slice(0, -5)) : 0n);
 
 export function worstCaseUgnot(tx: Tx): bigint {
@@ -27,7 +28,9 @@ export function worstCaseUgnot(tx: Tx): bigint {
   for (const m of tx.msg) t += m['@type'] === '/bank.MsgSend' ? ugnot(m.amount) : ugnot(m.send) + ugnot(m.max_deposit);
   return t;
 }
-export async function txDigest(tx: Tx) { const {signatures: _s, ...body} = tx; void _s; return sha256Hex(canonicalJson({chainId: CHAIN_ID, tx: body})); }
+/** gnokey omits empty args when signing; a missing, null or empty list means the same call, so digests normalize it. */
+const norm = (m: Tx['msg'][number]) => (m['@type'] === '/vm.m_call' ? {...m, args: m.args ?? []} : m);
+export async function txDigest(tx: Tx) { const {signatures: _s, ...b} = tx; void _s; const body = {...b, msg: b.msg.map(norm)}; return sha256Hex(canonicalJson({chainId: CHAIN_ID, tx: body})); }
 
 export type Ledger = {version: 1; owner: string; aggregateCeilingUgnot: string; entries: Array<{digest: string; account: string; sequence: string; reservedUgnot: string; status: 'pending' | 'committed' | 'failed-charged' | 'abandoned'; hash?: string; spentUgnot?: string}>};
 export const newLedger = (owner: string): Ledger => ({version: 1, owner, aggregateCeilingUgnot: budgetUgnot.remainingUpperBound, entries: []});
@@ -54,8 +57,18 @@ export async function authorize(req: Request, policy: Policy, ledger: Ledger): P
       if (m.creator !== policy.owner || !m.package.path.startsWith(ownerPrefix) || m.send) return no('Package creator, path or sent funds not allowed');
       if (/\.\.|\/\//.test(m.package.path)) return no('Unsafe package path');
     } else if (m['@type'] === '/vm.m_call') {
-      if (m.caller !== policy.owner || m.send) return no('Call caller or sent funds not allowed');
-      if (!policy.allow.calls.some(a => a.pkg === m.pkg_path && a.func === m.func)) return no(`Call ${m.pkg_path}.${m.func} is not allowlisted`);
+      if (m.caller !== policy.owner) return no('Call caller not allowed');
+      const entry = policy.allow.calls.find(a => a.pkg === m.pkg_path && a.func === m.func);
+      if (!entry) return no(`Call ${m.pkg_path}.${m.func} is not allowlisted`);
+      if (m.send) {
+        if (!entry.maxSendUgnot || !/^[1-9][0-9]{0,18}ugnot$/.test(m.send) || ugnot(m.send) > BigInt(entry.maxSendUgnot)) return no('Attached funds exceed the allowlisted amount for this call');
+        if (ugnot(m.max_deposit) > 2000000n) return no('Storage deposit cap for funded calls exceeded');
+        const i = tx.msg.indexOf(m), guards = policy.guardPkgs ?? [];
+        const isGuard = (x: (typeof tx.msg)[number], f: (n: string) => boolean) => x['@type'] === '/vm.m_call' && guards.includes(x.pkg_path) && f(x.func);
+        if (!tx.msg.slice(0, i).some(x => isGuard(x, n => n === 'AssertDeadline')) || !tx.msg.slice(0, i).some(x => isGuard(x, n => n.startsWith('AssertWugnot')))) return no('Funded call needs an earlier deadline guard and a WUGNOT baseline guard');
+        if (!isGuard(tx.msg[tx.msg.length - 1]!, n => n.startsWith('Assert')) || i === tx.msg.length - 1) return no('Funded call must be followed by a final guard assertion');
+        if (tx.msg.filter(x => x['@type'] === '/vm.m_call' && x.send).length > 1) return no('Only one funded call per transaction');
+      }
     } else {
       const a = policy.allow.sends.find(x => x.to === m.to_address);
       if (m.from_address !== policy.owner || !a || ugnot(m.amount) > BigInt(a.maxUgnot)) return no('Transfer recipient or amount not allowlisted');
