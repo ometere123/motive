@@ -1,0 +1,150 @@
+{
+ "startedAt": "2026-12-14T23:22:22.243Z",
+ "steps": [
+  {
+   "name": "Wallet connected to MOTIVE and on the expected account",
+   "ok": true,
+   "detail": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga"
+  },
+  {
+   "name": "Wallet network is Onyx (onyx-1)",
+   "ok": true,
+   "detail": "onyx-1"
+  },
+  {
+   "name": "Reviewed mixed-message transaction (calls + native send)",
+   "ok": true,
+   "detail": "7 messages"
+  },
+  {
+   "name": "Adena approval popup opened for the reviewed transaction",
+   "ok": true
+  },
+  {
+   "name": "MOTIVE button disabled while the wallet request is unresolved",
+   "ok": true
+  },
+  {
+   "name": "Rejection is reported without a transaction",
+   "ok": true,
+   "detail": "Connected · block 1865112  The wallet request was rejected or failed. Nothing was broadcast by MOTIVE. "
+  },
+  {
+   "name": "Second request opens a fresh approval popup",
+   "ok": true
+  },
+  {
+   "name": "Wallet returned a transaction hash",
+   "ok": true,
+   "detail": "e75dd387052be4797360f29cc20057cd0befe145e5faecc3e81c2e6d9e516af8"
+  },
+  {
+   "name": "Proof rejects an unrelated transaction hash",
+   "ok": true,
+   "detail": "Transaction not found by this node"
+  },
+  {
+   "name": "Node reports the wallet-submitted transaction as committed",
+   "ok": true
+  },
+  {
+   "name": "Signed messages and order equal the reviewed plan",
+   "ok": true,
+   "detail": "Signed messages, order and memo equal the plan you reviewed and sent to your wallet on this device; the wallet set a lower fee and gas limit than reviewed."
+  }
+ ],
+ "adenaRpc": "https://rpc.onyx.testnets.gno.land -> https://rpc.onyx.testnets.gno.land",
+ "afterApprove": "Account | Transaction Submitted | Your transaction has been successfully | submitted to the blockchain. | View on GnoScan | Close",
+ "hash": "e75dd387052be4797360f29cc20057cd0befe145e5faecc3e81c2e6d9e516af8",
+ "reconcile": "Found in block 1865115 at index 0; node reports success.\n\nCall outcomes/v1.AssertDeadline(g1ss30m4grvuhyg9jgsh7aqv…, 1865172)\n\nCall outcomes/v1.AssertWugnotExact(g1ss30m4grvuhyg9jgsh7aqv…, g1ss30m4grvuhyg9jgsh7aqv…, 1000)\n\nCall outcomes/v1.AssertNativeExact(g1ss30m4grvuhyg9jgsh7aqv…, g1ydyd7ypxlw8cu6wkwcjhrt…, 351000)\n\nCall gnoland/wugnot.Deposit() sending 1000ugnot\n\nSend 1000ugnot to g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d\n\nCall outcomes/v1.AssertNativeExact(g1ss30m4grvuhyg9jgsh7aqv…, g1ydyd7ypxlw8cu6wkwcjhrt…, 352000)\n\nCall outcomes/v1.AssertWugnotExact(g1ss30m4grvuhyg9jgsh7aqv…, g1ss30m4grvuhyg9jgsh7aqv…, 2000)\n\nFee 34040ugnot (gas limit 34039343), memo “”.\n\nSigned messages, order and memo equal the plan you reviewed and sent to your wallet on this device; the wallet set a lower fee and gas limit than reviewed.",
+ "reviewed": {
+  "msg": [
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+    "func": "AssertDeadline",
+    "args": [
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "1865172"
+    ],
+    "send": "",
+    "max_deposit": "1ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+    "func": "AssertWugnotExact",
+    "args": [
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "1000"
+    ],
+    "send": "",
+    "max_deposit": "1ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+    "func": "AssertNativeExact",
+    "args": [
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+     "351000"
+    ],
+    "send": "",
+    "max_deposit": "1ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/gnoland/wugnot",
+    "func": "Deposit",
+    "args": [],
+    "send": "1000ugnot",
+    "max_deposit": "1000000ugnot"
+   },
+   {
+    "@type": "/bank.MsgSend",
+    "from_address": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+    "amount": "1000ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+    "func": "AssertNativeExact",
+    "args": [
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+     "352000"
+    ],
+    "send": "",
+    "max_deposit": "1ugnot"
+   },
+   {
+    "@type": "/vm.m_call",
+    "caller": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+    "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+    "func": "AssertWugnotExact",
+    "args": [
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+     "2000"
+    ],
+    "send": "",
+    "max_deposit": "1ugnot"
+   }
+  ],
+  "fee": {
+   "gas_wanted": "50000000",
+   "gas_fee": "100000ugnot"
+  },
+  "memo": "",
+  "signatures": null
+ },
+ "approvalScreen": "Account | Approve Transaction | 127.0.0.1 | 1. AssertDeadline | realm | 1v/semoctuo/evitom/re6n...uy1g/r | send | arg1 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg2 | 2715681 | max_deposit | tongu1 | 2. AssertWugnotExact | realm | 1v/semoctuo/evitom/re6n...uy1g/r | send | arg1 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg2 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg3 | 0001 | max_deposit | tongu1 | 3. AssertNativeExact | realm | 1v/semoctuo/evitom/re6n...uy1g/r | send | arg1 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg2 | d4ddm0qv2t6w6d5strhjcwkw6uc8wlxpy7dydy1g | arg3 | 000153 | max_deposit | tongu1 | 4. Deposit | realm | tonguw/dnalong/r | send | tongu0001 | max_deposit | tongu0000001 | 5. Transfer | type | /bank.MsgSend | function | Transfer | 6. AssertNativeExact | realm | 1v/semoctuo/evitom/re6n...uy1g/r | send | arg1 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg2 | d4ddm0qv2t6w6d5strhjcwkw6uc8wlxpy7dydy1g | arg3 | 000253 | max_deposit | tongu1 | 7. AssertWugnotExact | realm | 1v/semoctuo/evitom/re6n...uy1g/r | send | arg1 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg2 | agr06g7s5tj3dje2vqa7hsgj9gyhuvrg4m03ss1g | arg3 | 0002 | max_deposit | tongu1 | Memo: | Storage Deposit | 0.000700 | GNOT | Network Fee | 0.03404 | GNOT | View Transaction Data | Cancel | Approve"
+}

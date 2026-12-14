@@ -31,10 +31,19 @@ export function decodeTransaction(base64:string):DecodedTx{
   return {pubKeyType:one(pf,1),pubKeyBase64:kb?btoa(String.fromCharCode(...kb)):''}});
  return {msg,fee:{gas_wanted:String(gw),gas_fee:one(feeF,2)},memo:one(t,4),signatures,unsupported};
 }
-/** Compare decoded on-chain bytes with the intended plan. Result only says the decoded fields equal; inclusion and signature validity remain node-reported. */
-export function verifyDecodedAgainstIntent(base64:string,intended:unknown,signer:string){
- let d:DecodedTx;try{d=decodeTransaction(base64)}catch(e){return {matches:false,reason:e instanceof Error?e.message:'Undecodable transaction',decoded:null}}
- if(d.unsupported.length)return {matches:false,reason:`Unsupported message type: ${d.unsupported[0]}`,decoded:d};
- const c=compareDecodedTransaction(intended,{msg:d.msg,fee:d.fee,memo:d.memo,signatures:d.signatures},signer);
- return {...c,decoded:d};
+export type FeeVerdict='exact'|'within-reviewed-maximum'|'exceeds-reviewed';
+/** Compare decoded on-chain bytes with the intended plan. Messages, order, signer and memo must match exactly. A wallet may re-estimate the fee, so with
+ *  feePolicy 'at-most' a fee and gas limit not above the reviewed ones is accepted and reported; anything higher fails. Inclusion and signature validity remain node-reported. */
+export function verifyDecodedAgainstIntent(base64:string,intended:unknown,signer:string,feePolicy:'exact'|'at-most'='exact'){
+ let d:DecodedTx;try{d=decodeTransaction(base64)}catch(e){return {matches:false,reason:e instanceof Error?e.message:'Undecodable transaction',decoded:null,fee:'exceeds-reviewed' as FeeVerdict}}
+ const want=(intended as {fee?:{gas_wanted?:string;gas_fee?:string}})?.fee;
+ const num=(x:unknown)=>{const m=/^([0-9]{1,19})(?:ugnot)?$/.exec(String(x??''));return m?BigInt(m[1]!):undefined};
+ const gf=num(d.fee.gas_fee),gw=num(d.fee.gas_wanted),wf=num(want?.gas_fee),ww=num(want?.gas_wanted);
+ let fee:FeeVerdict='exact';
+ if(d.fee.gas_fee!==want?.gas_fee||d.fee.gas_wanted!==want?.gas_wanted)fee=gf!==undefined&&gw!==undefined&&wf!==undefined&&ww!==undefined&&gf<=wf&&gw<=ww?'within-reviewed-maximum':'exceeds-reviewed';
+ if(d.unsupported.length)return {matches:false,reason:`Unsupported message type: ${d.unsupported[0]}`,decoded:d,fee};
+ const c=compareDecodedTransaction({...(intended as object),fee:d.fee},{msg:d.msg,fee:d.fee,memo:d.memo,signatures:d.signatures},signer);
+ if(!c.matches)return {...c,decoded:d,fee};
+ if(fee==='exceeds-reviewed'||(fee==='within-reviewed-maximum'&&feePolicy==='exact'))return {matches:false,reason:fee==='exceeds-reviewed'?'Fee or gas limit exceeds what was reviewed':'Fee differs from the reviewed fee',decoded:d,fee};
+ return {matches:true,reason:fee==='exact'?c.reason:'Messages, order and memo match; the wallet set a lower fee and gas limit than reviewed',decoded:d,fee};
 }

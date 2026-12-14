@@ -1,5 +1,5 @@
 import {useRef,useState} from 'react';
-import {observeTransaction,dokimiCount,decodeTransaction,verifyDecodedAgainstIntent,type DecodedTx,type Network} from '@motive-gno/sdk';
+import {observeTransaction,findTransactionHeight,dokimiCount,decodeTransaction,verifyDecodedAgainstIntent,type DecodedTx,type Network} from '@motive-gno/sdk';
 import evidence from './evidence/onyx.json';
 import {activeDeployment} from './deployment';
 type Item=(typeof evidence)['items'][number];
@@ -44,19 +44,30 @@ export function Proof({network}:{network:Network}){
  </section>
 }
 
-/** Reconcile any transaction a user submits by block height and hash. Unrelated hashes are rejected: the hash must hash-match bytes inside that block. */
+/** Reconcile a transaction by hash (height optional). If the hash matches a plan this device submitted, or the user pastes a saved review, the signed messages
+ *  are compared with it; otherwise only decoded contents and the node-reported result are shown. Unrelated hashes are rejected. */
 function Reconcile(){
- const [height,setHeight]=useState('');const [hash,setHash]=useState('');const [out,setOut]=useState<{ok:boolean;lines:string[]}|null>(null);const [busy,setBusy]=useState(false);
+ const [height,setHeight]=useState('');const [hash,setHash]=useState('');const [review,setReview]=useState('');const [out,setOut]=useState<{ok:boolean;lines:string[]}|null>(null);const [busy,setBusy]=useState(false);
  async function go(e:React.FormEvent){e.preventDefault();setBusy(true);setOut(null);
-  try{const r=await observeTransaction('onyx-1',height.trim(),hash.trim());const d=decodeTransaction(r.transactionBase64);
+  try{const h=hash.trim();const at=height.trim()||await findTransactionHeight('onyx-1',h);
+   const r=await observeTransaction('onyx-1',at,h);const d=decodeTransaction(r.transactionBase64);
    const known=evidence.items.find(i=>i.hash===r.hashBase64);
-   setOut({ok:true,lines:[`Found in block ${r.height} at index ${r.index}; node reports ${r.nodeReportedResult}.`,...d.msg.map(describe),`Fee ${d.fee.gas_fee}, memo “${d.memo}”.`,known?`This is MOTIVE evidence item “${known.title}”.`:'Not one of MOTIVE’s recorded transactions: only decoded contents and the node-reported result are shown, intent is unknown.']})}
+   let plan:{msg:unknown;fee:unknown;memo:unknown}|undefined,signer='',source='';
+   const hex=[...atob(r.hashBase64)].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+   try{const subs=JSON.parse(localStorage.getItem('motive.submissions')??'[]');const m=Array.isArray(subs)?subs.find((x:{hash?:string})=>x?.hash===hex||x?.hash===r.hashBase64):undefined;if(m){plan=m.tx;signer=m.signer;source='the plan you reviewed and sent to your wallet on this device'}}catch{/* none */}
+   if(!plan&&review.trim()){try{const j=JSON.parse(review);const t=j.tx??j;plan={msg:t.msg,fee:t.fee,memo:t.memo};signer=j.intent?.signer??t.msg?.[0]?.caller??t.msg?.[0]?.from_address??'';source='the saved review you pasted'}catch{throw new Error('The pasted review is not valid JSON')}}
+   const lines=[`Found in block ${r.height} at index ${r.index}; node reports ${r.nodeReportedResult}.`,...d.msg.map(describe),`Fee ${d.fee.gas_fee} (gas limit ${d.fee.gas_wanted}), memo “${d.memo}”.`];
+   let ok=true;
+   if(plan){const v=verifyDecodedAgainstIntent(r.transactionBase64,plan,signer,'at-most');ok=v.matches;lines.push(v.matches?`Signed messages, order and memo equal ${source}${v.fee==='within-reviewed-maximum'?'; the wallet set a lower fee and gas limit than reviewed':''}.`:`Does NOT match ${source}: ${v.reason}.`)}
+   else lines.push(known?`This is MOTIVE evidence item “${known.title}”.`:'No reviewed plan found for this hash on this device. Only decoded contents and the node-reported result are shown; intent is unknown.');
+   setOut({ok,lines})}
   catch(err){setOut({ok:false,lines:[err instanceof Error?err.message:'Check failed']})}
   setBusy(false)}
  return <form className="empty stack" onSubmit={e=>void go(e)} aria-label="Reconcile a transaction">
-  <strong>Reconcile your own transaction</strong><p>Enter the block height and transaction hash from your wallet receipt. A hash that does not appear in that block is rejected.</p>
-  <label>Block height<input inputMode="numeric" value={height} onChange={e=>setHeight(e.target.value)} required/></label>
+  <strong>Reconcile your own transaction</strong><p>Paste the transaction hash from your wallet. MOTIVE finds the block, decodes the signed messages and compares them with the plan you reviewed. A hash that is not in the block is rejected.</p>
   <label>Transaction hash<input value={hash} onChange={e=>setHash(e.target.value)} className="mono" required/></label>
+  <label>Block height (optional)<input inputMode="numeric" value={height} onChange={e=>setHeight(e.target.value)}/></label>
+  <label>Saved review JSON (optional, for a transaction sent from another device)<textarea rows={3} value={review} onChange={e=>setReview(e.target.value.slice(0,40000))} className="mono"/></label>
   <button className="secondary" disabled={busy}>{busy?'Checking…':'Reconcile'}</button>
   {out&&<div role="status" className={out.ok?'':'error'}>{out.lines.map((l,i)=><p key={i}>{l}</p>)}</div>}
  </form>

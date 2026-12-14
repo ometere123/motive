@@ -12,5 +12,5 @@ No first-of-its-kind claim is made. Other products were read from their public R
 - We did not run RealmFlow, so we do not claim it fails to offer atomic composition; we only state what sequential execution does, measured.
 
 ## What MOTIVE does not claim
-- No audit, no user adoption, no mainnet execution, no verified Adena wallet-signed transaction (see `evidence/fresh/adena-real-wallet-attempt.md`), no GnoSwap/DEX route.
+- No audit, no user adoption, no mainnet execution, no phone/mobile wallet run (desktop Adena is verified: `evidence/adena/README.md`), no GnoSwap/DEX route.
 - Atomic rollback is a property of Gno transactions; MOTIVE's contribution is the guard realms, the compiler that appends the final outcome check, and the review/proof tooling around it.

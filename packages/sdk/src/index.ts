@@ -10,7 +10,7 @@ export {compareDecodedTransaction, type ComparableTransaction} from './transacti
 export {composePlan, verifyPlanIntegrity, verifyAgainstPlan, planInputSchema, canonicalJson, sha256Hex, type ProtectedPlan, type PlanInput, type Verification, type Verdict} from './plan.ts';
 export {compileLocalWugnot, compileLocalWrapAndSend, compileLocalDokimiAndWugnot} from './local-recipe.ts';
 export {adena, signWithAdena, isPending, toAdenaRequest, encodeHandoff, decodeHandoff, type ReviewedTx, type SignOutcome, type Handoff} from './wallet.ts';
-export {decodeTransaction, verifyDecodedAgainstIntent, type DecodedTx} from './tx-decode.ts';
+export {decodeTransaction, verifyDecodedAgainstIntent, type DecodedTx, type FeeVerdict} from './tx-decode.ts';
 export {groupProjects, availabilityCounts, searchCatalogue, projectKey, type Project, type Counts, type Provenance, type Availability} from './catalogue.ts';
 export {parseMarkdown, safeHref, type Block, type Inline} from './markdown.ts';
 export {exportWorkspace, parseWorkspace, permissionsOf, workspaceSchema, type Workspace} from './workspace.ts';

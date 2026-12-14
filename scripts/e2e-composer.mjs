@@ -1,5 +1,5 @@
 // UI-behaviour test of the Composer authorization guard. The wallet here is a test double that records calls; this verifies MOTIVE's own
-// duplicate-request prevention and stale-review handling. It is NOT evidence of Adena wallet behaviour (see evidence/fresh/adena-real-wallet-attempt.md).
+// duplicate-request prevention and stale-review handling. It is NOT evidence of Adena wallet behaviour; scripts/e2e-adena.mjs is the real-wallet test (see evidence/adena/README.md).
 import {chromium} from 'playwright';
 const base=process.env.BASE??'http://127.0.0.1:4173';
 const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;

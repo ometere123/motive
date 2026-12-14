@@ -14,3 +14,13 @@ describe('decodeTransaction',()=>{
  });
  it('rejects garbage',()=>{expect(verifyDecodedAgainstIntent(btoa('\xff\xff\xff'),intended,signer).matches).toBe(false)});
 });
+describe('wallet fee re-estimation',()=>{
+ it('accepts a lower fee only under the at-most policy and never a higher one',()=>{
+  const lower={...intended,fee:{gas_wanted:'50000000',gas_fee:'1000000ugnot'}};
+  const r=verifyDecodedAgainstIntent(b64,lower,signer,'at-most');expect(r).toMatchObject({matches:true,fee:'within-reviewed-maximum'});
+  expect(verifyDecodedAgainstIntent(b64,lower,signer,'exact').matches).toBe(false);
+  const higher={...intended,fee:{gas_wanted:'1000000',gas_fee:'1000ugnot'}};
+  expect(verifyDecodedAgainstIntent(b64,higher,signer,'at-most')).toMatchObject({matches:false,fee:'exceeds-reviewed'});
+  expect(verifyDecodedAgainstIntent(b64,intended,signer,'at-most')).toMatchObject({matches:true,fee:'exact'});
+ });
+});

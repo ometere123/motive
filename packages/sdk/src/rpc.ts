@@ -181,3 +181,15 @@ export async function dokimiCount(fetcher:Fetcher=fetch){
   if(!count)throw Error('Unexpected Dokimi response');
   return count[1];
 }
+
+/** Locate a transaction by hash through the node's /tx endpoint (height only; the caller must still verify it with observeTransaction). */
+export async function findTransactionHeight(network:Network,hash:string,fetcher:Fetcher=fetch,timeoutMs=8000):Promise<string>{
+ let hex:string;
+ if(/^[0-9a-fA-F]{64}$/.test(hash))hex=hash.toLowerCase();
+ else if(/^[A-Za-z0-9+/]{43}=$/.test(hash))hex=[...atob(hash)].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
+ else throw new Error('Invalid transaction hash');
+ const raw=await readJson(`${endpoints[network]}/tx?hash=0x${hex}`,fetcher,AbortSignal.timeout(timeoutMs));
+ const r=z.object({result:z.object({height:z.string().regex(/^[1-9][0-9]{0,18}$/)})}).safeParse(raw);
+ if(!r.success)throw new Error('Transaction not found by this node');
+ return r.data.result.height;
+}

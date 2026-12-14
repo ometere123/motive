@@ -58,7 +58,8 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       setWalletMsg('Waiting for your wallet…');
       const r=await signWithAdena(review.tx as unknown as ReviewedTx,review.intent.signer);
       if(r.ok||!/interrupted|still unresolved/.test(r.reason)){try{localStorage.removeItem(PENDING)}catch{/* ok */}setPendingState('')}
-      setWalletMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Open Proof → Reconcile with the block height to verify the on-chain result; acceptance is not a verified outcome.`:r.reason);
+      if(r.ok&&r.hash){try{const k='motive.submissions';const old=JSON.parse(localStorage.getItem(k)??'[]');localStorage.setItem(k,JSON.stringify([{hash:r.hash,signer:review.intent.signer,tx:{msg:review.tx.msg,fee:review.tx.fee,memo:review.tx.memo},at:new Date().toISOString()},...(Array.isArray(old)?old:[])].slice(0,10)))}catch{/* storage optional */}}
+      setWalletMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Open Proof → Reconcile your transaction: paste the hash and MOTIVE finds the block, decodes the signed messages and compares them with this review. Acceptance is not a verified outcome.`:r.reason);
     }catch(e){setWalletMsg(e instanceof Error?e.message:'Review refresh failed; nothing was sent to your wallet.')}
     finally{setSigning(false)}
   }
