@@ -20,7 +20,7 @@ export type Tx = z.infer<typeof txSchema>;
 
 /** A call may attach funds only when its entry names maxSendUgnot; funded calls are additionally structurally constrained (see authorize). */
 export type Allow = {calls: ReadonlyArray<{pkg: string; func: string; maxSendUgnot?: string}>; sends: ReadonlyArray<{to: string; maxUgnot: string}>};
-export type Policy = {owner: string; guardPkgs?: ReadonlyArray<string>; remainingUgnot: bigint; allow: Allow; maxFeeUgnot: bigint};
+export type Policy = {owner: string; guardPkgs?: ReadonlyArray<string>; /** Freshly observed chain height; funded calls then need a deadline in (height, height+1000]. */ observedHeight?: bigint; /** Freshly observed WUGNOT balance of the owner; baseline guards must equal it. */ observedWugnot?: bigint; remainingUgnot: bigint; allow: Allow; maxFeeUgnot: bigint};
 const ugnot = (c: string) => (c ? BigInt(c.slice(0, -5)) : 0n);
 
 export function worstCaseUgnot(tx: Tx): bigint {
@@ -65,8 +65,21 @@ export async function authorize(req: Request, policy: Policy, ledger: Ledger): P
         if (ugnot(m.max_deposit) > 2000000n) return no('Storage deposit cap for funded calls exceeded');
         const i = tx.msg.indexOf(m), guards = policy.guardPkgs ?? [];
         const isGuard = (x: (typeof tx.msg)[number], f: (n: string) => boolean) => x['@type'] === '/vm.m_call' && guards.includes(x.pkg_path) && f(x.func);
-        if (!tx.msg.slice(0, i).some(x => isGuard(x, n => n === 'AssertDeadline')) || !tx.msg.slice(0, i).some(x => isGuard(x, n => n.startsWith('AssertWugnot')))) return no('Funded call needs an earlier deadline guard and a WUGNOT baseline guard');
-        if (!isGuard(tx.msg[tx.msg.length - 1]!, n => n.startsWith('Assert')) || i === tx.msg.length - 1) return no('Funded call must be followed by a final guard assertion');
+        // Exact structure: deadline guard -> WUGNOT baseline guard -> funded call -> ... -> final WUGNOT guard as the LAST message.
+        const call = (x: (typeof tx.msg)[number]) => (x['@type'] === '/vm.m_call' ? x : undefined);
+        const dl = tx.msg.slice(0, i).map(call).find(x => x && guards.includes(x.pkg_path) && x.func === 'AssertDeadline');
+        const base = tx.msg.slice(0, i).map(call).find(x => x && guards.includes(x.pkg_path) && x.func === 'AssertWugnotExact');
+        const last = call(tx.msg[tx.msg.length - 1]!);
+        if (!dl || !base) return no('Funded call needs an earlier deadline guard and a WUGNOT baseline guard');
+        if (!last || !guards.includes(last.pkg_path) || last.func !== 'AssertWugnotExact' || i === tx.msg.length - 1) return no('Funded call must be followed by a final WUGNOT guard as the last message');
+        const num = (v: string | undefined) => (v !== undefined && /^(0|[1-9][0-9]{0,18})$/.test(v) ? BigInt(v) : undefined);
+        const [dSigner, dHeight] = dl.args ?? [], [bSigner, bOwner, bExpected] = base.args ?? [], [fSigner, fOwner, fExpected] = last.args ?? [];
+        if (dSigner !== policy.owner || bSigner !== policy.owner || bOwner !== policy.owner || fSigner !== policy.owner || fOwner !== policy.owner) return no('Guards must name the release signer as both signer and owner');
+        const height = num(dHeight), b0 = num(bExpected), f0 = num(fExpected);
+        if (height === undefined || b0 === undefined || f0 === undefined) return no('Guard amounts or deadline are not canonical integers');
+        if (policy.observedHeight !== undefined && (height <= policy.observedHeight || height > policy.observedHeight + 1000n)) return no('Deadline is outside the allowed window');
+        if (f0 !== b0 + ugnot(m.send)) return no('Final WUGNOT balance must equal the observed baseline plus the attached amount');
+        if (policy.observedWugnot !== undefined && b0 !== policy.observedWugnot) return no('Baseline does not match the freshly observed WUGNOT balance');
         if (tx.msg.filter(x => x['@type'] === '/vm.m_call' && x.send).length > 1) return no('Only one funded call per transaction');
       }
     } else {

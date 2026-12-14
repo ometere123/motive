@@ -26,7 +26,10 @@ const account = acct.BaseAccount.account_number, sequence = acct.BaseAccount.seq
 const balBefore = BigInt(JSON.parse(await abci('bank/balances/' + owner, '')).replace('ugnot', ''));
 const tx = JSON.parse(readFileSync(txPath, 'utf8'));
 let ledger = loadLedger(ledgerPath, owner);
-const policy = {owner, guardPkgs: [`gno.land/r/${owner}/motive/outcomes/v1`, `gno.land/r/${owner}/motive/dokimioutcomes/v1`], remainingUgnot: balBefore, allow, maxFeeUgnot: 3000000n};
+const evalInt = async e => { try { const m = /\((\d+) u?int/.exec(await abci('vm/qeval', e)); return m ? BigInt(m[1]) : undefined; } catch { return undefined; } };
+const observedHeight = BigInt(status.result.sync_info.latest_block_height);
+const observedWugnot = await evalInt(`gno.land/r/gnoland/wugnot.BalanceOf("${owner}")`);
+const policy = {observedHeight, observedWugnot, owner, guardPkgs: [`gno.land/r/${owner}/motive/outcomes/v1`, `gno.land/r/${owner}/motive/dokimioutcomes/v1`], remainingUgnot: balBefore, allow, maxFeeUgnot: 3000000n};
 const d = await authorize({chainId: CHAIN_ID, account, sequence, signer: owner, tx}, policy, ledger);
 if (!d.ok) { console.error('POLICY REFUSED:', d.reason); process.exit(2); }
 ledger = reserve(ledger, d, account, sequence); saveLedger(ledgerPath, ledger);

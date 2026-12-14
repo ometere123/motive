@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run packages",
+    "test": "vitest run packages signer src",
     "typecheck": "tsc --noEmit",
     "dev": "vite --host 0.0.0.0",
     "build": "npm run build:packages && tsc --noEmit && vite build && node scripts/offline.mjs",
@@ -19,6 +19,7 @@
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "5.1.0",
+    "axe-core": "^4.10.2",
     "playwright": "1.56.1",
     "typescript": "5.9.3",
     "vite": "7.3.8",

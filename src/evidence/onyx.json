@@ -1,0 +1,126 @@
+{
+ "network": "onyx-1",
+ "items": [
+  {
+   "id": "deploy-outcomes",
+   "title": "Deploy outcomes guard",
+   "expected": "success",
+   "summary": "Package upload of the protected-outcome guard.",
+   "height": "1862949",
+   "hash": "Vwu1vVB5bI06ZZJkE9wFAs8gZr27++jO3U0caDVCe44=",
+   "sequence": "0",
+   "gasUsed": "5446878",
+   "spentUgnot": "2000000"
+  },
+  {
+   "id": "deploy-registry",
+   "title": "Deploy registry",
+   "expected": "success",
+   "summary": "Package upload of the app and recipe registry.",
+   "height": "1862953",
+   "hash": "DiO6rG6fUGpO1CjvXFG0fob5qmJk4FAAD1Lh5Ft9pBY=",
+   "sequence": "1",
+   "gasUsed": "8258609",
+   "spentUgnot": "2000000"
+  },
+  {
+   "id": "deploy-dokimioutcomes",
+   "title": "Deploy Dokimi guard",
+   "expected": "success",
+   "summary": "Package upload of the Dokimi outcome guard.",
+   "height": "1862955",
+   "hash": "IHLCcd1FoA3sq3a7bRS86Vk9slDMRwZOVb7J9krK9p8=",
+   "sequence": "2",
+   "gasUsed": "4030705",
+   "spentUgnot": "2000000"
+  },
+  {
+   "id": "rollback-failing",
+   "title": "Registry publish + failing deadline guard",
+   "expected": "failure",
+   "summary": "Publish was applied, then the final guard panicked and the whole transaction was reverted.",
+   "height": "1862982",
+   "hash": "aG3ilxFkREDIxhbDhpuflreXHfDNhNqURDrgkr8Arl8=",
+   "sequence": "3",
+   "gasUsed": "4129131",
+   "spentUgnot": "500000"
+  },
+  {
+   "id": "rollback-corrected",
+   "title": "Corrected: registry publish + passing guard",
+   "expected": "success",
+   "summary": "Same publish with a valid deadline committed; it only succeeds as version 1 because the failed attempt was reverted.",
+   "height": "1862989",
+   "hash": "cPfoL78Vc+APMbN9lpOLBk/rDxO2ulIQSRAobGWik+0=",
+   "sequence": "4",
+   "gasUsed": "4126186",
+   "spentUgnot": "680300"
+  },
+  {
+   "id": "payment-failing",
+   "title": "Native payment + failing balance guard",
+   "expected": "failure",
+   "summary": "A send followed by an impossible balance assertion; the send was reverted.",
+   "height": "1863009",
+   "hash": "cubn5LwiyLdBHI0AmoTpCwnkAyl822zfUsyawAu6Qhs=",
+   "sequence": "5",
+   "gasUsed": "6606595",
+   "spentUgnot": "500000"
+  },
+  {
+   "id": "payment-corrected",
+   "title": "Corrected native payment",
+   "expected": "success",
+   "summary": "Same send with the right assertion committed.",
+   "height": "1863013",
+   "hash": "t53GWDgL2VHLAUAkydGYvUYTG0kj2mG2Wt5tGI8CrKY=",
+   "sequence": "6",
+   "gasUsed": "6603570",
+   "spentUgnot": "2500000"
+  },
+  {
+   "id": "dokimi-wugnot-failing",
+   "title": "Dokimi + WUGNOT with wrong final guard",
+   "expected": "failure",
+   "summary": "Two independent apps (Dokimi Register, WUGNOT Deposit) mutated state, then the final guard failed and both were reverted.",
+   "height": "1863170",
+   "hash": "AMm3nH+TT7alcRMGOYbSDba3RQX6hgcziRsN8caxAfE=",
+   "sequence": "8",
+   "gasUsed": "27886284",
+   "spentUgnot": "1000000"
+  },
+  {
+   "id": "dokimi-wugnot-corrected",
+   "title": "Corrected Dokimi + WUGNOT composition",
+   "expected": "success",
+   "summary": "The corrected plan committed once: one experiment and one deposit.",
+   "height": "1863176",
+   "hash": "O9/KVIuUGsMsMN86mANCJe6lWjfxRixG2gXU4d957yg=",
+   "sequence": "9",
+   "gasUsed": "27883259",
+   "spentUgnot": "1927400"
+  },
+  {
+   "id": "multipay-failing",
+   "title": "Two-recipient payment, wrong final guard",
+   "expected": "failure",
+   "summary": "Two sends reverted by a failing final guard.",
+   "height": "1863697",
+   "hash": "p9EUtnoOEf4Q1kxwHHMTU4biLOrp7ls0huG+v3Yb2tU=",
+   "sequence": "10",
+   "gasUsed": "21530351",
+   "spentUgnot": "500000"
+  },
+  {
+   "id": "multipay-corrected",
+   "title": "Corrected two-recipient payment",
+   "expected": "success",
+   "summary": "Both sends committed with exact before/after balances.",
+   "height": "1863701",
+   "hash": "VII2XxbIglZPLwRTVtzEVFS7jhMLzGRRoyttRROS1Vg=",
+   "sequence": "11",
+   "gasUsed": "21527326",
+   "spentUgnot": "900000"
+  }
+ ]
+}

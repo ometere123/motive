@@ -63,18 +63,27 @@ describe('signer policy', () => {
 
   describe('funded WUGNOT deposit rules', () => {
     const wug = 'gno.land/r/gnoland/wugnot';
-    const fp: Policy = {...policy, guardPkgs: [guard], allow: {sends: [], calls: [{pkg: guard, func: 'AssertDeadline'}, {pkg: guard, func: 'AssertWugnotExact'}, {pkg: wug, func: 'Deposit', maxSendUgnot: '2000000'}]}};
-    const c = (pkg: string, func: string, send = '', max_deposit = '') => ({'@type': '/vm.m_call', caller: owner, pkg_path: pkg, func, args: [], send, max_deposit});
+    const fp: Policy = {...policy, guardPkgs: [guard], observedHeight: 1000n, observedWugnot: 0n, allow: {sends: [], calls: [{pkg: guard, func: 'AssertDeadline'}, {pkg: guard, func: 'AssertWugnotExact'}, {pkg: guard, func: 'AssertNativeExact'}, {pkg: wug, func: 'Deposit', maxSendUgnot: '2000000'}]}};
+    const c = (pkg: string, func: string, args: string[] = [], send = '', max_deposit = '') => ({'@type': '/vm.m_call', caller: owner, pkg_path: pkg, func, args, send, max_deposit});
     const tx = (msg: unknown[]) => ({msg, fee: {gas_wanted: '30000000', gas_fee: '500000ugnot'}, memo: ''});
-    const good = () => [c(guard, 'AssertDeadline'), c(guard, 'AssertWugnotExact'), c(wug, 'Deposit', '1000000ugnot', '1000000ugnot'), c(guard, 'AssertWugnotExact')];
+    const good = () => [c(guard, 'AssertDeadline', [owner, '1200']), c(guard, 'AssertWugnotExact', [owner, owner, '0']), c(wug, 'Deposit', [], '1000000ugnot', '1000000ugnot'), c(guard, 'AssertWugnotExact', [owner, owner, '1000000'])];
     const run = (msg: unknown[], p = fp) => authorize(req({tx: tx(msg)}), p, newLedger(owner));
-    it('authorizes a guarded exact deposit', async () => { expect((await run(good())).ok).toBe(true); });
-    it('refuses amounts above the allowlisted maximum', async () => { const m = good(); m[2] = c(wug, 'Deposit', '2000001ugnot'); expect((await run(m)).ok).toBe(false); });
-    it('refuses funds on a call without maxSendUgnot', async () => { const m = good(); m[1] = c(guard, 'AssertWugnotExact', '1ugnot'); expect((await run(m)).ok).toBe(false); });
-    it('refuses a deposit without earlier guards', async () => { expect((await run(good().slice(2))).ok).toBe(false); expect((await run([good()[0], good()[2], good()[3]])).ok).toBe(false); });
-    it('refuses a deposit without a final guard', async () => { expect((await run(good().slice(0, 3))).ok).toBe(false); });
-    it('refuses two funded calls and non-ugnot funds', async () => { const m = good(); m.splice(3, 0, c(wug, 'Deposit', '1000ugnot')); expect((await run(m)).ok).toBe(false); const n = good(); n[2] = c(wug, 'Deposit', '5foo'); expect((await run(n)).ok).toBe(false); });
-    it('counts attached funds in the budget reservation', async () => { const d = await run(good()); expect(d.ok && d.reserveUgnot).toBe(String(500000 + 1000000 + 1000000)); });
+    const bad = async (mut: (m: ReturnType<typeof good>) => unknown[] | void, p = fp) => { const m = good(); const r = mut(m) ?? m; return (await run(r as unknown[], p)).ok; };
+    it('authorizes a fully specified guarded deposit', async () => { expect((await run(good())).ok).toBe(true); });
+    it('refuses amounts above the allowlisted maximum', async () => { expect(await bad(m => { m[2] = c(wug, 'Deposit', [], '2000001ugnot'); })).toBe(false); });
+    it('refuses funds on a call without maxSendUgnot', async () => { expect(await bad(m => { m[1] = c(guard, 'AssertWugnotExact', [owner, owner, '0'], '1ugnot'); })).toBe(false); });
+    it('refuses a deposit without earlier guards or without the final guard', async () => { expect(await bad(m => m.slice(2))).toBe(false); expect(await bad(m => [m[0], m[2], m[3]])).toBe(false); expect(await bad(m => m.slice(0, 3))).toBe(false); });
+    it('refuses two funded calls and non-ugnot funds', async () => { expect(await bad(m => { m.splice(3, 0, c(wug, 'Deposit', [], '1000ugnot')); })).toBe(false); expect(await bad(m => { m[2] = c(wug, 'Deposit', [], '5foo'); })).toBe(false); });
+    it('counts attached funds in the budget reservation', async () => { const d = await run(good()); expect(d.ok && d.reserveUgnot).toBe('2500000'); });
+    // Adversarial: unrelated or insufficient assertions must not authorize a funded call.
+    it('refuses an unrelated final assertion (native balance instead of WUGNOT)', async () => { expect(await bad(m => { m[3] = c(guard, 'AssertNativeExact', [owner, owner, '1000000']); })).toBe(false); });
+    it('refuses a final guard that is not the last message', async () => { expect(await bad(m => { m.push(c(guard, 'AssertDeadline', [owner, '1200'])); })).toBe(false); });
+    it('refuses guards whose signer or owner is not the release signer', async () => { expect(await bad(m => { m[1] = c(guard, 'AssertWugnotExact', [other, owner, '0']); })).toBe(false); expect(await bad(m => { m[3] = c(guard, 'AssertWugnotExact', [owner, other, '1000000']); })).toBe(false); expect(await bad(m => { m[0] = c(guard, 'AssertDeadline', [other, '1200']); })).toBe(false); });
+    it('refuses a final balance that is not baseline plus the attached amount', async () => { expect(await bad(m => { m[3] = c(guard, 'AssertWugnotExact', [owner, owner, '2000000']); })).toBe(false); expect(await bad(m => { m[3] = c(guard, 'AssertWugnotExact', [owner, owner, '999999']); })).toBe(false); });
+    it('refuses a baseline that differs from the freshly observed balance', async () => { expect(await bad(m => { m[1] = c(guard, 'AssertWugnotExact', [owner, owner, '5']); m[3] = c(guard, 'AssertWugnotExact', [owner, owner, '1000005']); })).toBe(false); });
+    it('refuses deadlines in the past, too far ahead, or non-canonical', async () => { for (const h of ['1000', '999', '2001', '01200', '-5', '1e3']) expect(await bad(m => { m[0] = c(guard, 'AssertDeadline', [owner, h]); })).toBe(false); });
+    it('refuses guards from a package that is not a configured guard', async () => { expect(await bad(m => { m[3] = c('gno.land/r/evil/guard', 'AssertWugnotExact', [owner, owner, '1000000']); })).toBe(false); });
+    it('refuses missing or malformed assertion arguments', async () => { expect(await bad(m => { m[3] = c(guard, 'AssertWugnotExact', [owner, owner]); })).toBe(false); expect(await bad(m => { m[1] = c(guard, 'AssertWugnotExact', []); })).toBe(false); });
   });
 });
 describe('digest normalization', () => {
