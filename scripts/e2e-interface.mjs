@@ -21,4 +21,11 @@ const realm='gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes
  await p.getByRole('button',{name:'Weird'}).click();
  ok(await p.getByText('Unsupported signature. No call available.').count()===1,'Synthetic: unsupported parameter types show no call controls');
  ok(await p.locator('article form').count()===0,'Synthetic: no form is offered for the unsupported function');}
+{const p=await (await b.newContext()).newPage();let blocked=true;
+ await p.route(/rpc\.latest\.testnets\.gno\.land/,r=>blocked?r.abort('connectionreset'):r.continue());
+ await p.goto(base+'/apps');await p.fill('#realm',realm);await p.getByRole('button',{name:'Inspect realm'}).click();
+ await p.getByRole('alert').first().waitFor({timeout:30000});ok(true,'RPC interruption: Apps shows a readable error instead of stale or empty data ('+(await p.getByRole('alert').first().innerText()).slice(0,80)+')');
+ await p.goto(base+'/proof');await p.getByRole('button',{name:'Verify on Onyx'}).first().click();await p.waitForTimeout(3000);
+ ok((await p.locator('.proof-list > li [role=status]').first().innerText()).includes('Check unavailable'),'RPC interruption: Proof reports "Check unavailable" and never a verdict');
+ blocked=false;await p.getByRole('button',{name:'Verify on Onyx'}).first().click();await p.waitForFunction(()=>/✓/.test(document.querySelector('.proof-list > li [role=status]').textContent),null,{timeout:30000});ok(true,'RPC recovery: the same control succeeds once the node is reachable');}
 await b.close();process.exit(fail?1:0);
