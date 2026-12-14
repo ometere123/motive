@@ -16,7 +16,8 @@ const experiment=z.object({
 const transfer=z.object({recipient:address, amount:units}).strict();
 const intent=z.object({
   network:z.literal('onyx-1'), signer:address, wrap:units,experiment:experiment.optional(),
-  payment:transfer.optional(),team:z.array(transfer).min(1).max(3).optional(),reserve:units.optional()
+  payment:transfer.optional(),team:z.array(transfer).min(1).max(3).optional(),reserve:units.optional(),
+  order:z.array(z.enum(['register','wrap','send'])).min(1).max(3).refine(o=>new Set(o).size===o.length,'Each step may appear once').optional()
 }).strict();
 const state=z.object({height:units,count:z.string().regex(/^(0|[1-9][0-9]{0,8})$/).optional(),native:units,wrapped:units,recipientBalance:units.optional(),teamBalances:z.array(units).max(3).optional()}).strict();
 
@@ -79,7 +80,12 @@ export function compilePayment(input:unknown, snapshot:unknown, deployment:Deplo
   }
   const maxCost=maximum+(exp?2000000n:0n)+BigInt(before.length+after.length);
   if(maxCost+reserve>BigInt(observed.native))throw new Error('Insufficient funds for reserve and storage ceilings');
-  const tx={msg:[...before,...actions,...sends,...after],fee:{gas_wanted:team.length>1?'90000000':'50000000',gas_fee:fee+'ugnot'},memo:'',signatures:null};
+  // Step order is user-visible and user-controlled; guards are order-independent because they assert final balances.
+  const blocks:Record<'register'|'wrap'|'send',typeof actions>={register:exp?[actions[0]!]:[],wrap:[actions[actions.length-1]!],send:sends as unknown as typeof actions};
+  const present=(['register','wrap','send'] as const).filter(k=>blocks[k].length>0);
+  const order=plan.order??present;
+  if(order.length!==present.length||!present.every(k=>order.includes(k)))throw Error('Step order must list exactly the steps in this plan.');
+  const tx={msg:[...before,...order.flatMap(k=>blocks[k]),...after],fee:{gas_wanted:team.length>1?'90000000':'50000000',gas_fee:fee+'ugnot'},memo:'',signatures:null};
   return {intent:plan,observed,deadline,finalWrapped,maxCost:String(maxCost),tx};
 }
 

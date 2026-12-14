@@ -92,3 +92,16 @@ it('computes the registry digest from normalized manifest JSON',async()=>{
  expect(await manifestDigest(app)).toBe(await digest(JSON.stringify(app)));
  await expect(manifestDigest({...app,extra:1})).rejects.toThrow();
 });
+describe('Step ordering',()=>{
+ const kinds=(r:ReturnType<typeof compilePayment>)=>r.tx.msg.map(m=>'func' in m?m.func:'Send');
+ it('default order is wrap then send and an explicit reversed order swaps only the action block',()=>{
+  const a=compilePayment(intent,state,dep),b=compilePayment({...intent,order:['send','wrap']},state,dep);
+  const act=(r:typeof a)=>kinds(r).filter(x=>x==='Deposit'||x==='Send');
+  expect(act(a)).toEqual(['Deposit','Send']);expect(act(b)).toEqual(['Send','Deposit']);
+  expect(b.tx.msg.slice(0,3)).toEqual(a.tx.msg.slice(0,3));expect(b.tx.msg.slice(-2)).toEqual(a.tx.msg.slice(-2));
+  expect(compilePayment({...intent,order:['wrap','send']},state,dep).tx).toEqual(a.tx);
+ });
+ it('rejects orders that omit, repeat or invent steps',()=>{
+  for(const order of [['wrap'],['wrap','wrap','send'],['wrap','send','register'],['send','wrap','x']])expect(()=>compilePayment({...intent,order},state,dep)).toThrow();
+ });
+});

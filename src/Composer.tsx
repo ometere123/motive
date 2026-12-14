@@ -14,7 +14,7 @@ export function download(name:string, value:unknown){
 }
 
 const key='motive.onyx.payment';
-const blank={signer:'', wrap:'',recipient:'',amount:'',pay:false,reserve:'0',team:[] as {recipient:string,amount:string}[]};
+const blank={signer:'', wrap:'',recipient:'',amount:'',pay:false,reserve:'0',team:[] as {recipient:string,amount:string}[],order:[] as ('register'|'wrap'|'send')[]};
 function saved():typeof blank{
   const h=typeof location!=='undefined'?decodeHandoff(location.hash):undefined;
   if(h)return {...blank,signer:h.signer,wrap:h.wrap,pay:!!h.recipient,recipient:h.recipient??'',amount:h.amount??'',reserve:h.reserve??'0',team:h.team??[]};
@@ -22,7 +22,7 @@ function saved():typeof blank{
     const draft=JSON.parse(localStorage.getItem(key)??'null');
     if(draft && typeof draft.pay==='boolean' && ['signer','wrap','recipient','amount'].every(k=>typeof draft[k]==='string')){
       if(draft.reserve===undefined&&draft.team===undefined)return {...blank,...draft};
-      if(typeof draft.reserve==='string'&&Array.isArray(draft.team)&&draft.team.length<=3&&draft.team.every((v:typeof blank.team[number])=>v&&typeof v.recipient==='string'&&typeof v.amount==='string'))return draft as typeof blank;
+      if(typeof draft.reserve==='string'&&Array.isArray(draft.team)&&draft.team.length<=3&&draft.team.every((v:typeof blank.team[number])=>v&&typeof v.recipient==='string'&&typeof v.amount==='string'))return {...blank,...draft,order:[]} as typeof blank;
     }
   } catch { /* invalid local draft */ }
   return blank;
@@ -37,6 +37,11 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
   const [signing,setSigning]=useState(false);const [pending,setPendingState]=useState(()=>{try{return localStorage.getItem(PENDING)??''}catch{return ''}});
   const [walletMsg,setWalletMsg]=useState('');const [link,setLink]=useState('');
   if(network!=='onyx-1')return <section className="simple"><h1>Compose</h1><p>Switch to Onyx to review a payment. Mainnet guard activation is pending.</p></section>;
+  const present=([...(experiment?['register']:[]),'wrap',...(form.pay?['send']:[])]) as ('register'|'wrap'|'send')[];
+  const order=[...form.order.filter(k=>present.includes(k)),...present.filter(k=>!form.order.includes(k))];
+  const moved=order.join()!==present.join();
+  const move=(i:number,d:-1|1)=>{const o=[...order];const j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j]!,o[i]!];change({order:o})};
+  const stepName={register:'Register Dokimi experiment',wrap:'Wrap GNOT into WUGNOT',send:'Send native GNOT'} as const;
   const change=(edit:Partial<typeof blank>)=>{
     setForm({...form,...edit});
     setReview(undefined);
@@ -61,7 +66,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
     setBusy(true);setReview(undefined);notice('Checking balances and matching source files…');
     try {
       const {signer,wrap,pay,recipient,amount}=form;
-      setReview(await reviewPayment({network,signer,wrap,experiment:experiment?Object.fromEntries(fields):undefined,payment:pay?{recipient,amount}:undefined,team:pay&&form.team.length?form.team:undefined,reserve:pay?form.reserve:undefined},requireDeployment(network)));
+      setReview(await reviewPayment({network,signer,wrap,experiment:experiment?Object.fromEntries(fields):undefined,payment:pay?{recipient,amount}:undefined,team:pay&&form.team.length?form.team:undefined,reserve:pay?form.reserve:undefined,order:moved?order:undefined},requireDeployment(network)));
       notice('');
     } catch(e){ notice(e instanceof Error && e.name!=='ZodError'?e.message:'Check addresses and whole-number amounts.'); }
     finally { setBusy(false); }
@@ -98,6 +103,8 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
           <small>Up to four native payments. The exact wrap amount is separate. No exchange, allowance or swap.</small>
           </>}
         <button className="primary">Review outcome</button>
+        {present.length>1&&<div className="stack" role="group" aria-label="Step order"><strong>Step order</strong><small>Actions run top to bottom in one transaction. Guards before and after them do not change.</small>
+          <ol>{order.map((k,i)=><li key={k}>{stepName[k]} <button type="button" className="text-button" aria-label={`Move ${stepName[k]} up`} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className="text-button" aria-label={`Move ${stepName[k]} down`} disabled={i===order.length-1} onClick={()=>move(i,1)}>↓</button></li>)}</ol></div>}
         {!entry&&!experiment&&<button type="button" className="text-button" onClick={()=>{try{localStorage.setItem(key,JSON.stringify(form));notice('Draft saved on this device.')}catch{notice('Storage unavailable.')}}}>Save draft</button>}
         {!entry&&<button type="button" className="text-button" onClick={()=>{localStorage.removeItem(key);enable(false);change(blank)}}>Clear draft</button>}
       </fieldset>

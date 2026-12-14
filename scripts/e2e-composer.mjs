@@ -20,6 +20,14 @@ if(!stale){
  ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'In-flight marker persisted');
  await p.reload();ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'Marker survives a reload, so a later session warns before re-authorizing');
 }else ok(true,'Stale review was replaced and no wallet request was sent');
+{const r=await (await b.newContext()).newPage();await r.goto(base+'/compose');
+ await r.getByLabel('Signer address').fill(signer);await r.getByLabel(/Wrap amount/).fill('1000');await r.getByRole('button',{name:/Add native payment/}).click();
+ await r.getByLabel('Recipient address').fill('g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr');await r.getByLabel(/Send amount/).fill('1000');
+ ok(await r.getByRole('group',{name:'Step order'}).count()===1,'Step order control appears once two actions exist');
+ await r.getByRole('button',{name:'Move Send native GNOT up'}).click();
+ await r.getByRole('button',{name:/Review|Check/}).first().click();await r.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
+ const items=await r.locator('article ol li').allInnerTexts();const iSend=items.findIndex(t=>/^Send /.test(t)),iDep=items.findIndex(t=>/Deposit/.test(t));
+ ok(iSend>=0&&iDep>=0&&iSend<iDep,'Reviewed transaction lists the reordered Send before the Deposit');}
 const q=await (await b.newContext()).newPage();await q.goto(base+'/apps');await q.getByRole('button',{name:'Discover realms'}).click();await q.getByLabel(/Search projects/).waitFor({timeout:60000});
 const sum=await q.locator('small').filter({hasText:'packages grouped'}).first().innerText();const m=/(\d+) packages grouped into (\d+) projects/.exec(sum);
 ok(!!m&&Number(m[2])<Number(m[1]),'Catalogue groups packages into fewer projects (no package=app equation)');

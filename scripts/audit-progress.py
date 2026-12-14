@@ -47,7 +47,7 @@ A={
 'D19':('PARTIAL','@motive-gno packages exported and cleanly installable (evidence/fresh/npm-registry-clean-install-2026-12-14.log); registryPage/loadDeployment usable by an independent consumer; registry listing from an npm-installed CLI 0.2.0: evidence/fresh/cli-0.2.0-registry-from-npm.log'),
 'D20':('PARTIAL','Per-network counts of packages, projects, namespaces, verified-active and activation-unknown are shown on Apps; GPAS-pending/failed states are not distinguishable without a readable GPAS source'),
 'E01':('PARTIAL','Composer: wrap + up to 4 recipients + reserve; no approval-policy field'),
-'E02':('NOT RUN','Only recipient reordering exists; no general visual composer'),
+'E02':('PARTIAL','Visual step-order composer for the three supported actions (register, wrap, send) with keyboard-operable reordering; guards stay first/last and the reviewed tx reflects the order (onyx.test.ts, e2e-composer.mjs). Arbitrary realm-call composition and dependency graphs are not supported'),
 'E03':('PASS (unit)','plan.test.ts: deterministic plans, canonical JSON'),
 'E04':('PASS (unit)','onyx.test.ts exact balances above Number precision, overflow rejection'),
 'E05':('PARTIAL','Message-count and amount bounds tested; MsgRun semantics not supported/claimed'),
@@ -94,7 +94,7 @@ A={
 'R04':('PENDING (mainnet phase)','Mainnet prohibited until separate authorization'),
 'R05':('PENDING (mainnet phase)','Mainnet prohibited until separate authorization'),
 'R06':('PARTIAL','Repo, JUDGE.md, README exist; 3-minute video, screenshots set and final links outstanding'),
-'R07':('NOT RUN','Competitor comparison evidence not produced'),
+'R07':('PASS (bounded)','COMPETITIVE.md: Memba and RealmFlow described from public READMEs only (not run); sequential-vs-rollback measured on Onyx (evidence/fresh/baseline-comparison.md); no broad first claim'),
 'R08':('PARTIAL','Owner-dependent items: DoraHacks account submission, wallet/device testing, mainnet consent'),
 }
 lines=open('PROGRESS.md').read().split('\n');out=[];n=0
