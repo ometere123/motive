@@ -20,4 +20,9 @@ if(!stale){
  ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'In-flight marker persisted');
  await p.reload();ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'Marker survives a reload, so a later session warns before re-authorizing');
 }else ok(true,'Stale review was replaced and no wallet request was sent');
+const q=await (await b.newContext()).newPage();await q.goto(base+'/apps');await q.getByRole('button',{name:'Discover realms'}).click();await q.getByLabel(/Search projects/).waitFor({timeout:60000});
+const sum=await q.locator('small').filter({hasText:'packages grouped'}).first().innerText();const m=/(\d+) packages grouped into (\d+) projects/.exec(sum);
+ok(!!m&&Number(m[2])<Number(m[1]),'Catalogue groups packages into fewer projects (no package=app equation)');
+await q.getByLabel(/Search projects/).fill('wrap');ok(await q.getByText('Recipe · Wrap and pay').count()>0,'Search finds recipes and actions');
+await q.getByLabel(/Search projects/).fill('motive');ok((await q.locator('.catalog-list button').first().innerText()).includes('verified active'),'MOTIVE project labelled verified active with provenance');
 await b.close();process.exit(fail?1:0);
