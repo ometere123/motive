@@ -15,8 +15,8 @@
     "aggregateAuthorized": "30000000",
     "historicalObservedDebit": "1227800",
     "remainingUpperBound": "28772200",
-    "spentSinceFundingUgnot": "21168900",
-    "remainingUgnotUnderCeiling": "7603300",
+    "spentSinceFundingUgnot": "22268900",
+    "remainingUgnotUnderCeiling": "6503300",
     "note": "Chain debit = 300000000 funded minus on-chain balance. Demo-account funding (publisher, recipient) is counted once, when sent from the release wallet; fees paid by demo accounts come from that funding and are not counted again."
   },
   "historicalAddress": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",

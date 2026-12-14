@@ -69,7 +69,7 @@ A={
 'E21':('PARTIAL','CLI plan/verify/compare reproduce plan semantics offline and the npm-installed CLI reads the same Onyx registry entry (evidence/fresh/cli-0.2.0-registry-from-npm.log); independent public execution from SDK/CLI not recorded'),
 'E22':('PARTIAL','Proof/Activity fetch exact block by height+hash and compare node result; message decoding and rejection of unrelated hash tested only in unit tests'),
 'E23':('PARTIAL','Node-observation labels limit claims; separate pending/unknown/simulation states not all surfaced in UI'),
-'E24':('NOT RUN','Sequential-vs-atomic measured comparison not run (budget preserved)'),
+'E24':('PASS (onyx-1, single run)','Sequential baseline measured on Onyx: send committed and stayed after the later assertion failed; 2 txs / 1.1M ugnot vs atomic 1 tx / 0.5M, send reverted (evidence/fresh/baseline-comparison.md)'),
 'E25':('PARTIAL','Negative tests across plan, SDK, schema and policy; not mapped one-to-one to the listed cases'),
 'U01':('PARTIAL','Home/Apps/Proof/Activity browse without login with live data and error states; app receipt flow partial'),
 'U02':('PARTIAL','Address-only view labeled; signer mismatch refused in wallet adapter; balance hide toggle; network-change reset implemented, browser test absent'),

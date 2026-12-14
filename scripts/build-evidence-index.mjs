@@ -14,6 +14,8 @@ const meta={
  'dokimi-wugnot-corrected':['Corrected Dokimi + WUGNOT composition','success','The corrected plan committed once: one experiment and one deposit.'],
  'multipay-failing':['Two-recipient payment, wrong final guard','failure','Two sends reverted by a failing final guard.'],
  'multipay-corrected':['Corrected two-recipient payment','success','Both sends committed with exact before/after balances.'],
+ 'baseline-sequential-send':['Baseline: payment as its own transaction','success','E24 baseline. The same kind of send without an atomic guard; it committed on its own.'],
+ 'baseline-sequential-assert':['Baseline: balance assertion as a separate transaction','failure','E24 baseline. The assertion failed, but the earlier separate send stays committed: nothing was reverted.'],
 };
 const items=[];
 for(const f of readdirSync(dir).filter(x=>x.endsWith('.receipt.txt'))){

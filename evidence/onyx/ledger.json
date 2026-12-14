@@ -135,6 +135,24 @@
       "status": "committed",
       "hash": "TGvv6JYvGI9Fjc+o4HofpEDW66IxDj931UCa3FyWjeo=",
       "spentUgnot": "1700000"
+    },
+    {
+      "digest": "6194be0be982569bdd952ac821ae6bf8e94885166f3b9aa063092f45c71e86db",
+      "account": "10078",
+      "sequence": "13",
+      "reservedUgnot": "600000",
+      "status": "committed",
+      "hash": "ySEyyfnv9AX8pxu4d3+2ntaNhHM297MnM3ZWcfb+LSk=",
+      "spentUgnot": "600000"
+    },
+    {
+      "digest": "2825e1c7bfa3b29edb5167349552ce8311994d597038afa45a4cf0cbc458ac7d",
+      "account": "10078",
+      "sequence": "14",
+      "reservedUgnot": "500000",
+      "status": "failed-charged",
+      "hash": "1fVF2GyT1G2QvPS5LWxzNdrdzWptBbNNG6N8jIrc7rU=",
+      "spentUgnot": "500000"
     }
   ]
 }
