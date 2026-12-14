@@ -40,26 +40,9 @@ addpkg "$root/integration-sources/dokimi/r" gno.land/r/g1v9mz7rtgkvwkw90ey6496h5
 addpkg "$bundle/outcomes" "gno.land/r/$owner/motive/outcomes/v1" outcomes
 addr=$("$key" list -home "$tmp/keys" | sed -n '/localtest/s/.*addr: \(g1[^ ]*\).*/\1/p')
 query auth/accounts/"$addr" > "$tmp/before"
-python3 - "$tmp" "$root" "$bundle" "$addr" <<'BATCH'
-import sys,json,pathlib,hashlib
-tmp,root,bundle=map(pathlib.Path,sys.argv[1:4])
-raw=(root/'evidence/onyx-proposal/registry-and-dokimi.unsigned.json').read_bytes()
-assert hashlib.sha256(raw).hexdigest()=='4c4f8c5cf1d096a849dc595737e0b5c6f6b4f2f0b9da76789f0baf8c83da80be'
-tx=json.loads(raw)
-for msg,name in zip(tx['msg'],['registry','dokimi'],strict=True):
-    for f in msg['package']['files']:
-        assert f['body']==(bundle/name/f['name']).read_text()
-    msg['creator']=sys.argv[4]
-(tmp/'batch.json').write_text(json.dumps(tx))
-data=(tmp/'before').read_text()
-account=json.loads(data[data.index('{'):])['BaseAccount']
-(tmp/'numbers').write_text(account['account_number']+' '+account['sequence']+'\n')
-BATCH
-read -r number sequence < "$tmp/numbers"
-printf 'local-only-password\n' | "$key" sign -quiet -home "$tmp/keys" -insecure-password-stdin -tx-path "$tmp/batch.json" -chainid dev -account-number "$number" -account-sequence "$sequence" localtest
-"$key" broadcast -remote "127.0.0.1:$port" "$tmp/batch.json" > "$tmp/result"
-cat "$tmp/result"
-grep -q '^OK!' "$tmp/result"
+# Built from the address-specific bundle for this owner, never from an archived proposal.
+addpkg "$bundle/registry" "gno.land/r/$owner/motive/registry/v1" registry
+addpkg "$bundle/dokimi" "gno.land/r/$owner/motive/dokimioutcomes/v1" dokimioutcomes
 for package in registry dokimioutcomes; do
  query vm/qfuncs -data "gno.land/r/$owner/motive/$package/v1" > "$tmp/$package.interface"
 done
@@ -83,7 +66,7 @@ const a=JSON.parse(raw.slice(raw.indexOf('{'))).BaseAccount;
 const status=JSON.parse(readFileSync(tmp+'/status')).result;
 assert.equal(status.node_info.network,'dev');
 const experiment={title:'Navigation',hypothesis:'Fewer steps',metric:'Completion',control:'Classic',variant:'Short',direction:'increase',target:'5',sample:'100'};
-const payments={payment:{recipient:'g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p',amount:'17'},team:[{recipient:'g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx',amount:'23'},{recipient:'g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r',amount:'11'},{recipient:'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5',amount:'19'}],reserve:'10000'};
+const payments={payment:{recipient:'g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p',amount:'17'},team:[{recipient:'g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx',amount:'23'},{recipient:'g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r',amount:'11'},{recipient:'g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y',amount:'19'}],reserve:'10000'};
 const plan=compilePayment({network:'onyx-1',signer:a.address,wrap:'1000',...flow==='team'?payments:{experiment}},
  {height:status.sync_info.latest_block_height,native:a.coins.replace(/ugnot$/,''),...flow==='team'?{wrapped:'0',recipientBalance:'0',teamBalances:['0','0','0']}:{wrapped:'1000',count:'0'}},dep);
 writeFileSync(tmp+'/flow.json',JSON.stringify(plan.tx));
@@ -103,7 +86,8 @@ JS
    query auth/accounts/g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p | grep '"coins": "17ugnot"'
    query auth/accounts/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx | grep '"coins": "23ugnot"'
    query auth/accounts/g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r | grep '"coins": "11ugnot"'
-   query auth/accounts/"$owner" | grep '"coins": "19ugnot"'
+   # Historical address used only as an unfunded local recipient fixture.
+   query auth/accounts/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y | grep '"coins": "19ugnot"'
  else
    grep -q '(2000 int64)' "$tmp/wrapped"
    query vm/qeval -data 'gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1.Count()' | grep '(1 int)'
