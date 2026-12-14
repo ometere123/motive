@@ -10,4 +10,4 @@ cd my-app && npm install && npm run check
 
 Options: `--id` (lowercase, digits, hyphens), `--publisher` (checksummed `g1...` address), `--realm` (`gno.land/r/...`), `--name`, `--network onyx-1|gnoland-1`. Refuses non-empty directories; generated JSON is validated against the real schemas before anything is written. The scaffold contains no keys, wallet or deployment code. A manifest grants no authority: MOTIVE supplies wallet, recipients, fees and review.
 
-Node >= 20. MIT licensed.
+Node >= 20. MIT licensed. Author and maintainer: PAPITO.

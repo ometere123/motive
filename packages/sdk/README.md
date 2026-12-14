@@ -47,4 +47,4 @@ const deployment = loadDeployment(JSON.parse(canonicalJson), 'onyx-1'); // throw
 
 Also exported: everything from `@motive-gno/schema`, `interfaces`/`typedValue` (typed forms from `qfuncs`), `manifestDigest`, `compareDecodedTransaction`, and the Onyx payment review compiler.
 
-Node >= 20, ESM, TypeScript declarations included. MIT licensed.
+Node >= 20, ESM, TypeScript declarations included. MIT licensed. Author and maintainer: PAPITO.

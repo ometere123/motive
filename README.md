@@ -34,4 +34,4 @@ The acceptance ledger is [PROGRESS.md](PROGRESS.md) (91 IDs, evidence-linked, no
 ## Original release documents
 [CLAUDE.md](CLAUDE.md), [AUTONOMOUS_RELEASE.md](AUTONOMOUS_RELEASE.md), [SIGNING.md](SIGNING.md), [RELEASE_GATES.md](RELEASE_GATES.md), [SECURITY.md](SECURITY.md), [CONTRACT_REVIEW.md](CONTRACT_REVIEW.md), [DESIGN.md](DESIGN.md), [INTEGRATIONS.md](INTEGRATIONS.md), `specifications/`.
 
-License: MIT ([LICENSE](LICENSE)).
+Author and maintainer: PAPITO ([ometere123](https://github.com/ometere123)). License: MIT, Copyright (c) 2026 PAPITO ([LICENSE](LICENSE)); third-party dependencies keep their own licenses.

@@ -36,5 +36,9 @@
   "workspaces": [
     "packages/*"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "PAPITO",
+    "url": "https://github.com/ometere123"
+  }
 }

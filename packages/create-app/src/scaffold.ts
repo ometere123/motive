@@ -3,7 +3,7 @@ import {join, resolve} from 'node:path';
 import {isGnoAddress, isRealmPath, validateManifest, validateRecipe} from '@motive-gno/schema';
 
 export type ScaffoldOptions = {dir: string; id: string; name?: string; publisher: string; realm: string; network?: 'onyx-1' | 'gnoland-1'};
-export const SDK_RANGE = '^0.1.0';
+export const SDK_RANGE = '^0.1.1';
 
 /** Pure: returns file path -> contents. Validates every generated JSON file with the real schemas. */
 export function files(o: ScaffoldOptions): Record<string, string> {

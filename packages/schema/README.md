@@ -24,4 +24,4 @@ if (!result.success) console.error(result.error.issues);
 
 **Scope.** Validation checks structure only. A valid manifest is not a safety endorsement; publisher identity, source, adapters and on-chain state are verified elsewhere (see `@motive-gno/sdk`).
 
-Node >= 20, ESM, TypeScript declarations included. MIT licensed.
+Node >= 20, ESM, TypeScript declarations included. MIT licensed. Author and maintainer: PAPITO.

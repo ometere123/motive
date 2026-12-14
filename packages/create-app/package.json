@@ -1,20 +1,55 @@
 {
   "name": "@motive-gno/create-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scaffold an independent MOTIVE-compatible mini-app for Gno.land: validated manifest, recipe and digest check. Use with npm create @motive-gno/app.",
   "license": "MIT",
   "type": "module",
-  "bin": {"create-app": "./dist/bin.js"},
+  "bin": {
+    "create-app": "dist/bin.js"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": {".": {"types": "./dist/index.d.ts", "motive-source": "./src/index.ts", "default": "./dist/index.js"}, "./package.json": "./package.json"},
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": {"node": ">=20"},
-  "keywords": ["gno", "gnoland", "motive", "scaffold", "create"],
-  "repository": {"type": "git", "url": "git+https://github.com/ometere123/motive.git", "directory": "packages/create-app"},
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "motive-source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "gno",
+    "gnoland",
+    "motive",
+    "scaffold",
+    "create"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ometere123/motive.git",
+    "directory": "packages/create-app"
+  },
   "homepage": "https://github.com/ometere123/motive#readme",
   "bugs": "https://github.com/ometere123/motive/issues",
-  "publishConfig": {"access": "public"},
-  "scripts": {"build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/bin.js"},
-  "dependencies": {"@motive-gno/schema": "0.1.0"}
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/bin.js"
+  },
+  "dependencies": {
+    "@motive-gno/schema": "0.1.1"
+  },
+  "author": {
+    "name": "PAPITO",
+    "url": "https://github.com/ometere123"
+  }
 }
