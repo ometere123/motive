@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "owner": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+  "aggregateCeilingUgnot": "28772200",
+  "entries": [
+    {
+      "digest": "ee72c96b697f1130306b0167c9a0b10298177b5b9f7d5e396a9e87e74e09c0d8",
+      "account": "10078",
+      "sequence": "0",
+      "reservedUgnot": "8000000",
+      "status": "committed",
+      "hash": "Vwu1vVB5bI06ZZJkE9wFAs8gZr27++jO3U0caDVCe44=",
+      "spentUgnot": "2000000"
+    },
+    {
+      "digest": "82824cb64ee5e0be64d95ebba6b0c215f6302355d4b578c55406941e5f0e03f2",
+      "account": "10078",
+      "sequence": "1",
+      "reservedUgnot": "8000000",
+      "status": "committed",
+      "hash": "DiO6rG6fUGpO1CjvXFG0fob5qmJk4FAAD1Lh5Ft9pBY=",
+      "spentUgnot": "2000000"
+    },
+    {
+      "digest": "16bfe4bc2f8d750784e5a0d2c09e482b11fb0cdacb08af1ea6802f948c335f7d",
+      "account": "10078",
+      "sequence": "2",
+      "reservedUgnot": "8000000",
+      "status": "committed",
+      "hash": "IHLCcd1FoA3sq3a7bRS86Vk9slDMRwZOVb7J9krK9p8=",
+      "spentUgnot": "2000000"
+    }
+  ]
+}
