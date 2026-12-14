@@ -47,8 +47,10 @@ describe('motive CLI', () => {
     const a = write('a.json', tx);
     expect((await cli('compare-decoded', '--expected', a, '--actual', write('b.json', {...tx, signatures: []}), '--signer', signer)).code).toBe(0);
   });
-  it('keeps the deployment gate closed for the unconfigured release file', async () => {
-    const r = await cli('deployment', '--file', 'deployment/canonical.json', '--network', 'onyx-1');
-    expect(r.code).toBe(1); expect(r.err).toMatch(/No active deployment/);
+  it('accepts the shipped active Onyx deployment and refuses it for mainnet', async () => {
+    const ok = await cli('deployment', '--file', 'deployment/canonical.json', '--network', 'onyx-1');
+    expect(ok.code).toBe(0);
+    const main = await cli('deployment', '--file', 'deployment/canonical.json', '--network', 'gnoland-1');
+    expect(main.code).toBe(1);
   });
 });

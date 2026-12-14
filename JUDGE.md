@@ -1,0 +1,13 @@
+# Judge verification (Onyx testnet, onyx-1)
+Deployer: `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`. Evidence class for everything below: **public network (onyx-1)** unless stated. Mainnet: not deployed, not claimed.
+
+| Claim | Reproduce (read-only) | Expected |
+|---|---|---|
+| 3 packages deployed, source matches the repo | `node scripts/verify-onyx.mjs` | three `MATCH` lines |
+| GPAS passed | open https://gpas.onyx.testnets.gno.land/ and look up the three paths in `deployment/canonical.json` | `passed` |
+| Rollback of earlier mutations, then corrected success | read `evidence/onyx/README.md` and receipts; the failing txs show `msg:N,success:false` after earlier `success:true` | state unchanged after failure |
+| Independent publisher without host redeploy | `node scripts/e2e-registry-live.mjs` (after `npm run build` and `npx vite preview --port 4173`; set `CHROMIUM` to a Chromium binary) | app listed from registry, opened, read |
+| Dokimi + WUGNOT composition | README in evidence/onyx; query `Dokimi.Count()` and `WUGNOT.BalanceOf(deployer)` | 3 and 100000 |
+| Full local suite | `npm run verify` | PASS |
+
+Spend: see `deployment/canonical.json` budgetUgnot and `evidence/onyx/ledger.json` (reconciled to the chain). Not done / not claimed: GnoSwap swaps (no verified liquidity route), mainnet, DoraHacks submission, production Vercel URL (deploys held until 2026-12-15 00:00 UTC).

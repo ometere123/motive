@@ -26,8 +26,12 @@ describe('release gate fails closed',()=>{
   expect(loadDeployment({...active,network:'gnoland-1',mainnetAuthorized:true},'gnoland-1').network).toBe('gnoland-1');
   expect(BigInt(budgetUgnot.historicalObservedDebit)+BigInt(budgetUgnot.remainingUpperBound)).toBe(BigInt(budgetUgnot.aggregateAuthorized));
  });
- it('treats the shipped canonical.json as unconfigured',async()=>{
+ it('loads the shipped active canonical.json for onyx-1 only',async()=>{
   const {readFileSync}=await import('node:fs');
-  expect(()=>loadDeployment(JSON.parse(readFileSync('deployment/canonical.json','utf8')),'onyx-1')).toThrow('No active deployment');
+  const cfg=JSON.parse(readFileSync('deployment/canonical.json','utf8'));
+  const d=loadDeployment(cfg,'onyx-1');
+  expect(d.owner).toBe('g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er');expect(d.owner).not.toBe(historicalAddress);
+  expect(Object.keys(d.sourceDigests).sort()).toEqual(['dokimiOutcomes','outcomes','registry']);
+  expect(()=>loadDeployment(cfg,'gnoland-1')).toThrow();
  });
 });
