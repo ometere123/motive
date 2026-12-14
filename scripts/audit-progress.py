@@ -42,7 +42,7 @@ A={
 'D14':('PARTIAL','Install/remove implemented on-device (ManifestPreview); browser test not written'),
 'D15':('PARTIAL','Studio checks registry source digest, realm render and adapter allowlist; no invalid-input matrix'),
 'D16':('PASS (onyx-1)','Second account published; built host lists and reads it live: `node scripts/e2e-registry-live.mjs`'),
-'D17':('PARTIAL','Fork and deprecate proven locally (verify-registry-local.sh); not executed on Onyx (budget); no host UI for history'),
+'D17':('PARTIAL','Version history incl. deprecated rows and fork provenance shown live from Onyx; unsigned Fork/Deprecate exports built and verified in browser (registry.test.ts, e2e-registry-live.mjs); fork/deprecate proven on a local chain, not executed on Onyx (budget)'),
 'D18':('PARTIAL','Registry entries labeled as registry publisher; no verified/reviewed tiers implemented'),
 'D19':('PARTIAL','@motive-gno packages exported and cleanly installable (evidence/fresh/npm-registry-clean-install-2026-12-14.log); registryPage/loadDeployment usable by an independent consumer; registry listing from an npm-installed CLI 0.2.0: evidence/fresh/cli-0.2.0-registry-from-npm.log'),
 'D20':('PARTIAL','Per-network counts of packages, projects, namespaces, verified-active and activation-unknown are shown on Apps; GPAS-pending/failed states are not distinguishable without a readable GPAS source'),

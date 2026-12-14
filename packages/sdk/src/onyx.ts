@@ -81,7 +81,7 @@ export function compilePayment(input:unknown, snapshot:unknown, deployment:Deplo
   const maxCost=maximum+(exp?2000000n:0n)+BigInt(before.length+after.length);
   if(maxCost+reserve>BigInt(observed.native))throw new Error('Insufficient funds for reserve and storage ceilings');
   // Step order is user-visible and user-controlled; guards are order-independent because they assert final balances.
-  const blocks:Record<'register'|'wrap'|'send',typeof actions>={register:exp?[actions[0]!]:[],wrap:[actions[actions.length-1]!],send:sends as unknown as typeof actions};
+  const blocks:Record<'register'|'wrap'|'send',(typeof actions[number]|typeof sends[number])[]>={register:exp?[actions[0]!]:[],wrap:[actions[actions.length-1]!],send:sends};
   const present=(['register','wrap','send'] as const).filter(k=>blocks[k].length>0);
   const order=plan.order??present;
   if(order.length!==present.length||!present.every(k=>order.includes(k)))throw Error('Step order must list exactly the steps in this plan.');
