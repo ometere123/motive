@@ -11,6 +11,7 @@ export function ManifestPreview({network}: {network:Network}) {
   const [manifest,setManifest]=useState<Manifest | null>(null);
   const [message,setMessage]=useState('');
   const [view,setView]=useState('');
+  const [fromRegistry,setFromRegistry]=useState(false);
   const [busy,setBusy]=useState(false);
   const key='motive.installed.'+network;
   const [installed,setInstalled]=useState<Manifest[]>(()=>{
@@ -25,13 +26,13 @@ export function ManifestPreview({network}: {network:Network}) {
       localStorage.setItem(key,JSON.stringify(items));setInstalled(items);setMessage('');
     }catch{setMessage('Device storage unavailable or the 24 app limit was reached.')}
   }
-  function select(app:Manifest){
+  function select(app:Manifest,registry=false){
     if(busy)return;
-    setManifest(app);setMessage('');setView('');
+    setFromRegistry(registry);setManifest(app);setMessage('');setView('');
     document.querySelector('.manifest-preview')?.scrollIntoView();
   }
   async function load(file: File | undefined) {
-    setManifest(null);setMessage('');setView('');
+    setManifest(null);setFromRegistry(false);setMessage('');setView('');
     if (!file) return;
     if (file.size > 32768) { setMessage('Manifest exceeds the 32 KB preview limit.'); return; }
     try {
@@ -52,11 +53,11 @@ export function ManifestPreview({network}: {network:Network}) {
     <button className="secondary" disabled={busy} onClick={()=>select(app)}>{app.name} · v{app.version}</button>
     <button className="text-button" onClick={()=>change(installed.filter(x=>x!==app))}>Remove {app.name}</button>
     <p className="mono">{app.publisher} · {app.id}</p>
-  </article>)}</>}<label htmlFor="manifest-file">Manifest JSON</label><input disabled={busy} id="manifest-file" type="file" accept="application/json,.json" onChange={e=>void load(e.currentTarget.files?.[0])}/>{message&&<p className="error" role="alert">{message}</p>}{manifest&&<div className="manifest-output" key={JSON.stringify(manifest)}><h3>{manifest.name} · v{manifest.version}</h3><p className="mono">Declared publisher · {manifest.publisher}</p>
+  </article>)}</>}<label htmlFor="manifest-file">Manifest JSON</label><input disabled={busy} id="manifest-file" type="file" accept="application/json,.json" onChange={e=>void load(e.currentTarget.files?.[0])}/>{message&&<p className="error" role="alert">{message}</p>}{manifest&&<div className="manifest-output" key={JSON.stringify(manifest)}><h3>{manifest.name} · v{manifest.version}</h3><p className="mono">{fromRegistry?'Registry publisher (bound to the publishing account on-chain)':'Declared publisher (local file, unverified)'} · {manifest.publisher}</p>
   {supported&&<button className="secondary" disabled={busy} onClick={()=>{
     const prior=installed.find(v=>v.publisher===manifest.publisher&&v.id===manifest.id&&v.version===manifest.version);
     if(prior){setMessage(JSON.stringify(prior)===JSON.stringify(manifest)?'This version is installed.':'This version conflicts with an installed copy.');return}
     change([...installed,manifest])
   }}>Install this version</button>}<p className="mono">{manifest.realm} · {manifest.network}</p>{manifest.network!==network&&<p className="error">Switch to the manifest’s network to preview supported reads.</p>}{manifest.components.map((component,i)=>component.type==='text'?<p key={i}>{component.text}</p>:component.type==='read'?<div key={i}><strong>{component.label}</strong><p>{supported&&component.readId==='realm-render'?'This reviewed read can be requested below.':'Read adapter unavailable.'}</p>{supported&&component.readId==='realm-render'&&<button className="secondary" disabled={busy} onClick={()=>void read()}>{busy?'Reading…':'Read realm view'}</button>}</div>:<div key={i}><strong>{component.label}</strong> {supported&&network==='onyx-1'&&manifest.realm===token&&component.adapterId==='wugnot-wrap-v1'?<details><summary>Open MOTIVE wrap review</summary><Composer network={network} entry="wrap"/></details>:<p>Action adapter unavailable; no transaction can be prepared.</p>}</div>)}{view&&<pre className="render">{view}</pre>}</div>}</section>
-  {network==='onyx-1'&&<Studio open={select}/>}</>
+  {network==='onyx-1'&&<Studio open={a=>select(a,true)}/>}</>
 }

@@ -74,6 +74,15 @@
       "status": "committed",
       "hash": "t53GWDgL2VHLAUAkydGYvUYTG0kj2mG2Wt5tGI8CrKY=",
       "spentUgnot": "2500000"
+    },
+    {
+      "digest": "e6ad9cbebc705de0efe68cc1a7b519b65a1355c9e680dcc7246dd5ed917b8915",
+      "account": "10078",
+      "sequence": "7",
+      "reservedUgnot": "1700000",
+      "status": "committed",
+      "hash": "dB5Vo2L4NqT2zT8ee7gIGW/kWkJGK5bubLR+yvvRaKA=",
+      "spentUgnot": "1700000"
     }
   ]
 }

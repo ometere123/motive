@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {manifestSchema,type Manifest} from '@motive-gno/schema';
 import {publication,registryPage} from '@motive-gno/sdk';
 import {requireDeployment} from './deployment';
@@ -18,6 +18,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
   function load(offset:number){
     void run(async()=>{const result=await registryPage(offset,requireDeployment('onyx-1'));setPage(result);setStart(offset)});
   }
+  useEffect(()=>{load(0)},[]);// live registry discovery on open; no host redeploy needed for new apps
   return <section className="catalog stack">
     <h2>Publisher studio</h2>
     <p>Create a versioned Onyx app using a public realm view. Publication requires an active registry and a separate desktop signature.</p>
@@ -45,8 +46,8 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
         download('publish.unsigned.json',tx);
         report('Unsigned Onyx publication downloaded. Review public text, fee of 0.1 GNOT and storage limit of 3 GNOT before signing.');
       })}>Check registry and export publication</button></>}
-    <h3>Published versions</h3>
-    <button className="secondary" disabled={busy} onClick={()=>load(0)}>Read Onyx registry</button>
+    <h3>Published apps (live from the on-chain registry)</h3>
+    <button className="secondary" disabled={busy} onClick={()=>load(0)}>Refresh registry</button>
     {page&&<><p>{page.total} total entries · {page.apps.length} compatible apps on this page</p>
       {page.apps.map(app=><button className="app-card" key={app.publisher+':'+app.id+':'+app.version} onClick={()=>open(app)}>{app.name} · v{app.version} · {app.publisher}</button>)}
       {start>0&&<button className="secondary" disabled={busy} onClick={()=>load(start-5)}>Previous entries</button>}
