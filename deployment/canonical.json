@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "AWAITING_RECOVERABLE_SIGNER",
+  "network": "onyx-1",
+  "canonicalAddress": null,
+  "packages": {},
+  "publicOrigin": null,
+  "repository": null,
+  "mainnetAuthorized": false,
+  "budgetUgnot": {
+    "aggregateAuthorized": "30000000",
+    "historicalObservedDebit": "1227800",
+    "remainingUpperBound": "28772200"
+  },
+  "historicalAddress": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
+  "note": "This is a null deployment manifest, not an active signer or a verified release. Only public configuration belongs here."
+}

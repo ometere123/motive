@@ -1,0 +1,48 @@
+GAS WANTED: 50000000
+GAS USED:   2192839
+HEIGHT:     5
+EVENTS:     []
+INFO:       
+
+vm.version=develop
+TX HASH:    9niLT8rwDvcxccbI3YqoMd4gYfCa9ZI5SlGbLOxofTw=
+--= Error =--
+Data: counter assertion failed
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:true,log:,events:[]
+msg:1,success:true,log:,events:[]
+msg:2,success:false,log:--= Error =--
+Data: errors.FmtError{format:"counter assertion failed", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: counter assertion failed
+Stacktrace:
+panic: counter assertion failed
+CheckCounter at gno.land/r/motivefixture/guard/guard.gno:14
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/.tools/go/src/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+
+height: 0
+data: 0
+height: 0
+data: {
+  "BaseAccount": {
+    "address": "g1599vjq3er25ckhq5gh6fmyjvqkcqy2d8v75t87",
+    "coins": "9999996000000ugnot",
+    "public_key": {
+      "@type": "/tm.PubKeySecp256k1",
+      "value": "AhLYeSz2W1AYqJWiORLU8aEYGb2phQwxSUeSfkp1XD96"
+    },
+    "account_number": "1",
+    "sequence": "2"
+  },
+  "attributes": "0"
+}

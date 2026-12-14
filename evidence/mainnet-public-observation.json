@@ -1,0 +1,11 @@
+{
+  "network": "gnoland-1",
+  "height": "2259420",
+  "hashBase64": "kzI3sS7XvNzlFPv5sqvTxt7OrXpe8ALWSy+uvAZIfuo=",
+  "blockHash": "EpmQiRxrYXCglMWZmH7HAr4XBePX6v0H6Xeqg3XLqm0=",
+  "index": 0,
+  "nodeReportedResult": "success",
+  "transactionBase64": "CnEKDS9iYW5rLk1zZ1NlbmQSYAooZzFqdXNzMnR1Yzk3c3I3N3JuNnZwcmhoOWxyN2Q5ZTA3dXU2OHg1ORIoZzE5dWx2aDQ0cjU0bmM0NHBla25lNGN5NmU3bHB0aGVxN2Ewd2F2dBoKNjE3MzJ1Z25vdBIPCIaDeBIJMTAyN3Vnbm90Gn4KOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiEDLVHMwcCjzKr3wl5uocSwoUpx5qPdsSjd77dNHfO+d7MSQMUBYJlHMfKREAWRdIrx/ggUg/awB/XLr2l/RyEERmCeQp4LeXKcum4fCw+gIPbbRyDPE9Z7SIKEVE36NpCCdzc=",
+  "observedAt": "2026-12-13T16:54:32.730Z",
+  "limitation": "Node-reported block data only; block and results may be served by different nodes. Inclusion proof, signature, reviewed messages and intended outcome are not verified."
+}

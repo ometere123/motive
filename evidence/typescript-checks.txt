@@ -1,0 +1,19 @@
+npm run typecheck
+
+> motive-workspace@0.0.0 typecheck
+> tsc --noEmit
+
+npm test
+
+> motive-workspace@0.0.0 test
+> vitest run packages/core
+
+
+ RUN  v5.1.2 /workspace/motive
+
+
+ Test Files  9 passed (9)
+      Tests  42 passed (42)
+   Start at  17:29:03
+   Duration  522ms (import 56%, tests 20%, transform 19%, worker 4%)
+

@@ -1,0 +1,9 @@
+./scripts/verify-local.sh
+indirect: TX HASH:    Z2QMr1tzT7DRHGhB+pHH6RIFi4Kq+j85X93Uy5jJ4CM=
+fail: TX HASH:    DEM81W06P3xLp9AV5XFT1NWbVSGgjLWIvJ6i/zZepq8=
+success: TX HASH:    rXIDUZV11CfiQb6C3lYAwP2uqLUZOxH+SyZERcPOb5k=
+PASS: intermediary rejected; final failure rolled back the preceding mutation; corrected transaction committed. Local fixtures only.
+bank-fail: TX HASH:    /SmW1EO/5O1Llg7Efz4a81JKrPCsxdBsjVHzfObzAP4=
+bank-success: TX HASH:    lhj5jxQ6ixF3k923Bc3CfGAY4RbiiBVHyJhNV5wXBUE=
+PASS: native send rolled back and corrected native send committed. Local fixtures only.
+PASS: local registry v1/v2 immutability, duplicate and digest rejection, owner-only deprecation. Prototype only.

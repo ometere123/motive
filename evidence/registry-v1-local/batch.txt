@@ -1,0 +1,28 @@
+dependency-p: GAS USED:   18717018
+STORAGE FEE:    1256900ugnot
+TOTAL TX COST:  1456900ugnot
+TX HASH:    1DjuyH9wn8bTk/Ibxf1qz45SgzcCJXFKFfb2ve+urYo=
+dependency-r: GAS USED:   41759695
+STORAGE FEE:    2864000ugnot
+TOTAL TX COST:  3064000ugnot
+TX HASH:    FUggLp79qi8xiWNekk4HS56NmiZfhuv+az1b2vzoPfA=
+outcomes: GAS USED:   11489306
+STORAGE FEE:    1027800ugnot
+TOTAL TX COST:  1227800ugnot
+TX HASH:    I0n8CIVEnGOwDMvZFZjlD3me14wnJqBQCAQ+itRaZsE=
+
+Tx successfully signed and saved to /tmp/tmp.MMQSuozeYg/batch.json
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   16788239
+HEIGHT:     9
+STORAGE DELTA:  22334 bytes
+STORAGE FEE:    2233400ugnot
+TOTAL TX COST:  2633400ugnot
+EVENTS:     [{"bytes_delta":16491,"fee_delta":{"denom":"ugnot","amount":1649100},"pkg_path":"gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/registry/v1"},{"bytes_delta":5843,"fee_delta":{"denom":"ugnot","amount":584300},"pkg_path":"gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/dokimioutcomes/v1"}]
+INFO:       
+
+TX HASH:    aTYyHf9h3DdRYDjPTp+EUYrcIwFfaTShpkMTttvrOAM=
+PKGPATH:    gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/registry/v1
+PKGPATH:    gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/dokimioutcomes/v1

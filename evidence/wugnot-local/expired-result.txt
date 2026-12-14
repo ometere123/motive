@@ -1,0 +1,28 @@
+GAS WANTED: 25000000
+GAS USED:   1179618
+HEIGHT:     7
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    DWl++kjc+6XQaZp7QZrurHoCC1R/Yn3hk3BRyV8BPrM=
+--= Error =--
+Data: deadline expired
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"deadline expired", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: deadline expired
+Stacktrace:
+panic: deadline expired
+AssertDeadline at gno.land/r/motivefixture/outcomes/outcomes.gno:25
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/motive/.tools/go/src/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+

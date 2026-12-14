@@ -1,0 +1,2121 @@
+{
+  "status": {
+    "network": "onyx-1",
+    "height": "1859777",
+    "catchingUp": false
+  },
+  "observations": [
+    {
+      "path": "gno.land/r/g1832jd5gytypzj48d0328r2sqvv2x38zj0zryuq/realmflow2",
+      "functions": [
+        {
+          "FuncName": "RegisterScenario",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "title",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "targetRealm",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "payload",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "VerifyScenario",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "id",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetScenario",
+          "Params": [
+            {
+              "Name": "id",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetScenarioCount",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "Render",
+          "Params": [
+            {
+              "Name": "path",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        }
+      ],
+      "renderLength": 3358
+    },
+    {
+      "path": "gno.land/r/g1a9g8nu3m0xgx58hh36fph49e2xkqm9axlxuf5z/memba_appstore_v3",
+      "functions": [
+        {
+          "FuncName": "SetRegistrationFee",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "fee",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "SetTreasury",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "AddCurator",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RemoveCurator",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "Pause",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "state",
+              "Type": "bool",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "TransferOwnership",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "newOwner",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "CancelOwnershipTransfer",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetPendingOwner",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "AcceptOwnership",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RegisterApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "uint64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ApproveApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RejectApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "reason",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "EditListing",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "DelistApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RestoreApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "FlagApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "ClearFlags",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "SeedListing",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "id",
+              "Type": "uint64",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "publisherStr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "status",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "flagCount",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "createdAt",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "FinalizeSeed",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetRegistrationFee",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetTreasury",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetOwner",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "AppCount",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsCurator",
+          "Params": [
+            {
+              "Name": "a",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetCuratorsJSON",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetStatsJSON",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsPaused",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsSeedingSealed",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetGovernanceListing",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "clearBatch",
+              "Type": "bool",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "struct{Exists bool; ContentHash string; Status string; Reason string; Credit bool; Flags int; ClearKeys string}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "HasGovernanceFlag",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "who",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListLiveJSON",
+          "Params": [
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListByStatusJSON",
+          "Params": [
+            {
+              "Name": "status",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListByPublisherJSON",
+          "Params": [
+            {
+              "Name": "publisher",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetListingJSON",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "Render",
+          "Params": [
+            {
+              "Name": "path",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        }
+      ],
+      "renderLength": 151
+    },
+    {
+      "path": "gno.land/r/gnoswap/router",
+      "functions": [
+        {
+          "FuncName": "ExactInSwapRoute",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "inputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "outputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountIn",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "routeArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "quoteArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountOutMin",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "deadline",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "referrer",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.1",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ExactInSingleSwapRoute",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "inputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "outputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountIn",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "routeArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountOutMin",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "sqrtPriceLimitX96",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "deadline",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "referrer",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.1",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ExactOutSwapRoute",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "inputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "outputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountOut",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "routeArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "quoteArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountInMax",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "deadline",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "referrer",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.1",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ExactOutSingleSwapRoute",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "inputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "outputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountOut",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "routeArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amountInMax",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "sqrtPriceLimitX96",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "deadline",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "referrer",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.1",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "DrySwapRoute",
+          "Params": [
+            {
+              "Name": "inputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "outputToken",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "specifiedAmount",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "swapTypeStr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "strRouteArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "quoteArr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tokenAmountLimit",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.1",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": ".res.2",
+              "Type": "interface {Error func() string}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "SwapCallback",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "token0Path",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "token1Path",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "amount0Delta",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "amount1Delta",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "payer",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "interface {Error func() string}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetSwapFee",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "uint64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "SetSwapFee",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "fee",
+              "Type": "uint64",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetPendingProtocolFees",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "map[string]int64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "Render",
+          "Params": [
+            {
+              "Name": "path",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewRouterStore",
+          "Params": [
+            {
+              "Name": "kvStore",
+              "Type": "interface {AddAuthorizedCaller func(int, .uverse.realm, .uverse.address, gno.land/p/gnoswap/store/v1.Permission) .uverse.error; Delete func(int, .uverse.realm, string) .uverse.error; Get func(string) (interface {}, .uverse.error); GetAddress func(string) (.uverse.address, .uverse.error); GetAllKeys func() ([]string, .uverse.error); GetAuthorizedCallers func() (map[.uverse.address]gno.land/p/gnoswap/store/v1.Permission, .uverse.error); GetBPTree func(string) (*gno.land/p/nt/bptree/v0.BPTree, .uverse.error); GetBool func(string) (bool, .uverse.error); GetDomainAddress func() .uverse.address; GetInt64 func(string) (int64, .uverse.error); GetString func(string) (string, .uverse.error); GetUint64 func(string) (uint64, .uverse.error); Has func(string) bool; IsWriteAuthorized func(.uverse.address) bool; RemoveAuthorizedCaller func(int, .uverse.realm, .uverse.address) .uverse.error; Set func(int, .uverse.realm, string, interface {}) .uverse.error; UpdateAuthorizedCaller func(int, .uverse.realm, .uverse.address, gno.land/p/gnoswap/store/v1.Permission) .uverse.error}",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "interface {GetPendingProtocolFee func(string) int64; GetPendingProtocolFees func() map[string]int64; GetSwapFee func() uint64; HasPendingProtocolFeesKey func() bool; HasSwapFeeKey func() bool; RemovePendingProtocolFee func(int, .uverse.realm, string) .uverse.error; SetPendingProtocolFee func(int, .uverse.realm, string, int64) .uverse.error; SetPendingProtocolFees func(int, .uverse.realm, map[string]int64) .uverse.error; SetSwapFee func(int, .uverse.realm, uint64) .uverse.error}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "RegisterInitializer",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "initializer",
+              "Type": "func(int, .uverse.realm, gno.land/r/gnoswap/router.IRouterStore) gno.land/r/gnoswap/router.IRouter",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "UpgradeImpl",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "packagePath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetImplementationPackagePath",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        }
+      ],
+      "renderLength": 1786
+    },
+    {
+      "path": "gno.land/r/gnoswap/router/v2",
+      "functions": [
+        {
+          "FuncName": "NewExactInSwapOperation",
+          "Params": [
+            {
+              "Name": "r",
+              "Type": "*gno.land/r/gnoswap/router/v2.routerV1",
+              "Value": ""
+            },
+            {
+              "Name": "pp",
+              "Type": "struct{BaseSwapParams gno.land/r/gnoswap/router/v2.BaseSwapParams; AmountIn int64; AmountOutMin int64}",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "*gno.land/r/gnoswap/router/v2.ExactInSwapOperation",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewExactOutSwapOperation",
+          "Params": [
+            {
+              "Name": "r",
+              "Type": "*gno.land/r/gnoswap/router/v2.routerV1",
+              "Value": ""
+            },
+            {
+              "Name": "pp",
+              "Type": "struct{BaseSwapParams gno.land/r/gnoswap/router/v2.BaseSwapParams; AmountOut int64; AmountInMax int64}",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "*gno.land/r/gnoswap/router/v2.ExactOutSwapOperation",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewRouterV1",
+          "Params": [
+            {
+              "Name": "routerStore",
+              "Type": "interface {GetPendingProtocolFee func(string) int64; GetPendingProtocolFees func() map[string]int64; GetSwapFee func() uint64; HasPendingProtocolFeesKey func() bool; HasSwapFeeKey func() bool; RemovePendingProtocolFee func(int, .uverse.realm, string) .uverse.error; SetPendingProtocolFee func(int, .uverse.realm, string, int64) .uverse.error; SetPendingProtocolFees func(int, .uverse.realm, map[string]int64) .uverse.error; SetSwapFee func(int, .uverse.realm, uint64) .uverse.error}",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "interface {DrySwapRoute func(string, string, string, string, string, string, string) (string, string, .uverse.error); ExactInSingleSwapRoute func(int, .uverse.realm, string, string, string, string, string, string, int64, string) (string, string); ExactInSwapRoute func(int, .uverse.realm, string, string, string, string, string, string, int64, string) (string, string); ExactOutSingleSwapRoute func(int, .uverse.realm, string, string, string, string, string, string, int64, string) (string, string); ExactOutSwapRoute func(int, .uverse.realm, string, string, string, string, string, string, int64, string) (string, string); GetPendingProtocolFees func() map[string]int64; GetSwapFee func() uint64; Render func(string) string; SetSwapFee func(int, .uverse.realm, uint64); SwapCallback func(int, .uverse.realm, string, string, int64, int64, .uverse.address) .uverse.error}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewRouteParser",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "*gno.land/r/gnoswap/router/v2.RouteParser",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewExactInParams",
+          "Params": [
+            {
+              "Name": "baseParams",
+              "Type": "struct{InputToken string; OutputToken string; RouteArr string; QuoteArr string; SqrtPriceLimitX96 *gno.land/p/gnoswap/uint256/v1.Uint; Deadline int64}",
+              "Value": ""
+            },
+            {
+              "Name": "amountIn",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "amountOutMin",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "struct{BaseSwapParams gno.land/r/gnoswap/router/v2.BaseSwapParams; AmountIn int64; AmountOutMin int64}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "NewExactOutParams",
+          "Params": [
+            {
+              "Name": "baseParams",
+              "Type": "struct{InputToken string; OutputToken string; RouteArr string; QuoteArr string; SqrtPriceLimitX96 *gno.land/p/gnoswap/uint256/v1.Uint; Deadline int64}",
+              "Value": ""
+            },
+            {
+              "Name": "amountOut",
+              "Type": "int64",
+              "Value": ""
+            },
+            {
+              "Name": "amountInMax",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "struct{BaseSwapParams gno.land/r/gnoswap/router/v2.BaseSwapParams; AmountOut int64; AmountInMax int64}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "BuildSingleHopRoutePath",
+          "Params": [
+            {
+              "Name": "tokenA",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tokenB",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "fee",
+              "Type": "uint32",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        }
+      ],
+      "renderLength": "Realm render unavailable"
+    },
+    {
+      "path": "gno.land/r/samcrew/memba_appstore_v3",
+      "functions": [
+        {
+          "FuncName": "SetRegistrationFee",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "fee",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "SetTreasury",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "AddCurator",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RemoveCurator",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "addr",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "Pause",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "state",
+              "Type": "bool",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "TransferOwnership",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "newOwner",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "CancelOwnershipTransfer",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetPendingOwner",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "AcceptOwnership",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RegisterApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "uint64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ApproveApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RejectApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "reason",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "EditListing",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "DelistApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "RestoreApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "FlagApp",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "ClearFlags",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "SeedListing",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            },
+            {
+              "Name": "id",
+              "Type": "uint64",
+              "Value": ""
+            },
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "name",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "tagline",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "descr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "category",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "iconCID",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "screenshotsCSV",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "appURL",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "publisherStr",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "status",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "flagCount",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "createdAt",
+              "Type": "int64",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "FinalizeSeed",
+          "Params": [
+            {
+              "Name": "cur",
+              "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+              "Value": ""
+            }
+          ],
+          "Results": null
+        },
+        {
+          "FuncName": "GetRegistrationFee",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int64",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetTreasury",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetOwner",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "AppCount",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "int",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsCurator",
+          "Params": [
+            {
+              "Name": "a",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetCuratorsJSON",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetStatsJSON",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsPaused",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "IsSeedingSealed",
+          "Params": null,
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetGovernanceListing",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "clearBatch",
+              "Type": "bool",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "struct{Exists bool; ContentHash string; Status string; Reason string; Credit bool; Flags int; ClearKeys string}",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "HasGovernanceFlag",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "who",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "bool",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListLiveJSON",
+          "Params": [
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListByStatusJSON",
+          "Params": [
+            {
+              "Name": "status",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "ListByPublisherJSON",
+          "Params": [
+            {
+              "Name": "publisher",
+              "Type": "string",
+              "Value": ""
+            },
+            {
+              "Name": "offset",
+              "Type": "int",
+              "Value": ""
+            },
+            {
+              "Name": "limit",
+              "Type": "int",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "GetListingJSON",
+          "Params": [
+            {
+              "Name": "pkgPath",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        },
+        {
+          "FuncName": "Render",
+          "Params": [
+            {
+              "Name": "path",
+              "Type": "string",
+              "Value": ""
+            }
+          ],
+          "Results": [
+            {
+              "Name": ".res.0",
+              "Type": "string",
+              "Value": ""
+            }
+          ]
+        }
+      ],
+      "renderLength": 151
+    }
+  ]
+}

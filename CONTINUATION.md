@@ -1,0 +1,2 @@
+# Agent checkpoint
+Initial fresh source bootstrap; no new operations have been executed. Start with `python3 scripts/check-handover.py` and authorized environment capability verification. Then seed fresh repository, run baseline checks and execute phases A–D of AUTONOMOUS_RELEASE.md. Update this file with actual current commit, implemented work, new evidence, remaining tasks and unavoidable blockers. Do not put secrets here.

@@ -1,0 +1,348 @@
+{
+  "network": "gnoland-1",
+  "realm": "gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1",
+  "nodeHeightBeforeQuery": "2259036",
+  "functions": [
+    {
+      "FuncName": "Register",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "title",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "hypothesis",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "metric",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "control",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "variant",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "direction",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "target",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "minSample",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "AddReport",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "controlExposures",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "controlConversions",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "variantExposures",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "variantConversions",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "source",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AddCorrection",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "controlExposures",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "controlConversions",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "variantExposures",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "variantConversions",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "reason",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AddNote",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "text",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "Close",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Count",
+      "Params": null,
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "int",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Status",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "OwnerOf",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "DigestOf",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Matches",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "title",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "hypothesis",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "metric",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "control",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "variant",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "direction",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "target",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "minSample",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "LiftOf",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": "liftBps",
+          "Type": "int64",
+          "Value": ""
+        },
+        {
+          "Name": "ok",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Render",
+      "Params": [
+        {
+          "Name": "path",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    }
+  ],
+  "scope": "read observation; writes not authorized"
+}

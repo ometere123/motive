@@ -1,0 +1,7 @@
+indirect: TX HASH:    quM33lwq6DhQO9UakiV2BNjqeFkJtkIMumgiIVDAD6E=
+fail: TX HASH:    yn+IMgoRtSfCDeJ/dUm3/xVfRPyaQcS8VD+v6qoo+9Q=
+success: TX HASH:    6u7keluE5TcO+6hn7P64fssy4ZjaFxmQ2RFf63io89o=
+PASS: intermediary rejected; final failure rolled back the preceding mutation; corrected transaction committed. Local fixtures only.
+bank-fail: TX HASH:    8tp+aiS7grtXgGG4sRGDTvFVJBeX34BaidJJRU98KFM=
+bank-success: TX HASH:    WjeKiGm/qTUj/U66w0b/7S8hSY9LEgIlOANUHryXWGU=
+PASS: native send rolled back and corrected native send committed. Local fixtures only.

@@ -1,0 +1,20 @@
+video 83.72
+four recipients light 320
+four recipients light 390
+four recipients light 430
+four recipients light 768
+four recipients light 820
+four recipients light 1024
+four recipients light 1280
+four recipients light 1440
+four recipients light 1600
+four recipients dark 320
+four recipients dark 390
+four recipients dark 430
+four recipients dark 768
+four recipients dark 820
+four recipients dark 1024
+four recipients dark 1280
+four recipients dark 1440
+four recipients dark 1600
+Onyx Dokimi experiments · 2

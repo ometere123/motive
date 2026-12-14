@@ -1,0 +1,42 @@
+GAS WANTED: 35000000
+GAS USED:   24584123
+HEIGHT:     11
+EVENTS:     []
+INFO:       
+
+
+
+
+
+
+vm.version=develop
+TX HASH:    xFlPyU1NWDW54yW8A1PuugETsWSQ4wwq/NuMKCsRRgk=
+--= Error =--
+Data: wugnot balance mismatch
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:true,log:,events:[]
+msg:1,success:true,log:,events:[]
+msg:2,success:true,log:,events:[]
+msg:3,success:true,log:,events:[]
+msg:4,success:true,log:,events:[]
+msg:5,success:true,log:,events:[]
+msg:6,success:true,log:,events:[]
+msg:7,success:false,log:--= Error =--
+Data: errors.FmtError{format:"wugnot balance mismatch", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: wugnot balance mismatch
+Stacktrace:
+panic: wugnot balance mismatch
+AssertWugnotExact at gno.land/r/motivefixture/outcomes/outcomes.gno:40
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/motive/.tools/go/src/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+

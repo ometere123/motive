@@ -1,0 +1,1523 @@
+{
+  "sourceArchive": "MOTIVE-Claude-Handover.zip",
+  "sourceArchiveSha256": "1d28c1f3f49fd8ccc80a12a704a0e7de9e8d2824ad9bc3459427503cf81ce699",
+  "sourceCheckpointDeclared": "77b4da637b1ffca372860b86cb8d144dee1ddccc",
+  "freshReleaseStatus": "SOURCE_BOOTSTRAP_ONLY",
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 164,
+      "sha256": "c8e8857bdcc54ce235e5f7efd9304360dc7e6d9570f8630fdf3a0047ef74c8e8"
+    },
+    {
+      "path": ".github/workflows/checks.yml",
+      "size": 1396,
+      "sha256": "bcaca5648fd42bfd3ebf5aa06882c423255ba4eba278da15131dbc0448e607b1"
+    },
+    {
+      "path": ".gitignore",
+      "size": 275,
+      "sha256": "448606231f4f644a4f5de2bdd913649244d5e64d388e276881184a4d9e55ac15"
+    },
+    {
+      "path": "AUTONOMOUS_RELEASE.md",
+      "size": 8359,
+      "sha256": "8db8d741b955a40eee45757a9dfceb52a474b561767e287548346e0963002fbc"
+    },
+    {
+      "path": "CLAUDE.md",
+      "size": 3699,
+      "sha256": "cae2d93a8db0cbef9934e1b942d9fffa80c9d98d86316a20f3c3a28966e128cd"
+    },
+    {
+      "path": "CONTINUATION.md",
+      "size": 431,
+      "sha256": "49f879119e814531b7d1b6b0a2c7c3e782689ecd4cc71b9247ed57925dab510e"
+    },
+    {
+      "path": "CONTRACT_REVIEW.md",
+      "size": 2613,
+      "sha256": "65f35ca31181899323616658f3530ae5a2ccc444b0172e78b181c0757fb58573"
+    },
+    {
+      "path": "DESIGN.md",
+      "size": 1165,
+      "sha256": "ccf46c477c5e80002415c39a50d76f59d9cbf3bc379e9442991cd6e006028bce"
+    },
+    {
+      "path": "EVIDENCE.md",
+      "size": 4307,
+      "sha256": "f07b48cf0946d3c110fd9168807dcb354687aab163ffe7baa4310f06223d86f4"
+    },
+    {
+      "path": "INTEGRATIONS.md",
+      "size": 4329,
+      "sha256": "392d1b2fda36186d1d112acd4cb487f1d78c3f035325b74565c1aa087912928c"
+    },
+    {
+      "path": "Makefile",
+      "size": 1228,
+      "sha256": "8e2864d308c5456e80602c1a49a6c5bc650a89b09e6a73cce9124202527e1ca4"
+    },
+    {
+      "path": "PACKAGING-NOTES.md",
+      "size": 1446,
+      "sha256": "df3b10173f20c4f3143cddc497aec1cd4a42035ddc3122b626f90f7bf9a0e176"
+    },
+    {
+      "path": "PROGRESS.md",
+      "size": 11466,
+      "sha256": "2d3bc236c99fdb645324c859c183947056edce9b57144c7f998fb250568cbc84"
+    },
+    {
+      "path": "README.md",
+      "size": 2571,
+      "sha256": "b2e51eb80f6c3df165953d869fed7625a9e76942024d164051767349de9988f9"
+    },
+    {
+      "path": "RELEASE_GATES.md",
+      "size": 2123,
+      "sha256": "647ccda02090ee9901ea85a75b39ff891ef412da5cb4f7beb250806237ebf058"
+    },
+    {
+      "path": "SCREENING.md",
+      "size": 2189,
+      "sha256": "755624a6a9b6d1004b6e5978e1685160c730032202713088f725d8d44343bb20"
+    },
+    {
+      "path": "SDK.md",
+      "size": 1847,
+      "sha256": "0019dab2cdce167de335ed8b4fd0910eb86709310555585aabdfb3d82242b739"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 5091,
+      "sha256": "8d492eeae2e9f08806432bbdd9b9ea3bc747bce6a3432c0528b917aca523c035"
+    },
+    {
+      "path": "SIGNING.md",
+      "size": 4719,
+      "sha256": "100a9f3e427a991b0b48fe23ad098d07374a675b40ef45d24434a86921f1516d"
+    },
+    {
+      "path": "SOURCE_REGISTER.md",
+      "size": 1257,
+      "sha256": "0480df32096153c521c0f80afe815adaad3bee9226b148f8eb14fbe50eab21c3"
+    },
+    {
+      "path": "START-HERE.txt",
+      "size": 1445,
+      "sha256": "3996514f5c01a8c6411a819fd03c6cb8062d6068e3114bd4215fb7a881e4173f"
+    },
+    {
+      "path": "contracts/dokimi-outcomes/gnomod.toml",
+      "size": 63,
+      "sha256": "d135dd3be7c4c297ce8735c90b1a7b17fa25a7c9c6a1e212ed056075feff8499"
+    },
+    {
+      "path": "contracts/dokimi-outcomes/guard.gno",
+      "size": 1154,
+      "sha256": "cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf"
+    },
+    {
+      "path": "contracts/fixture/counter.gno",
+      "size": 338,
+      "sha256": "e891af20a41a9d9a833bd02566506c4c3d6c6ef29d5babe40783561a66bdb339"
+    },
+    {
+      "path": "contracts/fixture/gnomod.toml",
+      "size": 56,
+      "sha256": "e1574bb6182ff31c9ef1e36666c00cce7478ca721f74b7aea52992ba1de55e0a"
+    },
+    {
+      "path": "contracts/guard/gnomod.toml",
+      "size": 54,
+      "sha256": "6148f558f8be11988d275d681ac9542075930612b3b1cfcbe298e4a262b705c8"
+    },
+    {
+      "path": "contracts/guard/guard.gno",
+      "size": 777,
+      "sha256": "c4b6540a772b0026facc9e3f97df6a220cc3bb328ed3224b9ff36b669aec853c"
+    },
+    {
+      "path": "contracts/intermediary/gnomod.toml",
+      "size": 61,
+      "sha256": "94db477899534f22072f3c2cedfa0ea984fe870295ccac48db978fe27c502056"
+    },
+    {
+      "path": "contracts/intermediary/intermediary.gno",
+      "size": 192,
+      "sha256": "bcc0efd6da0f53a8854fa3100e040d3f32a9bacdfe7704c8121f34c32e6fabad"
+    },
+    {
+      "path": "contracts/outcomes/gnomod.toml",
+      "size": 57,
+      "sha256": "f516d3f57f79754fc0b32e46968a457a2120891b46981acca78614d3f9316d67"
+    },
+    {
+      "path": "contracts/outcomes/outcomes.gno",
+      "size": 2270,
+      "sha256": "a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa"
+    },
+    {
+      "path": "contracts/registry/gnomod.toml",
+      "size": 57,
+      "sha256": "10efebcea4248722a8c4bbca7f5a2b0bad6982a9ae8145a5e907a5cb23ad3e7a"
+    },
+    {
+      "path": "contracts/registry/registry.gno",
+      "size": 4471,
+      "sha256": "7d339109aacd41a9b2327f1f566f36a37cfccaa807b3735b6d0e1cae623bdef2"
+    },
+    {
+      "path": "contracts/registry/registry_test.gno",
+      "size": 2352,
+      "sha256": "51aafac7dede73042abd8f8dff8152efd20814fd44396995c49dba65e5e62ca7"
+    },
+    {
+      "path": "contracts/wugnot-intermediary/gnomod.toml",
+      "size": 67,
+      "sha256": "3130fe267cf23e8184ca45a2fbdd894f9fcd95b9cbcad754ae5bf0f8b1f4b236"
+    },
+    {
+      "path": "contracts/wugnot-intermediary/intermediary.gno",
+      "size": 193,
+      "sha256": "8dfec7b96973bdd1fd3f36dab8d9401e14c7588cc1bef65a2783d445e6c0790f"
+    },
+    {
+      "path": "deployment/canonical.json",
+      "size": 556,
+      "sha256": "e8f317ca6fe2c623fdf4dd296b5856bbf10552bc237f2b9f5e1cd9c9a9869e84"
+    },
+    {
+      "path": "evidence/FRESH-RELEASE.md",
+      "size": 761,
+      "sha256": "7b820de4d3fc3a38d08e2e5e39aba5aead34b29a162524ab8f02a2930472a5da"
+    },
+    {
+      "path": "evidence/browser-test.txt",
+      "size": 151,
+      "sha256": "8c10a85f63b1ad8c5f896631b815cc08f0bfb4215259f8a0f3e76ded88f98cfe"
+    },
+    {
+      "path": "evidence/compiler-benchmark.json",
+      "size": 143,
+      "sha256": "c9ed43546cbfa38e61e352c19c383db42e89459f47daaddff3ff287f7a117668"
+    },
+    {
+      "path": "evidence/dev-manifest-signers.txt",
+      "size": 506,
+      "sha256": "349b90a2f5385da9b6dadc3e77cc0ae7319d481d8df6dd718dca3ad7d4f104e6"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-account-after.txt",
+      "size": 332,
+      "sha256": "30847e8a7b500b26859f0cad5249f2fc4b44425c3e86a5e0082f26d702835e7c"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-account-before.json",
+      "size": 231,
+      "sha256": "deb24107471364b6833ad09d0f670b43653d7561259475f2ab9e2be5e4df7582"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-balance.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-count.txt",
+      "size": 24,
+      "sha256": "ae42236de055ae183d2ecaf6f5339860bb83d3bcd0de72933bac892798259141"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-result.txt",
+      "size": 1199,
+      "sha256": "21912f38fcc2a4586317ceac7f1c02c14dbf691c91b8e8fdaa5861988ff0ba68"
+    },
+    {
+      "path": "evidence/dokimi-local/fail-tx.json",
+      "size": 2354,
+      "sha256": "3526126f5b7f74c7da65093f023ad659bc6f3654e4f93741530b2f42b4651d6a"
+    },
+    {
+      "path": "evidence/dokimi-local/matches.txt",
+      "size": 28,
+      "sha256": "b1c04cb4a886fdea8f65aec347d53f405d7ff304b8b72a449784138b00fa2b7e"
+    },
+    {
+      "path": "evidence/dokimi-local/owner.txt",
+      "size": 77,
+      "sha256": "20cf770990bcb1d51c30acff36c36a40a1f789c2c9edd9ac21e48da78735c7a0"
+    },
+    {
+      "path": "evidence/dokimi-local/success-account-after.txt",
+      "size": 332,
+      "sha256": "1b62617c92a3c6d8070d448d15b10b78b0d625622594a7a34bd864bf161ed9b4"
+    },
+    {
+      "path": "evidence/dokimi-local/success-account-before.json",
+      "size": 231,
+      "sha256": "e5957405f2eef1a22d1df26e3a116e4dc40baac3a5418308925dbe7dcc546579"
+    },
+    {
+      "path": "evidence/dokimi-local/success-balance.txt",
+      "size": 29,
+      "sha256": "60e610c8c9d5a35b1657f7686a77c67d4201825c0ca269d54d5ac09f07fb457c"
+    },
+    {
+      "path": "evidence/dokimi-local/success-count.txt",
+      "size": 24,
+      "sha256": "a9bf177894fe9ea327c40ea66912ce01754fe6f187e3ac859babbfc5342f396e"
+    },
+    {
+      "path": "evidence/dokimi-local/success-result.txt",
+      "size": 1197,
+      "sha256": "00a28ca53706356aa0d08dddd8ba1b5d937db471bcb2d6f46b0158a1fbc53413"
+    },
+    {
+      "path": "evidence/dokimi-local/success-tx.json",
+      "size": 2354,
+      "sha256": "80cf7cdd8a07dc422265fc5837f282b6cf9c661851c82bd67246b982046579f8"
+    },
+    {
+      "path": "evidence/local-bank-failure-tx.json",
+      "size": 681,
+      "sha256": "559127211516e36cb1b8abff6c5fdc3b4382e0b19fbc7ffc5afc31b2b7fb876c"
+    },
+    {
+      "path": "evidence/local-bank-failure.txt",
+      "size": 1049,
+      "sha256": "4ca5e8831a9644d79f74718a8a849fc8aed2d0aa5374f51d1f41ffc8756222e6"
+    },
+    {
+      "path": "evidence/local-bank-success-tx.json",
+      "size": 681,
+      "sha256": "1de790ef57b5a86f5e29f30173b38abd241551eedc35b4a3d61ae5ea79d2ece9"
+    },
+    {
+      "path": "evidence/local-bank-success.txt",
+      "size": 504,
+      "sha256": "b042fefa42203065b975d6913ecb179a6227889d6afecb59397cdeede6ed94a1"
+    },
+    {
+      "path": "evidence/local-compiled-workflows.txt",
+      "size": 437,
+      "sha256": "1edea16b284f39e33fddf2feffc051211ba3e317e34326456d298ef2ee24b9f6"
+    },
+    {
+      "path": "evidence/local-dokimi-test.txt",
+      "size": 330,
+      "sha256": "c8f1b9d1461213956040a64739564a4d932264feaa45423372ad29c5e00e95b3"
+    },
+    {
+      "path": "evidence/local-failure-tx.json",
+      "size": 822,
+      "sha256": "368d4f6983e71be599673a61be718fc43fe70f0a75d2fd5e8b4d255abdaba6d6"
+    },
+    {
+      "path": "evidence/local-failure.txt",
+      "size": 1358,
+      "sha256": "f4a0a3a3a3913485f921f4f67abeda84b4c3ebac58fb9184520e004f4c5bba2b"
+    },
+    {
+      "path": "evidence/local-registry-reproduction.txt",
+      "size": 695,
+      "sha256": "c58cedb56ab3f4e94d66ea08332ae788b5ee9f88134e7b3bb0126542474133a7"
+    },
+    {
+      "path": "evidence/local-reproduction.txt",
+      "size": 556,
+      "sha256": "e1d00197ab5d134e90726e1d49e0a79e4669d874a8b9304a4a9555e350c08e02"
+    },
+    {
+      "path": "evidence/local-review-390.png",
+      "size": 153424,
+      "sha256": "06c39efc35b08ee08a6a24d0786ef18881a1a216a5af234bcb0d03e2ddaea849"
+    },
+    {
+      "path": "evidence/local-success-tx.json",
+      "size": 822,
+      "sha256": "3523e4bd6e36801f00fecdebaecb4cb668648ea864ec9f783bc4b139981cd51a"
+    },
+    {
+      "path": "evidence/local-success.txt",
+      "size": 691,
+      "sha256": "0801f418f8542a28b8ac48b84f3d24e53834f325643c3bba8e26192500a27b66"
+    },
+    {
+      "path": "evidence/local-team-out-of-gas.txt",
+      "size": 421,
+      "sha256": "6cc58f28c82750271d8b2842ebdc1501a525d3da9ea91b9ad0ce2a8c9bf7ecf1"
+    },
+    {
+      "path": "evidence/local-tx-hash-check.txt",
+      "size": 282,
+      "sha256": "eaf41c62e58edaa9799812fe6fd89a7748f30142cd720c1cebc5b75fbceb1af8"
+    },
+    {
+      "path": "evidence/local-wugnot-test.txt",
+      "size": 1151,
+      "sha256": "11e819717d6ce36b28c585f1383f345e161b136b1f65013d1b73cd3f57cb3fe4"
+    },
+    {
+      "path": "evidence/mainnet-account-query.json",
+      "size": 304,
+      "sha256": "f5e22f2b5f9b46cc3657fc1a890c11f813f0ecb37301ab53bf1a2b31a4b72119"
+    },
+    {
+      "path": "evidence/mainnet-cli-discovery.json",
+      "size": 6981,
+      "sha256": "5c908177d21cd9e89544ac594b435d3e5b3ccee8604d63bc22890e769b0259d7"
+    },
+    {
+      "path": "evidence/mainnet-cli-dokimi-inspect.json",
+      "size": 8095,
+      "sha256": "5acda32582636e89575ab778a7e699660bcb1680c3d8d7460f4565763f660f8c"
+    },
+    {
+      "path": "evidence/mainnet-cli-wugnot-inspect.json",
+      "size": 4643,
+      "sha256": "ef9ab4c44ec70a2b4650b1e51e281c88696ff21ed072b7d5ae190baee03859db"
+    },
+    {
+      "path": "evidence/mainnet-dokimi-files-0.json",
+      "size": 348,
+      "sha256": "bedcef1684a59119cd4f2d7bb2e428f3d3adef2f86816ed292a33765de56d31a"
+    },
+    {
+      "path": "evidence/mainnet-dokimi-files-1.json",
+      "size": 364,
+      "sha256": "bf2d0012e0d1a7b7ceb17b08a2b61191e6a9aef1f8541c8c2785bed7e071021c"
+    },
+    {
+      "path": "evidence/mainnet-dokimi-qfile.json",
+      "size": 14904,
+      "sha256": "93cb16fc3350fc71f7811cf94edc453b1c121269ce544ef194423a5724fd9fe5"
+    },
+    {
+      "path": "evidence/mainnet-observed-account-query.json",
+      "size": 720,
+      "sha256": "876d6b6069870d1a743b66c46131a0ad3d9f8faf1b4c24f3bc3148bfe1f08e95"
+    },
+    {
+      "path": "evidence/mainnet-public-block-results.json",
+      "size": 1137,
+      "sha256": "d90e2bc9c5d60654d7dd0c607063434f5f5052700e4df2e01f7ffa681bd29866"
+    },
+    {
+      "path": "evidence/mainnet-public-block.json",
+      "size": 14102,
+      "sha256": "5ad8057a61ac18e70a0df0b236ca04581708df4c6d6fd9a0f233e45d8de56ab0"
+    },
+    {
+      "path": "evidence/mainnet-public-decoded.json",
+      "size": 622,
+      "sha256": "e74f5a1e88134ef2275b69ba37fcca02f1d9124b056929c667ff5a631b77de61"
+    },
+    {
+      "path": "evidence/mainnet-public-observation.json",
+      "size": 834,
+      "sha256": "b368a22bd4bb1d27eb8ced4d3f5f22a97d3b977d37ef1522b5e553ffaff36c00"
+    },
+    {
+      "path": "evidence/mainnet-qpaths-100.json",
+      "size": 8348,
+      "sha256": "55b1b7111c122e1a2e653a6e919e12e52b1d6a17e55fe4912a5a7d4ca0bc7b02"
+    },
+    {
+      "path": "evidence/mainnet-status.json",
+      "size": 1591,
+      "sha256": "12a540c1cdcfd214d18ac6d1de2f6c002533759ad8bf5d97cf0500ae1af999ad"
+    },
+    {
+      "path": "evidence/mainnet-upgrades.json",
+      "size": 11895,
+      "sha256": "0fb22d62de49d7bb8827fc9537c6d1a268521836e9ca664ba81bb5fc1ebfb774"
+    },
+    {
+      "path": "evidence/mainnet-validator-account-query.json",
+      "size": 304,
+      "sha256": "f5e22f2b5f9b46cc3657fc1a890c11f813f0ecb37301ab53bf1a2b31a4b72119"
+    },
+    {
+      "path": "evidence/mainnet-wugnot-qfuncs.json",
+      "size": 4216,
+      "sha256": "2eceb643bb6ba733325328651b589361f069701217225db3eeffe32023b39154"
+    },
+    {
+      "path": "evidence/native-registry-check.txt",
+      "size": 36,
+      "sha256": "d44d6237c5786043c3fdb30678cee04d8d0832ca79e618c293d2a31ddf78f910"
+    },
+    {
+      "path": "evidence/onyx-account-after-activation.json",
+      "size": 716,
+      "sha256": "9be2d1ffb84e75430a54221c4deb17ccac300abf5d32811cf4645b6874ca55ed"
+    },
+    {
+      "path": "evidence/onyx-account-current.json",
+      "size": 580,
+      "sha256": "677e3a08ae7c54b9d3099b8bd8287028f8f3dd32ccef0f85b30f3b7b054a10b2"
+    },
+    {
+      "path": "evidence/onyx-active-outcomes-gpas.html",
+      "size": 1772,
+      "sha256": "ab8e77a020d6812863a2ff60e7bcfdda594edcc367dd567ffc08ec563703737e"
+    },
+    {
+      "path": "evidence/onyx-active-outcomes-qfile.json",
+      "size": 3324,
+      "sha256": "4c0632d7e1a0d9248c0fd1a61c6a3b1212985432686583b41b8473a6e51b734c"
+    },
+    {
+      "path": "evidence/onyx-active-outcomes-qfuncs.json",
+      "size": 5089,
+      "sha256": "247b33950c2a30ae54dacc0eea308377e8d58f9d644ea26851a3db4a11a81226"
+    },
+    {
+      "path": "evidence/onyx-boards-files-qfile.json",
+      "size": 9904,
+      "sha256": "b1c352ad30a250c2c0366d7f6963d39416d001497c50f43766bfa86042d2ed98"
+    },
+    {
+      "path": "evidence/onyx-boards-hub-qfile.json",
+      "size": 8524,
+      "sha256": "7dc4a1e3203bc77babc40768533abe77fbc84f1e0fccef6add615246c3c89bcc"
+    },
+    {
+      "path": "evidence/onyx-cli-boards-inspect.json",
+      "size": 33796,
+      "sha256": "213f4a9578a4375c6f907cabbb8a5ab68433447030b032a61161d9e7b1a113cc"
+    },
+    {
+      "path": "evidence/onyx-cli-discovery.json",
+      "size": 7276,
+      "sha256": "917178f068b0f5089e47bc8e6a8eb7e26d647254bb2c349b5af4dedd993ab35a"
+    },
+    {
+      "path": "evidence/onyx-cli-dokimi-inspect.json",
+      "size": 8092,
+      "sha256": "1de78c1f25024c07dc52cf02afbea7470d529078349dbfd0eb27e58249aef418"
+    },
+    {
+      "path": "evidence/onyx-consensus-current.json",
+      "size": 397,
+      "sha256": "fad5d43620f6436ef1d66930076a4ca0b58423542e600c4de38ef6a46172be5b"
+    },
+    {
+      "path": "evidence/onyx-dokimi-core-qfile.json",
+      "size": 15744,
+      "sha256": "9f79eb68887792a1dbdc0e8dc8d15f8a9bd7292e194f318e61bb2db47539916c"
+    },
+    {
+      "path": "evidence/onyx-dokimi-qfile.json",
+      "size": 14904,
+      "sha256": "93cb16fc3350fc71f7811cf94edc453b1c121269ce544ef194423a5724fd9fe5"
+    },
+    {
+      "path": "evidence/onyx-funded-address-status.json",
+      "size": 1592,
+      "sha256": "a2d34f585c075350e4fe14cee47da6ba167119e142bf956779687a1bcfbf86d5"
+    },
+    {
+      "path": "evidence/onyx-gpas-2026-12-13.html",
+      "size": 11478,
+      "sha256": "d7a7168161128e6c8d97944abf721f7fd11761183dac5e38dc6a6a7d2975128e"
+    },
+    {
+      "path": "evidence/onyx-guard-block-observation.json",
+      "size": 4147,
+      "sha256": "3746b35ba556df0d4c7bce1263b1c9afc3fbf77846721a60605c32ccc67c481f"
+    },
+    {
+      "path": "evidence/onyx-interface-snapshot.json",
+      "size": 66276,
+      "sha256": "8a992ad2fbe8ed88805607f9035bcd489cd8b2e20503fa24b1579d4e8f1710ea"
+    },
+    {
+      "path": "evidence/onyx-latest-status.json",
+      "size": 1593,
+      "sha256": "ab562955f0aefdd6e2e7d13d08fd49b6064f2b2420e47265d1761bd69486a8da"
+    },
+    {
+      "path": "evidence/onyx-latest-wugnot-qfuncs.json",
+      "size": 4216,
+      "sha256": "2eceb643bb6ba733325328651b589361f069701217225db3eeffe32023b39154"
+    },
+    {
+      "path": "evidence/onyx-namespace-current.json",
+      "size": 312,
+      "sha256": "39ad9544276d05034c5270e2d3b19776cbefcce44320774d4babcad2cf4287a6"
+    },
+    {
+      "path": "evidence/onyx-outcomes-simulation.json",
+      "size": 360,
+      "sha256": "8b2c87f7f982241d4aa50e94b8a1f079845e16d0acd1505c4b0d9720355b6d3c"
+    },
+    {
+      "path": "evidence/onyx-outcomes-submit.json",
+      "size": 613,
+      "sha256": "6087b43aa2fc2cb5120fb0aa468cc7b928d24c240f9fc126ea839cc36bb72848"
+    },
+    {
+      "path": "evidence/onyx-owner-account-observation.json",
+      "size": 580,
+      "sha256": "677e3a08ae7c54b9d3099b8bd8287028f8f3dd32ccef0f85b30f3b7b054a10b2"
+    },
+    {
+      "path": "evidence/onyx-owner-candidate-manifest-corrected.json",
+      "size": 1258,
+      "sha256": "1ef666fdd3f66c484046cc40091b35b51359bb1bb45331afde6c4071c4623168"
+    },
+    {
+      "path": "evidence/onyx-owner-candidate-manifest.json",
+      "size": 1250,
+      "sha256": "52b93960e8c346efad603a0a627ebd4e323c2de2b9305612527f1d3bf63abadb"
+    },
+    {
+      "path": "evidence/onyx-owner-status-current.json",
+      "size": 1593,
+      "sha256": "411385408645ce089f024149062711e035b357e426c1f7c40ec6fd26a62b206b"
+    },
+    {
+      "path": "evidence/onyx-path-snapshot.json",
+      "size": 281209,
+      "sha256": "94f44192339d61b9398711d4b56bff5435304dc397c1a665085a201af60d871b"
+    },
+    {
+      "path": "evidence/onyx-profile-functions.json",
+      "size": 4332,
+      "sha256": "a24bef4482cfea843367fdc1e7d2a7be71b4dbb80c3696b1de33d447ce6fe5e5"
+    },
+    {
+      "path": "evidence/onyx-proposal/README.md",
+      "size": 2061,
+      "sha256": "58845783e61ce6af7c9935ebbd8aef7e364786b623977df285a80b020a3ca011"
+    },
+    {
+      "path": "evidence/onyx-proposal/outcomes.unsigned.json",
+      "size": 2939,
+      "sha256": "bf0f3b760694142e1a4f3b21d0f11f895f384fc1b5e7c41a093534adf7ecaa1f"
+    },
+    {
+      "path": "evidence/onyx-proposal/registry-and-dokimi.unsigned.json",
+      "size": 6895,
+      "sha256": "4c4f8c5cf1d096a849dc595737e0b5c6f6b4f2f0b9da76789f0baf8c83da80be"
+    },
+    {
+      "path": "evidence/onyx-status.json",
+      "size": 1593,
+      "sha256": "395c4bbe101205bfc21bdd5691b256484067a7337145655497e1496def8bbb38"
+    },
+    {
+      "path": "evidence/onyx-unsigned-review.json",
+      "size": 1552,
+      "sha256": "8dda39be08f382197c7cfda73f7eb5d733ec778842d9c3308d1382ee61b6bc30"
+    },
+    {
+      "path": "evidence/onyx-unsigned-simulation.json",
+      "size": 1240,
+      "sha256": "ceca395a8a2a06afcb9bbffd2d3c1f433da6255af32d4c4728d18656f0c091ff"
+    },
+    {
+      "path": "evidence/onyx-upgrades.json",
+      "size": 9361,
+      "sha256": "5e516d9e311e5ecb61171ad5b89e8e277cd5daa44c6b2be4d218b3c80286faeb"
+    },
+    {
+      "path": "evidence/onyx-verification.json",
+      "size": 552,
+      "sha256": "9f9cd5761cd2b186098c26a3c0f05784486d4b2815ea9a215572d4942eeb4ea4"
+    },
+    {
+      "path": "evidence/onyx-wugnot-qfile.json",
+      "size": 3972,
+      "sha256": "94be2c4f6975ed3f8e05df6323adea2f74a4bfdd5d7c8feedf5c77f00d578da3"
+    },
+    {
+      "path": "evidence/organizer.md",
+      "size": 680,
+      "sha256": "dd2589f08ad77e84297beea3c5f65aaffeca9dd2f8d1194f4fb444b8a0f422b9"
+    },
+    {
+      "path": "evidence/owner-package-local-corrected/dependency-p.txt",
+      "size": 466,
+      "sha256": "b88b6644dbaf7c277a2393f01c6d3a202f4574b17819b02081344f837ae4fa76"
+    },
+    {
+      "path": "evidence/owner-package-local-corrected/dependency-r.txt",
+      "size": 466,
+      "sha256": "89eeb4b110873a5a3f8f964f5d1ac30ff803501e64df9805ec8cfad0a47fd3c2"
+    },
+    {
+      "path": "evidence/owner-package-local-corrected/dokimi.txt",
+      "size": 490,
+      "sha256": "0dc5227b7bf6b86a0f23a3c0ce040e5a7976520858d977e9d9018df8d42d6d9f"
+    },
+    {
+      "path": "evidence/owner-package-local-corrected/outcomes.txt",
+      "size": 484,
+      "sha256": "5f1f18693519eb5d3c1ce91d951e28651a98636df9b25b0a268b1e6cfe7a06ad"
+    },
+    {
+      "path": "evidence/owner-package-local-corrected/registry.txt",
+      "size": 484,
+      "sha256": "53341165a8f8d8e87dd5da1e48a9cfafb206777dec8b63cffeb405c7adae1be0"
+    },
+    {
+      "path": "evidence/profile-import-390.png",
+      "size": 112344,
+      "sha256": "78d85699bdd7abe9bc5464c8073893c82be80396baa1a870df6dcd9e274b2422"
+    },
+    {
+      "path": "evidence/public-activity-390.png",
+      "size": 87369,
+      "sha256": "18c5e22dd44c19b75c43f3dd4b0f4cf25d83bb4bbc331a2abbd135461ce6ace3"
+    },
+    {
+      "path": "evidence/public-interface.txt",
+      "size": 290,
+      "sha256": "07b6bf5fb45659e64df2e3dda6d7e79e4dd39418a943df0956b9b2d3f53ad77a"
+    },
+    {
+      "path": "evidence/public-preview-390.png",
+      "size": 91343,
+      "sha256": "b144cf390a64146b2130f22e448caac9f0c554d0eb5f4a0f59ca9bb7355a89ae"
+    },
+    {
+      "path": "evidence/public-review-390.png",
+      "size": 162629,
+      "sha256": "efa660559b3722581a96e113be17fcb3ae6138493377e7c766338d959b987487"
+    },
+    {
+      "path": "evidence/public-review.txt",
+      "size": 219,
+      "sha256": "fd8c967cccefaa73a5e694cc0d153a0d8f68702f927b5456333cadcd9a79d59e"
+    },
+    {
+      "path": "evidence/public-team-browser.txt",
+      "size": 508,
+      "sha256": "6f78691d8490040cf5dd5a66a3401cb46704bcd9cedcaedd195636d9ec9320bf"
+    },
+    {
+      "path": "evidence/registry-v1-local/batch.txt",
+      "size": 1228,
+      "sha256": "4c6714fb2e6cf56274b9b40bb7a50ee989517971e8eb18f6d41b95644ca7c650"
+    },
+    {
+      "path": "evidence/registry-v1-local/dependency-p.txt",
+      "size": 466,
+      "sha256": "488969af7c4fb7379519ad9654594fc7a0cd388a8a977d91329891d06f96d6d9"
+    },
+    {
+      "path": "evidence/registry-v1-local/dependency-r.txt",
+      "size": 466,
+      "sha256": "37b701b17110dc7f8790418937c13ba0c0fe24443f3619a6ce37faf829e100d7"
+    },
+    {
+      "path": "evidence/registry-v1-local/dokimi.txt",
+      "size": 490,
+      "sha256": "fd510c85d6d60ac36c04cfec4d05cb13458594d7c432f37f819ffd5c80f77124"
+    },
+    {
+      "path": "evidence/registry-v1-local/outcomes.txt",
+      "size": 484,
+      "sha256": "5fc723c168f34744b802cb28136bb4d596c0593db0bb6fa37ffcf16b04da3eba"
+    },
+    {
+      "path": "evidence/registry-v1-local/registry.txt",
+      "size": 484,
+      "sha256": "163116a937aa54619c63fe68606613d6d4791274ec275ed5dfc437f46d84b025"
+    },
+    {
+      "path": "evidence/screenshots/home-1440-dark.png",
+      "size": 118657,
+      "sha256": "6072255d31aa15051b5b22c61a34e20fee8c9099f5875c4bd383104a5cb717cd"
+    },
+    {
+      "path": "evidence/screenshots/home-1440-light.png",
+      "size": 117673,
+      "sha256": "48eadcd7f0ec2ee4e6666c00d6119f0e2128608e5435593c303700d7d7bb1262"
+    },
+    {
+      "path": "evidence/screenshots/home-390-dark.png",
+      "size": 81063,
+      "sha256": "287683d2fb022869366a1d030e0ea22b187a826376253e657d707bbac55d53ab"
+    },
+    {
+      "path": "evidence/screenshots/home-390-light.png",
+      "size": 80057,
+      "sha256": "4eaa38d21a9b34de806ff5e75202c1f4a4aad4f2b1224439ad9671f66e454705"
+    },
+    {
+      "path": "evidence/screenshots/home-820-dark.png",
+      "size": 83601,
+      "sha256": "22f7d5e024f6e5a2abe29180b8243c339a855db5303a1c0c3d99e986da1193d9"
+    },
+    {
+      "path": "evidence/screenshots/home-820-light.png",
+      "size": 83178,
+      "sha256": "f56157de7d173bb820eecd8d6bc08ba3d7cffb8f6e79a7c985e8f99bb4eb227e"
+    },
+    {
+      "path": "evidence/spike.md",
+      "size": 30261,
+      "sha256": "26d7ac6e76767978997f510e49a1ab22ba8335284776182ebae10fc0cc80de45"
+    },
+    {
+      "path": "evidence/typescript-checks.txt",
+      "size": 318,
+      "sha256": "f504c630c0b5e81811704df4990be32e3330f8ca1b2038b921738c9fe155aa86"
+    },
+    {
+      "path": "evidence/vercel-deployment.json",
+      "size": 1022,
+      "sha256": "8843c095a6f1e369bd69cbd5864ce701f692580ea973fd2bd1af3875b23d604c"
+    },
+    {
+      "path": "evidence/wugnot-local/attached-account-after.txt",
+      "size": 332,
+      "sha256": "535911df6f7dcc6306edc2d83aa0c6a8c59f543d79aba56a1403e1eb6d51f48b"
+    },
+    {
+      "path": "evidence/wugnot-local/attached-account-before.json",
+      "size": 231,
+      "sha256": "7ca6dd959ee9a11d74e84419b45d3d772633957d171fce7281ff0fa83cd92ea4"
+    },
+    {
+      "path": "evidence/wugnot-local/attached-result.txt",
+      "size": 963,
+      "sha256": "e1f4f244aaf6aea18d95e88837bbae152f77f278b99ac0b63860cfafa09dc036"
+    },
+    {
+      "path": "evidence/wugnot-local/attached-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/attached-tx.json",
+      "size": 572,
+      "sha256": "3d0d46ae4452411d9d7253efecbf91cdf211219d7549dadbc151ab4f118131c0"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-account-after.txt",
+      "size": 333,
+      "sha256": "7b5d8d0f7e9e74b60c5e08ebc8e6265e2a7971038bd20163c8c9bc318c7f4698"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-account-before.json",
+      "size": 232,
+      "sha256": "082e45e497d4660b06ddb1918052b177ab6ac306b5bf6de825085c4282cfae86"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-recipient.txt",
+      "size": 21,
+      "sha256": "33ab261cc518b6e4ca7a3a60934f51e9302debf341dcbfe66ec4736f17d0e48d"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-result.txt",
+      "size": 1164,
+      "sha256": "02dbe5de1e0d7c1923231af603c8b4518032122d97f603ff7990685f43889b1f"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-state.txt",
+      "size": 29,
+      "sha256": "60e610c8c9d5a35b1657f7686a77c67d4201825c0ca269d54d5ac09f07fb457c"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-fail-tx.json",
+      "size": 1956,
+      "sha256": "210a8e6ed76d53ce476b31f47b9aded42ca0d412663d6853b4c200eb6d8fb319"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-account-after.txt",
+      "size": 333,
+      "sha256": "2b97a39d35b75350a5d86fcaa1ed166c047b288f23b17c1a8044260b4bb2920e"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-account-before.json",
+      "size": 232,
+      "sha256": "5dc1b959dc1adc66a81a7a25d8d8b72697ac364f1471ec0b13a8d8cd041e517d"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-recipient.txt",
+      "size": 218,
+      "sha256": "e3b339a7df7b1125e996df69bff7604b8c1bc8586ce5d5b9c04456823af10591"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-result.txt",
+      "size": 699,
+      "sha256": "0609b6c2d8eb4af1f25b4f8d32598b148dfecfbb2ed42c02d9590f7076ce219a"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-state.txt",
+      "size": 29,
+      "sha256": "8c82f00db5230f5e028e6dcd301ddb91531b08139d769d5a01852f3a07c3bffb"
+    },
+    {
+      "path": "evidence/wugnot-local/composition-success-tx.json",
+      "size": 1956,
+      "sha256": "e8c0ccf88fa6519cac1ab403279b571f28e390fce1a00d544648d86e4f44ce10"
+    },
+    {
+      "path": "evidence/wugnot-local/expired-account-after.txt",
+      "size": 332,
+      "sha256": "16b5d68cc19b6db2b6990565e3234c09b7b585cf31d8009556f835bc55f1e06a"
+    },
+    {
+      "path": "evidence/wugnot-local/expired-account-before.json",
+      "size": 231,
+      "sha256": "ffadf2cc182788991f4f871de9e113011e46cd0ec3178ef3ade724e685b255d9"
+    },
+    {
+      "path": "evidence/wugnot-local/expired-result.txt",
+      "size": 921,
+      "sha256": "3e3721023150865f77c197d26b4872ce41a32c8ba2b461304ea438a9a313c562"
+    },
+    {
+      "path": "evidence/wugnot-local/expired-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/expired-tx.json",
+      "size": 520,
+      "sha256": "71c0edc4d2431f13039353b76672e793fedc65b9471f9cedbe1aace23eabe82c"
+    },
+    {
+      "path": "evidence/wugnot-local/fail-account-after.txt",
+      "size": 332,
+      "sha256": "e76f11547dbde075532dab536ae415eb3fed84aa880834d053f3f2aa70a6a9ff"
+    },
+    {
+      "path": "evidence/wugnot-local/fail-account-before.json",
+      "size": 231,
+      "sha256": "1bef2ccee575ba724783095fbad4fa143f81cc708fc3cae2306b6a460b61c8aa"
+    },
+    {
+      "path": "evidence/wugnot-local/fail-result.txt",
+      "size": 1059,
+      "sha256": "336b9e32150af38aeab6032b7b2f17bcfdefd60ce85e2fb6ab4d75462d513499"
+    },
+    {
+      "path": "evidence/wugnot-local/fail-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/fail-tx.json",
+      "size": 1245,
+      "sha256": "21105b6c98c0bdbfb20ec16d00b30d4ca2d40ce0fc7b4c1f66264907de5636ca"
+    },
+    {
+      "path": "evidence/wugnot-local/intermediary-account-after.txt",
+      "size": 332,
+      "sha256": "9321f9e9877d6bf86c1868390096f30aa31c4bbe4d763789d14a274a01bde8bb"
+    },
+    {
+      "path": "evidence/wugnot-local/intermediary-account-before.json",
+      "size": 231,
+      "sha256": "13908cbbc80bb69305550c13c83f24968f22912a5051baf7135a0cc721a0309b"
+    },
+    {
+      "path": "evidence/wugnot-local/intermediary-result.txt",
+      "size": 954,
+      "sha256": "e690921cb95787b2b5e2d03b64b50b4406ad20ccfa933c188bd9ac4f5de7dda0"
+    },
+    {
+      "path": "evidence/wugnot-local/intermediary-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/intermediary-tx.json",
+      "size": 476,
+      "sha256": "79f2f66a42a69ef33f3d1b01874d2b5250f438183689467541dd8f9da53c7fcf"
+    },
+    {
+      "path": "evidence/wugnot-local/invalid-account-after.txt",
+      "size": 332,
+      "sha256": "c4d9c6c017bdc4ad5aeb2917442b41c7a0cdcd3ef26f0cabbf353e0e98132562"
+    },
+    {
+      "path": "evidence/wugnot-local/invalid-account-before.json",
+      "size": 231,
+      "sha256": "7a11e13265c098efd3a77906ad62d620f24cc517cde4a49e412a2feb296db37a"
+    },
+    {
+      "path": "evidence/wugnot-local/invalid-result.txt",
+      "size": 942,
+      "sha256": "2f36418d533940fa8ec408e1f72d2677400490db1df0ac563921ba71e8c617b7"
+    },
+    {
+      "path": "evidence/wugnot-local/invalid-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/invalid-tx.json",
+      "size": 529,
+      "sha256": "d14e949aa8842e05fe5ec9766f0cb186ac0c49e6d89d8d755a768ba30b41413a"
+    },
+    {
+      "path": "evidence/wugnot-local/negative-account-after.txt",
+      "size": 332,
+      "sha256": "98547fdeb8c603ef9c37f5e521af070e9e1dd25ed96693e80760be1a2f72dd87"
+    },
+    {
+      "path": "evidence/wugnot-local/negative-account-before.json",
+      "size": 231,
+      "sha256": "3739e7a3c3689d1a30f1759d44e28dced8e94782e9d89327b3f2738b50ef80b7"
+    },
+    {
+      "path": "evidence/wugnot-local/negative-result.txt",
+      "size": 941,
+      "sha256": "0c0c79e9032349b4afaed2e8e43523823a44bc21ca7fb3834f1daab1cbc1de75"
+    },
+    {
+      "path": "evidence/wugnot-local/negative-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/negative-tx.json",
+      "size": 567,
+      "sha256": "cd87722a01dd7626bb1942f5152a7308987525fe6b2723f5892d59a7a9f7c2c0"
+    },
+    {
+      "path": "evidence/wugnot-local/signer-account-after.txt",
+      "size": 332,
+      "sha256": "d9d8c729807dc9c2d6906c98a7fe56d0993c0fd432aee2b0f67d8bfbe9331881"
+    },
+    {
+      "path": "evidence/wugnot-local/signer-account-before.json",
+      "size": 231,
+      "sha256": "033bc032a68cf49acbbe09f7b1e9e27231af9fb774786958fe2d2ef52e86ba5a"
+    },
+    {
+      "path": "evidence/wugnot-local/signer-result.txt",
+      "size": 934,
+      "sha256": "6499071d1d01d4753228a780d40f25d41026925679b29b44307ea4425facd808"
+    },
+    {
+      "path": "evidence/wugnot-local/signer-state.txt",
+      "size": 26,
+      "sha256": "a91e61a7d35d1934be4d36b58464046beb634099e8271ef15e71e578d21c0a2f"
+    },
+    {
+      "path": "evidence/wugnot-local/signer-tx.json",
+      "size": 566,
+      "sha256": "3f7bbad9cbc0631a956893dd1bd530e0791b59436d2326815b17e7050805b8d7"
+    },
+    {
+      "path": "evidence/wugnot-local/success-account-after.txt",
+      "size": 333,
+      "sha256": "6ac28029ad93316da44d26927ee09af3b0cfddee79976a2c2b34317f6a20af74"
+    },
+    {
+      "path": "evidence/wugnot-local/success-account-before.json",
+      "size": 231,
+      "sha256": "feb9109145b3ce2f61e534e0d80faae0d49b3296e76c91166ef8b2abe514cf94"
+    },
+    {
+      "path": "evidence/wugnot-local/success-result.txt",
+      "size": 742,
+      "sha256": "baba8db3bea5ab31387b56f9dc295af673bdb7a3b92f1403bbb428f92607becb"
+    },
+    {
+      "path": "evidence/wugnot-local/success-state.txt",
+      "size": 29,
+      "sha256": "60e610c8c9d5a35b1657f7686a77c67d4201825c0ca269d54d5ac09f07fb457c"
+    },
+    {
+      "path": "evidence/wugnot-local/success-tx.json",
+      "size": 1245,
+      "sha256": "727f2f1d0a39231a54699840aa1e14f2750dcc21ff9b41e61b8a48ca1044e062"
+    },
+    {
+      "path": "examples/apps/wrap.json",
+      "size": 509,
+      "sha256": "a86e2eab2506b164765fbc8ca7b5eb39ca3bfda0c0094aed5ff9d166edc9b238"
+    },
+    {
+      "path": "examples/recipes/README.md",
+      "size": 319,
+      "sha256": "e13e63936d0ce8b43224d403e8e3f60876717b5d463b4d71d0599aba1ef5f214"
+    },
+    {
+      "path": "examples/recipes/unpublished.json",
+      "size": 488,
+      "sha256": "858f2b4f5204c33af012cac14bfeb95eae8c8d1c738e1a3dd0bce40306f9b36c"
+    },
+    {
+      "path": "gnowork.toml",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "historical/CLAUDE.md",
+      "size": 4273,
+      "sha256": "3d5cbcbf77e7cc1a4d83455ae0176e13cc334d37a6a4d3282fb8d55a15653f59"
+    },
+    {
+      "path": "historical/PROGRESS.md",
+      "size": 12660,
+      "sha256": "dee7c1f0abbf4ef14aab7cfb5511b7ac65307037b267732a0ed4b919aac1af85"
+    },
+    {
+      "path": "historical/README.md",
+      "size": 920,
+      "sha256": "573c3c7c822b2bc224843669e631f6266d3f5c727c4e37a44d6fe557dceb693c"
+    },
+    {
+      "path": "historical/SCREENING.md",
+      "size": 2417,
+      "sha256": "2d7665cb3e1bb14db3b89469f0950eb4047978d8a02659b6d6133de8d2584fb4"
+    },
+    {
+      "path": "historical/SIGNING.md",
+      "size": 7015,
+      "sha256": "826ca79f8d77f43a576f055cbe404df9b2c4f5a4237f97e34246ef5ab51d6eab"
+    },
+    {
+      "path": "historical/START-HERE.txt",
+      "size": 850,
+      "sha256": "494d4946f6313ed6e7ef17e90fb8ec69dcbb6ef358337236271752dc9108095a"
+    },
+    {
+      "path": "historical/public/verify.html",
+      "size": 2338,
+      "sha256": "be3e439a795ecbdfd26d35e01dd3db9bc0b30787f82614dea5b9c31c25e69a6e"
+    },
+    {
+      "path": "historical/scripts/owner-onyx-simulate.py.txt",
+      "size": 3151,
+      "sha256": "e354cb115eefbf318ecc23dfcd8a32e2025ee1ae46eb927e85c34f65587e8c1f"
+    },
+    {
+      "path": "historical/scripts/sign-onyx-batch.py.txt",
+      "size": 3317,
+      "sha256": "f6efc8dd34f89e3033c684b12a4b1ae3758f812b91580e457034f08d0ba47e92"
+    },
+    {
+      "path": "historical/scripts/verify-onyx.mjs.txt",
+      "size": 1951,
+      "sha256": "3279acb5c523a361336cb35b774a1838874e7d6639e8b1687bff313dab59c28b"
+    },
+    {
+      "path": "index.html",
+      "size": 400,
+      "sha256": "28f794bb27dcaec7e6f9ce47f17fb5fdf495f7c6f985943c085b9fca30bf744f"
+    },
+    {
+      "path": "integration-sources/dokimi/LICENSE",
+      "size": 1071,
+      "sha256": "a848829139a7ba33265a603399363b13a2a0b64fc168852e88de53ffbedfb1e3"
+    },
+    {
+      "path": "integration-sources/dokimi/README.md",
+      "size": 512,
+      "sha256": "2977a0694de201b1a4c19da5330a5c96f23824d8c3e50b45bf383c1f23cf286d"
+    },
+    {
+      "path": "integration-sources/dokimi/p/dokimi.gno",
+      "size": 11584,
+      "sha256": "fb01506da4c2a507906f7697ef37213c13437a622c797e0bb70bcfa83d3bc4a1"
+    },
+    {
+      "path": "integration-sources/dokimi/p/gnomod.toml",
+      "size": 85,
+      "sha256": "69ce07e9e02854ffd45f98840a57b9d2cd5f1d63c16b3f92411ca8a846af8cec"
+    },
+    {
+      "path": "integration-sources/dokimi/r/dokimi.gno",
+      "size": 10954,
+      "sha256": "877871b61380924179300d62091524574d52b3cb01e4f8dcfbfd951c1c99594c"
+    },
+    {
+      "path": "integration-sources/dokimi/r/gnomod.toml",
+      "size": 85,
+      "sha256": "c2bd70de2733ac9e4c9e0dac637e620ec35339c9462d8f4010fea303e4033f9a"
+    },
+    {
+      "path": "integration-sources/dokimi/r/render.gno",
+      "size": 13760,
+      "sha256": "92f137d17aa5363239b22dba20d428932b67cc526bb909bf0989bc166dfcf096"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 73292,
+      "sha256": "13c636762c5f936055e7a05ceda216ae4a42d46c002535eeb7c1563d302bc35a"
+    },
+    {
+      "path": "package.json",
+      "size": 769,
+      "sha256": "680561e363f9d0be6a6842cdded5baebb8090a52c830041f49c8270bc3bddc76"
+    },
+    {
+      "path": "packages/core/address.test.ts",
+      "size": 521,
+      "sha256": "7498fb276185fedd83cb3c534d03869188b7936e0dd18b2af6ade39e65d7cdf4"
+    },
+    {
+      "path": "packages/core/address.ts",
+      "size": 421,
+      "sha256": "af2a700c74a30db8c47b0da2e4d674c4056c9eaa09498b96f75834ebdcbee00a"
+    },
+    {
+      "path": "packages/core/contracts.test.ts",
+      "size": 2210,
+      "sha256": "50f497a163a14c3519177649fa97f0985a08713633d4763e4746404784d948fe"
+    },
+    {
+      "path": "packages/core/contracts.ts",
+      "size": 2526,
+      "sha256": "083eb4992c1ade7222eff7c61714db7ce550bd40cb0e9fc8e58081bba2b9c860"
+    },
+    {
+      "path": "packages/core/deployment.test.ts",
+      "size": 1170,
+      "sha256": "4437b1e004209a61387bf6cf19b7b28c376a3b3ea70b2dad79d3fde74d4d2a52"
+    },
+    {
+      "path": "packages/core/deployment.ts",
+      "size": 449,
+      "sha256": "7f05132abc493a680ed35833274a567c1141696e945febc4b6d38ffcd19d800e"
+    },
+    {
+      "path": "packages/core/document.ts",
+      "size": 1049,
+      "sha256": "12fb5cec6f0aa1648dab8c3e47057c84139495e81e180dfcf74c73c92ce8b067"
+    },
+    {
+      "path": "packages/core/index.ts",
+      "size": 593,
+      "sha256": "79061d1913aca5dddd65706d96d6de1f0b81ad01d05a3e1be3e1f03f115bb03e"
+    },
+    {
+      "path": "packages/core/interface.test.ts",
+      "size": 1514,
+      "sha256": "fd95c296b10f18913e0b95633c8d063833970241cea8f1083ea76b0e94fc0a99"
+    },
+    {
+      "path": "packages/core/interface.ts",
+      "size": 1300,
+      "sha256": "367d769090f3f14c1cda134d8dcc6de26496650a3378743549cab97002fa4ab0"
+    },
+    {
+      "path": "packages/core/local-recipe.test.ts",
+      "size": 3191,
+      "sha256": "e7d852a44c9134e8e59c4761e29302e114536e40157a792746cc432ef7d2c2ac"
+    },
+    {
+      "path": "packages/core/local-recipe.ts",
+      "size": 5485,
+      "sha256": "6abbac532adcdeb1743bbe3d7cb54d42c4fa281e99b92270d9c0d97139fa35c8"
+    },
+    {
+      "path": "packages/core/onyx.test.ts",
+      "size": 5675,
+      "sha256": "4e1bbdba5ad377a8cf751600e091c44983117d8f482bb6a912750177d45d3041"
+    },
+    {
+      "path": "packages/core/onyx.ts",
+      "size": 8766,
+      "sha256": "9d35a4d37b57bddde09fca13582fa2c552e4fce6cea11a37c2a3c3c3cd04e64a"
+    },
+    {
+      "path": "packages/core/paths.ts",
+      "size": 451,
+      "sha256": "f7534d8a52e20d5d165eef61cac3e1c2ab61f3059e0dde094003e3414a931722"
+    },
+    {
+      "path": "packages/core/recipe.test.ts",
+      "size": 1275,
+      "sha256": "4af1a65d0289057e984c36a8cc783aa5ed117e8fdcd20a34e3c6bff95cf1ac1b"
+    },
+    {
+      "path": "packages/core/recipe.ts",
+      "size": 2139,
+      "sha256": "f50c278b98c2a6b94a8360151f876673c30ded6e8b6e66b6b33c4d8aec5fd260"
+    },
+    {
+      "path": "packages/core/registry.ts",
+      "size": 2429,
+      "sha256": "eaca4a47440f6a48cfa8a6a12d7157d9ee656f89f2b3a8606706b202e1980e13"
+    },
+    {
+      "path": "packages/core/release.ts",
+      "size": 700,
+      "sha256": "ffa2ef88ca38660875fb1599f7a18926aff1c9d347be212ee8c17a972d1bcb60"
+    },
+    {
+      "path": "packages/core/rpc.test.ts",
+      "size": 7710,
+      "sha256": "7455ddf06b00ead9da0201c5e952237403ec8f7bb235a9011470d3596dbdd20a"
+    },
+    {
+      "path": "packages/core/rpc.ts",
+      "size": 13179,
+      "sha256": "6491c7055becbafbe00782df6191a884a2dbe6e33025e718d2be840c07666655"
+    },
+    {
+      "path": "packages/core/transaction-comparison.test.ts",
+      "size": 1423,
+      "sha256": "48bf0b565a62a0011fc3ed129c87547fdeb2ec0b13fcff95f3a1517dca630255"
+    },
+    {
+      "path": "packages/core/transaction-comparison.ts",
+      "size": 2009,
+      "sha256": "067ea4628032040238cdeb9b4ca89a76a04165708b0f5b447be70598a4c5df25"
+    },
+    {
+      "path": "public/icon.svg",
+      "size": 231,
+      "sha256": "98d525d660c3f11ba0d4bcfb1a5d6abff889d93983a169bb2f9d13f2257e556b"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "size": 217,
+      "sha256": "f953fcb8d7f312e8b597c88ee6979af5d142a8dd5c50288412acbc1ac8b91fa4"
+    },
+    {
+      "path": "public/verify.css",
+      "size": 695,
+      "sha256": "8d0b10f1cc13c94a701f869e35c50685aa085172a191e786481775027a731c8e"
+    },
+    {
+      "path": "public/verify.html",
+      "size": 858,
+      "sha256": "d54d943650684a5910b1af4974d57d557606c3f2013b9c986aacf0b9d2aaef0a"
+    },
+    {
+      "path": "scripts/benchmark.mjs",
+      "size": 475,
+      "sha256": "c20e1e2a93f8c2132a7792f94633195fa2bc17b6f2a385163774cbd1590bb405"
+    },
+    {
+      "path": "scripts/browser-live.mjs",
+      "size": 1768,
+      "sha256": "290ef5e4512bd5ec65fd822399386f9ab79e03f131a865474f9c076c97d7bd59"
+    },
+    {
+      "path": "scripts/check-handover.py",
+      "size": 1489,
+      "sha256": "2dbf611abc84ad82dea847a889c36dc2f3e744c3c02d4d3836dfd1c70f7d8278"
+    },
+    {
+      "path": "scripts/compile-local.mjs",
+      "size": 1134,
+      "sha256": "2dc36c97a59d89cecd5a69ab6eb3cd9594a31a463d004ecb4239e4e82d164ff5"
+    },
+    {
+      "path": "scripts/desktop.mjs",
+      "size": 3748,
+      "sha256": "8e00aa28c5495fd2346b92561b041dbcaabab68f14b5ce77340afc23b0e04a5e"
+    },
+    {
+      "path": "scripts/e2e.mjs",
+      "size": 6429,
+      "sha256": "f9a74ec57252c372b840d3bc5e22c230cbc890befd0149ab9c70376a634de064"
+    },
+    {
+      "path": "scripts/e2e.sh",
+      "size": 499,
+      "sha256": "1018601e24f1cfda03965aaba6bd9e70c4792d89dc13415d69a2a4af1a59ee07"
+    },
+    {
+      "path": "scripts/interface-live.mjs",
+      "size": 2447,
+      "sha256": "3eb2ddd5cd55ff0718ce00c2249fbd1f0b781da9635b8d8d9ced701ea42852a4"
+    },
+    {
+      "path": "scripts/motive.mjs",
+      "size": 5344,
+      "sha256": "17f322590f41a676fbf50dc0c6a47eac6cd56c7b6e15f5ea104649f4a70fb148"
+    },
+    {
+      "path": "scripts/offline.mjs",
+      "size": 1152,
+      "sha256": "2503cfec89da499c5e30c837023c2fe352635a578e69833806b123290ceb7d64"
+    },
+    {
+      "path": "scripts/prepare-deployment.mjs",
+      "size": 2349,
+      "sha256": "08380baf05132022d169a31d2573cebc720b85ee3fc764d8ab34435edf2cab5a"
+    },
+    {
+      "path": "scripts/receipt.mjs",
+      "size": 2047,
+      "sha256": "9b92495c6fd909d05027a9419069e9269b952f05fb00a6a7127e54aca8e8f5fe"
+    },
+    {
+      "path": "scripts/record-demo.mjs",
+      "size": 2938,
+      "sha256": "b325eb3e74b9b188caf603b9367ff9abe90ef2c342a11fef1b48f07c67e8f70b"
+    },
+    {
+      "path": "scripts/review.mjs",
+      "size": 659,
+      "sha256": "f406cb27a455df4f480b16d9a66158c46fda4aac272fc7b164523f16b38d5c32"
+    },
+    {
+      "path": "scripts/setup-gno.sh",
+      "size": 1130,
+      "sha256": "9defa47c89fefe4a96db68fdb61d9734c5913985e2656d4e5b1fedc36c3a0bcd"
+    },
+    {
+      "path": "scripts/verify-dokimi-local.sh",
+      "size": 5825,
+      "sha256": "73e13ec91290b89e527391037bacadc18d5be008ef7ee14f31d40113d1054337"
+    },
+    {
+      "path": "scripts/verify-local.sh",
+      "size": 8369,
+      "sha256": "505479dc4fe3fe3130c349ff7402d9a68be8135a2298621bf51d143fc346b2c6"
+    },
+    {
+      "path": "scripts/verify-owner-packages-local.sh",
+      "size": 7899,
+      "sha256": "e437b5c0abfcd4044e4d02560cb5e956eb070182fca83d80dfaebc57c9fad820"
+    },
+    {
+      "path": "scripts/verify-registry-local.sh",
+      "size": 5551,
+      "sha256": "70b90534699a74e11f8bc99b18fa9afdee81d75f5db4440b227f7647f94b7a19"
+    },
+    {
+      "path": "scripts/verify-txdraft.sh",
+      "size": 1928,
+      "sha256": "b2ff9b089fc5101dc34eba531b34a8699890a1acad69578bff0c6f53979c4dc0"
+    },
+    {
+      "path": "scripts/verify-txinspect.sh",
+      "size": 3003,
+      "sha256": "02d1693ff5bfbd1eecb04be80d46368a169286fd7d7b70bcba52fc2f997ff657"
+    },
+    {
+      "path": "scripts/verify-wugnot-local.sh",
+      "size": 9238,
+      "sha256": "f6ff27199e3d754663968caf8093f9b98925c086a755e9541a1cd2b168847cec"
+    },
+    {
+      "path": "specifications/MOTIVE_Design_and_UX.md",
+      "size": 16441,
+      "sha256": "1ae32badd4448769513639ce649586883b69ed2f5d43b972bb34fc8d25dbdeb5"
+    },
+    {
+      "path": "specifications/MOTIVE_Implementation_Requirements.md",
+      "size": 14662,
+      "sha256": "7c409bff80398e02de2e16ceff5ce3247514ea6b2c782015972c934e6fc8e3f8"
+    },
+    {
+      "path": "specifications/MOTIVE_Integration_and_Evidence.md",
+      "size": 14359,
+      "sha256": "99774745bda6cab69d9a932453cfd743d8e48fe90994e334b1198f3ecd6374b7"
+    },
+    {
+      "path": "specifications/MOTIVE_Master_Builder_Prompt.md",
+      "size": 2272,
+      "sha256": "a539a270c4a369dc74f0cc35f2a02c78cc3cd14d9748f06d641f8cf00611942a"
+    },
+    {
+      "path": "specifications/MOTIVE_Product_Specification.md",
+      "size": 39120,
+      "sha256": "4d77c350e8df792ecb75bcc4f98ae3a40e13a62de1aa8b01afbcc1cae6b43ea1"
+    },
+    {
+      "path": "specifications/MOTIVE_Product_Specification.pdf",
+      "size": 100376,
+      "sha256": "9d4269419a4ad9246c4e849783ede5f3867b34c6a758826f94b4156303aa7f4c"
+    },
+    {
+      "path": "specifications/MOTIVE_Technical_Handover.md",
+      "size": 29721,
+      "sha256": "2da14b95c176e6a85d0f5b6bcb1c306fed62a373df3fabc9938f21b4fff5a3e1"
+    },
+    {
+      "path": "src/AccountPanel.tsx",
+      "size": 3308,
+      "sha256": "6f8396f8d835ded5d1f39f49f147cd7cc88a4886eb8f2dc96c01df10c4426ad8"
+    },
+    {
+      "path": "src/ActivityPanel.tsx",
+      "size": 4065,
+      "sha256": "bfc5a986f2e21ecb80fc5b1deb6065b8729ac4e42e787b4dbb842662bb7fa9e0"
+    },
+    {
+      "path": "src/Catalogue.tsx",
+      "size": 1318,
+      "sha256": "15581bf269eead41ac66dfc3cd0b7e9eef1207918d18ddb859de6d79d1543136"
+    },
+    {
+      "path": "src/Composer.tsx",
+      "size": 8731,
+      "sha256": "37e7ce5cdb2913b2670e95325512b805b5cd6f48942a18870b974c3dcd64b75a"
+    },
+    {
+      "path": "src/Interface.tsx",
+      "size": 1849,
+      "sha256": "082e9eee7d138a975f5a8bc59ec8265fe36cdd31c80ff660883ac003b67e788d"
+    },
+    {
+      "path": "src/ManifestPreview.tsx",
+      "size": 5086,
+      "sha256": "3a106783f2e5f7f27d0da42a135b1d599a347175e88109f490a3898e8bad161f"
+    },
+    {
+      "path": "src/Studio.tsx",
+      "size": 3960,
+      "sha256": "9a0995fbcec482154a87a9f6240bbd2d4cea397b2f8cf37bc490ea74851d7676"
+    },
+    {
+      "path": "src/main.tsx",
+      "size": 11294,
+      "sha256": "b81f933adb88f5c7a7eec0337c96643f4c1613dc9047424d63ae02299f4b70a2"
+    },
+    {
+      "path": "src/style.css",
+      "size": 10716,
+      "sha256": "41b65ec04506c3784419cfd3147cebcf3fb7cd2c3db6b079f830665625eb1401"
+    },
+    {
+      "path": "tools/txinspect/cmd/txdraft/main.go",
+      "size": 2337,
+      "sha256": "cd5426d40d0cdea87d974da66239bdbaa90fdb52578a197d53bb9492c3b67136"
+    },
+    {
+      "path": "tools/txinspect/cmd/txverify/main.go",
+      "size": 3286,
+      "sha256": "09fded58af6504320fdf0633f369783103165dda7188e99e48ae261164b7c253"
+    },
+    {
+      "path": "tools/txinspect/go.mod",
+      "size": 3070,
+      "sha256": "9296ab8da716afbe5e7354f5002ba3d5bc8dde55a35625ad70462f5d3b7bf500"
+    },
+    {
+      "path": "tools/txinspect/go.sum",
+      "size": 18339,
+      "sha256": "0a6710e52bfb622b850cea94bf2ddf57811e5b24e0296ac9870d321acd96c6e5"
+    },
+    {
+      "path": "tools/txinspect/main.go",
+      "size": 2604,
+      "sha256": "92b1e9a7a44fb5cf4e9f733402b2497d3abd5fba8ac2033708021e9548868cea"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 363,
+      "sha256": "421903756eb51de041288949297704124fb531fd729891ce5b37411ebe3cc8cf"
+    },
+    {
+      "path": "vercel.json",
+      "size": 797,
+      "sha256": "374c8a57b70c362e137cfd2ff28970fc6d84afe339fd6671bcf9206bd9768a07"
+    },
+    {
+      "path": "vite.config.ts",
+      "size": 129,
+      "sha256": "1ee9d3a23d6a8411600f5353ff975952efae0ddb9ed357e4b86f29e7104bd162"
+    }
+  ]
+}

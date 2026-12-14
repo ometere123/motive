@@ -1,0 +1,28 @@
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {owner,paths,checkFile,digest} from '../packages/core/onyx.ts';
+import {observeTransaction,getRealmFunctions} from '../packages/core/rpc.ts';
+
+const expected='hSmkMVPMa7Texh9W2UMllk/GHbAGHV4APuTd7f90E6c=';
+const approval=resolve('evidence/onyx-proposal/outcomes.unsigned.json');
+if(await digest(readFileSync(approval,'utf8'))!=='bf0f3b760694142e1a4f3b21d0f11f895f384fc1b5e7c41a093534adf7ecaa1f')throw Error('Approval changed');
+const [obs,functions]=await Promise.all([
+ observeTransaction('onyx-1','1859104',expected),
+ getRealmFunctions('onyx-1',paths.guard),
+ checkFile(paths.guard,'outcomes.gno','a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa')
+]);
+if(obs.nodeReportedResult!=='success'||!functions.some(x=>x.FuncName==='AssertDeadline'))throw Error('Deployment unavailable');
+const dir=mkdtempSync(join(tmpdir(),'motive-'));
+const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8'});
+try{
+ const raw=join(dir,'tx.b64'), signed=join(dir,'tx.json');
+ writeFileSync(raw,obs.transactionBase64);
+ const go=resolve('.tools/go/bin/go');
+ const decoded=JSON.parse(run(go,['-C','tools/txinspect','run','.','--decode-base64',raw]));
+ if(decoded.hashBase64!==expected)throw Error('Hash mismatch');
+ writeFileSync(signed,JSON.stringify(decoded.transaction));
+ const signature=run(go,['-C','tools/txinspect','run','./cmd/txverify','-chain','onyx-1','-account','9214','-sequence','0','-signer',owner,approval,signed]);
+ console.log(JSON.stringify({hash:expected,height:obs.height,observedAt:obs.observedAt,index:obs.index,signature:signature.trim(),sourceMatched:true,functions:functions.map(f=>f.FuncName),result:obs.nodeReportedResult,trust:'Public node, no consensus inclusion proof'},null,2));
+}finally{rmSync(dir,{recursive:true})}

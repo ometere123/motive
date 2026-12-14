@@ -1,0 +1,1226 @@
+{
+  "network": "onyx-1",
+  "realm": "gno.land/r/gnoland/boards2/v0",
+  "nodeHeightBeforeQuery": "1834459",
+  "functions": [
+    {
+      "FuncName": "GetBoard",
+      "Params": [
+        {
+          "Name": "id",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "struct{id uint64; name string; aliases []string; readonly bool; threadCount int; memberCount int; creator .uverse.address; createdAt int64; updatedAt int64}",
+          "Value": ""
+        },
+        {
+          "Name": ".res.1",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetThread",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "struct{id uint64; originalBoardID uint64; originalThreadID uint64; boardID uint64; title string; body string; hidden bool; readonly bool; commentCount int; repostCount int; flagCount int; creator .uverse.address; createdAt int64; updatedAt int64}",
+          "Value": ""
+        },
+        {
+          "Name": ".res.1",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetComment",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "commentID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "struct{id uint64; boardID uint64; threadID uint64; parentID uint64; body string; hidden bool; replyCount int; flagCount int; creator .uverse.address; createdAt int64; updatedAt int64}",
+          "Value": ""
+        },
+        {
+          "Name": ".res.1",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetBoards",
+      "Params": [
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Board",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetThreads",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Thread",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetMembers",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Member",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetReposts",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Thread",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetFlags",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "commentID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Flag",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetComments",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Comment",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetReplies",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "commentID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "start",
+          "Type": "int",
+          "Value": ""
+        },
+        {
+          "Name": "count",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "[]gno.land/p/gnoland/boards/exts/hub/v0.Comment",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "SetHelp",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "content",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "SetRequiredAccountAmount",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "amount",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "SetPermissions",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "p",
+          "Type": "interface {HasPermission func(.uverse.address, gno.land/p/gnoland/boards/v0.Permission) bool; HasRole func(.uverse.address, gno.land/p/gnoland/boards/v0.Role) bool; HasUser func(.uverse.address) bool; IterateUsers func(int, int, gno.land/p/gnoland/boards/v0.UsersIterFn) bool; RemoveUser func(.uverse.address) bool; SetUserRoles func(.uverse.address, ...gno.land/p/gnoland/boards/v0.Role); UsersCount func() int; WithPermission func(.uverse.address, gno.land/p/gnoland/boards/v0.Permission, gno.land/p/gnoland/boards/v0.Args, func())}",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "SetRealmNotice",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "message",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "GetBoardIDFromName",
+      "Params": [
+        {
+          "Name": ".arg_0",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "name",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res_0",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "found",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "BoardCount",
+      "Params": null,
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "int",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "CreateBoard",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "name",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "listed",
+          "Type": "bool",
+          "Value": ""
+        },
+        {
+          "Name": "open",
+          "Type": "bool",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "RenameBoard",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "name",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "newName",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "CreateThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "title",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "body",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "CreateReply",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "replyID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "body",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "CreateRepost",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "destinationBoardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "title",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "body",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "DeleteThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "DeleteReply",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "replyID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "EditThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "title",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "body",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "EditReply",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "replyID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "body",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "RemoveMember",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "member",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "IsMember",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "HasMemberRole",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "member",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "role",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "ChangeMemberRole",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "member",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "role",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "Ban",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "hours",
+          "Type": "uint",
+          "Value": ""
+        },
+        {
+          "Name": "reason",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "Unban",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "reason",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "IsBanned",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "SetFlaggingThreshold",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threshold",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "GetFlaggingThreshold",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "int",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "FlagThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "reason",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "FlagReply",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "replyID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "reason",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "FreezeBoard",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "UnfreezeBoard",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "IsBoardFrozen",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "FreezeThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "UnfreezeThread",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "IsThreadFrozen",
+      "Params": [
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "threadID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "InviteMember",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "role",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "InviteMembers",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "invites",
+          "Type": "...gno.land/r/gnoland/boards2/v0.Invite",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "RequestInvite",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AcceptInvite",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "RevokeInvite",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "boardID",
+          "Type": "uint64",
+          "Value": ""
+        },
+        {
+          "Name": "user",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "LockRealm",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "lockRealmMembers",
+          "Type": "bool",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "IsRealmLocked",
+      "Params": null,
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "AreRealmMembersLocked",
+      "Params": null,
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Render",
+      "Params": [
+        {
+          "Name": "path",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    }
+  ],
+  "scope": "read observation; writes not authorized"
+}

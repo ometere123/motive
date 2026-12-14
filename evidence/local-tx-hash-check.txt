@@ -1,0 +1,3 @@
+fail hash matches captured local node result: xFlPyU1NWDW54yW8A1PuugETsWSQ4wwq/NuMKCsRRgk=
+success hash matches captured local node result: Dhyk4BCt3QiEWHaYyjY8p/TXAt5IUeHhb3Gfrc9s5tM=
+PASS: Amino transaction hash comparison only; signature, inclusion and outcome are not verified.

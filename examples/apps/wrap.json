@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "wrap-review",
+  "version": 1,
+  "name": "Wrap review",
+  "publisher": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
+  "network": "onyx-1",
+  "realm": "gno.land/r/gnoland/wugnot",
+  "components": [
+    {"type":"text","text":"MOTIVE example. Unpublished. Read the original WUGNOT view and review wrapping a whole number of ugnot."},
+    {"type":"read","label":"WUGNOT realm","readId":"realm-render"},
+    {"type":"action","label":"Review wrap","adapterId":"wugnot-wrap-v1"}
+  ]
+}

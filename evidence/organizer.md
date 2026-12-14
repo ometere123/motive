@@ -1,0 +1,3 @@
+# Organizer notice observation
+
+Source: https://teapawt.net/_gnoland, fetched 2026-12-13. The notice says the first funding batch was already distributed; for the second and final round it lists screening cutoff Dec 16 at 01:00 UTC, final distribution by Dec 16 at 13:00 UTC, and final submission Dec 18 at 01:00 UTC. It asks developers to ensure their package compiles, passes GPAS and is live on testnet; only the latest DoraHacks submission is considered. The notice also calls for the same key used for testnet deployment on mainnet and a mainnet Gnoweb link and package path in the BUIDL details. This observation does not establish MOTIVE eligibility or guaranteed funding.

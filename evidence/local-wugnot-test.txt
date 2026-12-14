@@ -1,0 +1,24 @@
+expired: TX HASH:    DWl++kjc+6XQaZp7QZrurHoCC1R/Yn3hk3BRyV8BPrM=
+GAS USED:   1179618
+signer: TX HASH:    vYVxgngnHMzZ3SgzdWiyXXOxWBNV9OJ+Y/fi7zgUbto=
+GAS USED:   1176901
+invalid: TX HASH:    CqsMsnCuWETMVFzfZGzgL2HivrGFM9CtkKZbHtv9w94=
+GAS USED:   1328995
+negative: TX HASH:    gV+WiKQ8Ou0fQybbnNeqs/xCqKGyba0ATiswonXmyZ4=
+GAS USED:   6695089
+attached: TX HASH:    7cz9FjOIeqhUsev7Itl1Ku85uhgH4PRs543xf0mYaBs=
+GAS USED:   1785156
+intermediary: TX HASH:    S/syxGOvhQ7Qg4Oxk2/C47enngOcVFbKjjnMT3yMxJc=
+GAS USED:   2019351
+fail: TX HASH:    0r6GWINXGObB0Jnjxadse4/fhlgT0HkbaWZW/UuR6xY=
+GAS USED:   18862605
+success: TX HASH:    BYFYryNdQxdMRbSn0FqsTnFu1brdUPIC8/4aMFYCPEI=
+GAS USED:   18859600
+STORAGE FEE:    104300ugnot
+TOTAL TX COST:  129300ugnot
+PASS: local upstream WUGNOT deposit rollback and success, and expired deadline. Not public-chain execution.
+composition-fail: TX HASH:    fW59rvx7f5Yx1azVJS55OGW1ngSaAwQapATBVJ3s6ak=
+GAS USED:   29535684
+composition-success: TX HASH:    qltnY/de/Snwwcvt1O/mE5exjmUlQnJ/ZaQke9mgwFM=
+GAS USED:   29532679
+PASS: local WUGNOT and native transfer composition rolls back and commits as a single transaction.

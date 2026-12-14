@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Sign the Onyx registry and Dokimi guard batch and simulate it; never broadcast it."""
+import base64
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+
+RPC = 'https://rpc.latest.testnets.gno.land'
+OWNER = 'g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y'
+DIGEST = '4c4f8c5cf1d096a849dc595737e0b5c6f6b4f2f0b9da76789f0baf8c83da80be'
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+APPROVED = ROOT / 'evidence/onyx-proposal/registry-and-dokimi.unsigned.json'
+SIGNED = pathlib.Path.cwd() / 'motive-onyx-batch.signed.json'
+
+def request(path, query=None):
+    url = RPC + path
+    if query is not None:
+        url += '?' + urllib.parse.urlencode(query)
+    with urllib.request.urlopen(url, timeout=20) as response:
+        result = json.load(response)
+    if result.get('error') or 'result' not in result:
+        raise ValueError('RPC error')
+    return result['result']
+
+def query(path):
+    response = request('/abci_query', {'path': json.dumps(path), 'data': '""'})['response']['ResponseBase']
+    if response.get('Error') or not response.get('Data'):
+        raise ValueError('ABCI query failed: ' + path)
+    return json.loads(base64.b64decode(response['Data'], validate=True))
+
+def main():
+    data = APPROVED.read_bytes()
+    if hashlib.sha256(data).hexdigest() != DIGEST:
+        raise ValueError('approved transaction digest mismatch')
+    status = request('/status')
+    if status['node_info']['network'] != 'onyx-1' or status['sync_info']['catching_up']:
+        raise ValueError('wrong chain or node catching up')
+    expected = {'code_submission_policy': 'inert', 'storage_price': '100ugnot', 'inert_submission_charge': ''}
+    for name, value in expected.items():
+        if query('params/vm:p:' + name) != value:
+            raise ValueError('network parameter changed: ' + name)
+    account = query('auth/accounts/' + OWNER)['BaseAccount']
+    if account['address'] != OWNER:
+        raise ValueError('account address mismatch')
+    if (account['coins'], account['account_number'], account['sequence']) != ('298772200ugnot', '9214', '1'):
+        raise ValueError('balance changed; obtain fresh review')
+    if SIGNED.exists():
+        raise ValueError('signed output already exists; resolve prior attempt first')
+    import os
+    with os.fdopen(os.open(SIGNED, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'wb') as handle:
+        handle.write(data)
+    print('Onyx height', status['sync_info']['latest_block_height'], 'account', account['account_number'], 'sequence', account['sequence'], flush=True)
+    subprocess.run(['gnokey', 'sign', '-chainid', 'onyx-1', '-account-number', str(account['account_number']), '-account-sequence', str(account['sequence']), '-tx-path', str(SIGNED), OWNER], check=True)
+    subprocess.run(['gnokey', 'broadcast', '-dry-run', '-remote', RPC + ':443', str(SIGNED)], check=True)
+    print('Simulation command completed. Share its full output for review; no broadcast was attempted.')
+
+raise SystemExit('Retired deployment identity. New signing and recovery arrangement required. No signing or broadcast attempted.')
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (Exception, KeyboardInterrupt) as exc:
+        print('STOP:', exc, file=sys.stderr)
+        sys.exit(1)

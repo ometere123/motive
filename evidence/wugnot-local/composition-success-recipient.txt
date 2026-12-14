@@ -1,0 +1,11 @@
+height: 0
+data: {
+  "BaseAccount": {
+    "address": "g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p",
+    "coins": "1ugnot",
+    "public_key": null,
+    "account_number": "17",
+    "sequence": "0"
+  },
+  "attributes": "0"
+}

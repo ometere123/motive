@@ -1,0 +1,2 @@
+./scripts/e2e.sh
+PASS: mocked RPC browser checks at 9 widths in light/dark; inspect, pin, focus, reduced motion, no document overflow. Emulation only.

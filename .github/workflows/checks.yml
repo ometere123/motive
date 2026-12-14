@@ -1,0 +1,48 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  local-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: ./scripts/setup-gno.sh
+      - run: ./.tools/bin/gno test -root-dir "$PWD/.tools/gno" ./contracts/registry
+      - run: ./scripts/verify-registry-local.sh
+      - run: ./scripts/verify-local.sh
+      - run: ./scripts/verify-wugnot-local.sh
+      - run: ./scripts/verify-dokimi-local.sh
+      - run: ./scripts/verify-txinspect.sh
+      - run: ./scripts/verify-txdraft.sh
+      - run: node scripts/prepare-deployment.mjs --owner g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y
+      - run: ./scripts/verify-owner-packages-local.sh
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: ./scripts/e2e.sh
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome

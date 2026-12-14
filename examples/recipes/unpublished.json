@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "unpublished-example",
+  "version": 1,
+  "title": "Unpublished schema example",
+  "author": "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
+  "networks": ["onyx-1"],
+  "parameters": [{"id":"recipient","type":"address","required":true}],
+  "steps": [{"id":"send","adapterId":"native-send","bindings":[{"input":"to","parameter":"recipient"}]}],
+  "conditions": [{"id":"check","adapterId":"native-floor","bindings":[{"input":"owner","parameter":"recipient"}]}]
+}

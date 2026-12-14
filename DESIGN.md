@@ -1,0 +1,5 @@
+# Design notes
+
+The work-in-progress shell uses a forest-green action (`#245e4b`), warm off-white surface (`#fffefa`), ink (`#1b2930`) and pale sage (`#dbe9da`), with semantic dark-theme counterparts in `src/style.css`. Manrope is used for headings and DM Sans for body text, with system fallbacks. The visual identity and copy are MOTIVE's own. Pinned TALLY shell/home/CSS and ASSAY tabs/home/UI/verdict/theme source files were inspected as hierarchy and interaction references; no reference assets were incorporated. The existing shell uses a desktop rail, mobile safe-area dock, responsive cards and explicit status text. Review/verdict flows and accessibility sign-off are still outstanding.
+
+Screenshots under `evidence/screenshots` are browser emulation at 390, 820 and 1440 CSS pixels, in both themes. They are not physical-device or functional execution evidence. `scripts/e2e.sh` tests nine widths using mocked RPC; set `CHROMIUM_PATH` for an installed local Chromium or install Playwright's pinned Chromium. It includes a local manifest preview using mocked RPC; it does not test a real mobile wallet, browser zoom, every route or screen reader behavior.

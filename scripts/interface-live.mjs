@@ -1,0 +1,34 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {owner} from '../packages/core/onyx.ts';
+const origin=process.argv.includes('--local')?'http://127.0.0.1:4176':process.env.MOTIVE_PUBLIC_ORIGIN;
+if(!origin || (!process.argv.includes('--local') && !/^https:\/\//.test(origin))) throw Error('Set MOTIVE_PUBLIC_ORIGIN to the verified fresh deployment.');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+try{
+ const p=await browser.newPage({viewport:{width:390,height:844}});
+ p.setDefaultTimeout(16000);
+ await p.goto(origin+'/apps',{waitUntil:'domcontentloaded'});
+ await p.getByLabel('Realm path').fill('gno.land/r/demo/profile');
+ await p.getByRole('button',{name:'Inspect realm'}).click();
+ await p.getByRole('button',{name:'SetIntField',exact:true}).click();
+ const form=p.locator('form.stack').filter({hasText:'Check argument types'});
+ await form.locator('input').first().fill('sample');
+ await form.locator('input').last().fill('1.2');
+ await form.getByRole('button',{name:'Check argument types'}).click();
+ await form.getByText(/Check value for type/).waitFor();
+ await form.locator('input').last().fill('1');
+ await form.getByRole('button',{name:'Check argument types'}).click();
+ await form.getByText(/Types match/).waitFor();
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await p.locator('.detail').screenshot({path:'evidence/profile-import-390.png'});
+ console.log(new Date().toISOString(),origin,'Onyx profile metadata → generated form rejected fraction, accepted integer. No write.');
+ const manifest={schemaVersion:1,id:'wrap-review',version:1,name:'Wrap review',publisher:owner,network:'onyx-1',realm:'gno.land/r/gnoland/wugnot',components:[{type:'action',label:'Wrap',adapterId:'wugnot-wrap-v1'}]};
+ await p.locator('#manifest-file').setInputFiles({name:'review.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(manifest))});
+ await p.getByText('Open MOTIVE wrap review').click();
+ await p.getByLabel('Signer address').fill(owner);
+ await p.getByLabel(/Wrap amount/).fill('1000');
+ await p.getByRole('button',{name:'Review outcome'}).click();
+ await p.getByText('Export unsigned intent').waitFor();
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('Local manifest → live review',await p.getByText(/Review SHA-256/).innerText());
+}finally{await browser.close()}

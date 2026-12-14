@@ -1,0 +1,1 @@
+`unpublished.json` is a schema fixture only, using the Gno development example address. It is not published, the author is not authenticated, and its adapter identifiers do not authorize execution. Run `node scripts/motive.mjs validate --kind recipe --file examples/recipes/unpublished.json` to validate its structure.

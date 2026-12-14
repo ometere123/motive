@@ -1,0 +1,22 @@
+
+
+
+OK!
+GAS WANTED: 50000000
+GAS USED:   1679768
+HEIGHT:     11
+EVENTS:     [{"from":"g1599vjq3er25ckhq5gh6fmyjvqkcqy2d8v75t87","to":"g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p","coins":[{"denom":"ugnot","amount":1}]}]
+INFO:       
+
+TX HASH:    +//bIdcM+lH58lizHJ7alrcsud6MU9s0VJXvo3K/3As=
+height: 0
+data: {
+  "BaseAccount": {
+    "address": "g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p",
+    "coins": "1ugnot",
+    "public_key": null,
+    "account_number": "5",
+    "sequence": "0"
+  },
+  "attributes": "0"
+}

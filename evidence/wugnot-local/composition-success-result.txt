@@ -1,0 +1,26 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+OK!
+GAS WANTED: 40000000
+GAS USED:   29532679
+HEIGHT:     25
+EVENTS:     [{"from":"g1n363ey7kpdletwh73w74ue257g9t3vgph5u5hw","to":"g15vj5q08amlvyd0nx6zjgcvwq2d0gt9fcchrvum","coins":[{"denom":"ugnot","amount":1000}]},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/gnoland/wugnot.wugnot.0000000"},{"key":"from","value":""},{"key":"to","value":"g1n363ey7kpdletwh73w74ue257g9t3vgph5u5hw"},{"key":"value","value":"1000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"from":"g1n363ey7kpdletwh73w74ue257g9t3vgph5u5hw","to":"g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p","coins":[{"denom":"ugnot","amount":1}]}]
+INFO:       
+
+
+
+
+
+
+TX HASH:    qltnY/de/Snwwcvt1O/mE5exjmUlQnJ/ZaQke9mgwFM=

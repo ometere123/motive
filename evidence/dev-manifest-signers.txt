@@ -1,0 +1,9 @@
+./scripts/verify-registry-local.sh
+PASS: local registry identity, immutable v1/v2, duplicate and digest rejection, owner deprecation, parent digest and fork provenance.
+GAS USED:   3646912
+TOTAL TX COST:  233500ugnot
+TX HASH:    CyuD+fKNAG03GR4ir15D7+Nu3WdDWZRJRDaUxJyQrqI=
+GAS USED:   3670484
+TOTAL TX COST:  233500ugnot
+TX HASH:    hhSJ0r4EZXaMoERNZg0KJ1iANx7eqxZMomIvX1oMhYQ=
+PASS: live dev registry page returned two claimed copies. Only the matching signing identity was admitted by the host decoder.

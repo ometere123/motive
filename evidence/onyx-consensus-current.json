@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "block_height": "1840052",
+    "consensus_params": {
+      "Block": {
+        "MaxTxBytes": "1000000",
+        "MaxDataBytes": "2000000",
+        "MaxBlockBytes": "0",
+        "MaxGas": "3000000000",
+        "TimeIotaMS": "100"
+      },
+      "Validator": {
+        "PubKeyTypeURLs": [
+          "/tm.PubKeyEd25519"
+        ]
+      }
+    }
+  }
+}

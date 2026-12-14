@@ -1,0 +1,1 @@
+ok      ./contracts/registry 	1.24s

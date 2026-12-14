@@ -1,0 +1,34 @@
+height: 0
+data: null
+GAS WANTED: 50000000
+GAS USED:   1682756
+HEIGHT:     9
+EVENTS:     []
+INFO:       
+vm.version=develop
+TX HASH:    jFVaKy//mHRlT/mTgYp/GCU2IBgf/DVyY5axoE4HyyY=
+--= Error =--
+Data: native balance assertion failed
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:true,log:,events:[]
+msg:1,success:false,log:--= Error =--
+Data: errors.FmtError{format:"native balance assertion failed", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: native balance assertion failed
+Stacktrace:
+panic: native balance assertion failed
+CheckNativeAtLeast at gno.land/r/motivefixture/guard/guard.gno:20
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/.tools/go/src/runtime/panic.go:783
+    5  gno/gnovm/pkg/gnolang/machine.go:1891
+... 26 more lines elided,events:[]
+--= /Error =--
+
+height: 0
+data: null

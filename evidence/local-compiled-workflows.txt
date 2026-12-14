@@ -1,0 +1,16 @@
+Local team compiled review
+GAS USED:   63628308
+STORAGE FEE:    104300ugnot
+TOTAL TX COST:  204300ugnot
+TX HASH:    3uUldc6D2KfctO4BF5piHC4A7z6tPyHtD6vNh+SoXZI=
+    "coins": "17ugnot",
+    "coins": "23ugnot",
+    "coins": "11ugnot",
+    "coins": "19ugnot",
+
+Local research compiled review
+GAS USED:   24370614
+STORAGE FEE:    515200ugnot
+TOTAL TX COST:  615200ugnot
+TX HASH:    ubqHUbuFM1WM1c3Gg5bCgLuxxYWefwQTqJnrQrwgDvY=
+data: (1 int)

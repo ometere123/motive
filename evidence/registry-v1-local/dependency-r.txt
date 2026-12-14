@@ -1,0 +1,13 @@
+Enter password.
+
+OK!
+GAS WANTED: 200000000
+GAS USED:   41759602
+HEIGHT:     5
+STORAGE DELTA:  28640 bytes
+STORAGE FEE:    2864000ugnot
+TOTAL TX COST:  3064000ugnot
+EVENTS:     [{"bytes_delta":28640,"fee_delta":{"denom":"ugnot","amount":2864000},"pkg_path":"gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1"}]
+INFO:       
+TX HASH:    XkSwno4u9CbeBPwxBCGTqZjr283/eMvvdNqdyhEc91U=
+PKGPATH:    gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1

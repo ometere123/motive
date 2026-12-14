@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOTIVE · Verify the Onyx build</title><link rel="stylesheet" href="/verify.css"></head><body>
+<nav><strong>MOTIVE</strong><a href="/">Open workspace ↗</a></nav>
+<main><h1>Check the Onyx build</h1>
+<p>14 December 2026 · Development release · No mainnet deployment</p>
+<article><h2>Active outcomes guard</h2>
+<p>GPAS passed. The uploaded source matches the active outcomes.gno file. The public node reported successful delivery in Onyx block 1859104.</p>
+<a href="https://onyx.testnets.gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/outcomes/v1">Open guard on Gnoweb</a>
+<p>Transaction hash</p><code>hSmkMVPMa7Texh9W2UMllk/GHbAGHV4APuTd7f90E6c=</code>
+<p>5,446,868 delivery gas · 1.2278 GNOT observed debit</p>
+<a href="/activity">Open Activity and choose Load guard deployment</a></article>
+<h2>Browser walkthrough</h2>
+<video controls preload="metadata" playsinline src="/walkthrough.mp4"></video>
+<p>Silent screen recording of the public workspace. Discovery, a local manifest, a live unsigned wrap review, a Dokimi count query and the guard upload result. No payment was sent.</p>
+<article><h2>Reproduce the evidence</h2>
+<p><a download href="/motive-714b32c.zip">Source and evidence · 714b32c</a></p>
+<p>Archive SHA-256</p><code>ed3bd5ca93eef81715ff672b979fc70f3a4aa38d1f4680e563d051692e338267</code>
+<p>From the extracted directory on Linux with Node 24, Git, curl and Python 3</p>
+<pre>npm ci
+./scripts/setup-gno.sh
+make test
+make verify-onyx</pre>
+<p>This checks the deployment signature, messages, hash, public node result and active source. The public RPC remains a trust assumption. See EVIDENCE.md and PROGRESS.md in the download.</p></article>
+<h2>What ran locally?</h2>
+<p>On a disposable Gno chain, final assertions reverted an earlier application mutation. Corrected transactions committed. The browser compiler also produced a four-recipient payment with a reserve and a separate Dokimi registration plus WUGNOT deposit. See scripts/verify-owner-packages-local.sh and evidence/local-compiled-workflows.txt.</p>
+<p>Public registry publication, independent publisher adoption, public protected execution and mainnet verification are still pending.</p></main></body></html>

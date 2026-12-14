@@ -1,0 +1,61 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "node_info": {
+      "version_set": [
+        {
+          "Name": "abci",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "app",
+          "Version": "",
+          "Optional": false
+        },
+        {
+          "Name": "bft",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "blockchain",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        },
+        {
+          "Name": "p2p",
+          "Version": "v1.0.0-rc.0",
+          "Optional": false
+        }
+      ],
+      "net_address": "g16yzvp7y0yqvrl0sdscggmtz9m5tzdccphj0m4j@0.0.0.0:26656",
+      "network": "onyx-1",
+      "software": "",
+      "version": "v1.0.0-rc.0",
+      "channels": "QCAhIiMwUA==",
+      "moniker": "gno-core-rpc-public-i-0423fc7de38ac3265",
+      "other": {
+        "tx_index": "off",
+        "rpc_address": "tcp://0.0.0.0:26657"
+      }
+    },
+    "sync_info": {
+      "latest_block_hash": "LGl9jWzGTY8CxKc+dLETr07lQFh27B6wMMZLuNM7ka0=",
+      "latest_app_hash": "CdFUo2kv+HwDj1VixgzkU8vt9SmY/HQI6MPFr551ciM=",
+      "latest_block_height": "1818933",
+      "latest_block_time": "2026-12-13T01:06:47.520341287Z",
+      "catching_up": false
+    },
+    "validator_info": {
+      "address": "g1e7u8u2d26nhuxgfz43j982mqhxvya873uvhdt5",
+      "pub_key": {
+        "@type": "/tm.PubKeyEd25519",
+        "value": "jEbf3XOh2HndnkcsuHWLiJBOofOSSdXrbV+ZVRXyZ4c="
+      },
+      "voting_power": "0"
+    },
+    "build_version": "v1.8.1-rc.1"
+  }
+}

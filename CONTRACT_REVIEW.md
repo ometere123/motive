@@ -1,0 +1,13 @@
+# Contract review status
+
+The address-specific packages are candidates for Onyx testing, not approved production contracts. The exact generated source and module digests are in `evidence/onyx-owner-candidate-manifest-corrected.json`; the earlier manifest contains an invalid Dokimi path. `scripts/verify-owner-packages-local.sh` checked those digests and initialized the packages on a disposable local chain. Local initialization is not a public-chain review, an audit, or proof of namespace permission.
+
+The outcomes guard checks direct origin, expected caller, no attached coins, bounded deadline and typed native/WUGNOT getters. The Dokimi guard checks direct origin and typed count, owner and plan getters. These are fixed adapters, not generic arbitrary calls. They do not themselves enforce transaction message order: a compiler and independent receipt verification must ensure that the final checks are present after the intended actions. Preconditions can become stale before execution; the exact state and height must be checked in the signed transaction.
+
+The registry binds publishing to the direct caller, enforces sequential versions and payload hashes, bounds payload length, caps versions per publisher and bounds pages. It binds parent digests on forks. Full manifest validation belongs to the host. Multiple independently funded addresses can collectively exhaust the registry. Its economic abuse properties and storage growth are not established. The local tests and code review do not establish full adversarial coverage, and no third-party audit has occurred.
+
+Onyx requires a fresh network/account check, confirmed source/dependency versions, a reviewed fee and storage limit based on chain-specific simulation, signed package submission, and separate verification of GPAS activation. The unsigned upload simulation returned `NoSignaturesError`; a simulation signature may also be broadcast-capable. Do not sign a provisional test transaction or extrapolate local costs to Onyx or mainnet. The owner retains the signer. No mainnet spending is authorized by the Onyx request.
+
+## 2026-12-14 update
+
+The outcomes guard passed GPAS on Onyx. See make verify-onyx. The earlier registry manifest is obsolete. The reviewed deployment input is evidence/onyx-proposal/registry-and-dokimi.unsigned.json at commit 2020097. It caps registry lifetime entries at 100,000, individual publishers at 128 versions and payloads at 8192 bytes. Quotas cannot prevent exhaustion by multiple identities. A fork binds the original digest, including across subsequent revisions. No external audit has been performed.

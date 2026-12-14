@@ -1,0 +1,18 @@
+{
+  "hash": "hSmkMVPMa7Texh9W2UMllk/GHbAGHV4APuTd7f90E6c=",
+  "height": "1859104",
+  "observedAt": "2026-12-14T17:15:00.253Z",
+  "index": 4,
+  "signature": "Verified direct signature and approved transaction fields. Inclusion and execution require chain evidence.",
+  "sourceMatched": true,
+  "functions": [
+    "AssertDeadline",
+    "AssertNativeExact",
+    "AssertNativeAtLeast",
+    "AssertWugnotExact",
+    "AssertWugnotAtLeast",
+    "AssertWugnotAllowanceExact"
+  ],
+  "result": "success",
+  "trust": "Public node, no consensus inclusion proof"
+}

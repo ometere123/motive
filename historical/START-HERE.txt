@@ -1,0 +1,5 @@
+Open this folder as a Claude Code project and give it this instruction:
+
+Read CLAUDE.md and all specifications in full. Take ownership of completion and execute the mandate autonomously. Preserve evidence and continue from this source checkpoint. Do not ask me to run commands, process files or sign individual testnet transactions. Only surface unavoidable access, CAPTCHA, owner recovery or mainnet spending authorization boundaries.
+
+This archive cannot convey GitHub/Vercel/DoraHacks account permissions or a wallet signer. Claude Code needs authorized access in its own environment. No private wallet material is included. The new wallet and public redeployment are unfinished. The original six uploaded files are preserved, and the chat-only master prompt is explicitly reconstructed. Review the manifest and SHA-256 files to check extraction.

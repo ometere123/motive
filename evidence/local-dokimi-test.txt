@@ -1,0 +1,7 @@
+fail: TX HASH:    xFlPyU1NWDW54yW8A1PuugETsWSQ4wwq/NuMKCsRRgk=
+GAS USED:   24584123
+success: TX HASH:    Dhyk4BCt3QiEWHaYyjY8p/TXAt5IUeHhb3Gfrc9s5tM=
+GAS USED:   24581118
+STORAGE FEE:    622200ugnot
+TOTAL TX COST:  657200ugnot
+PASS: pinned local Dokimi registration and WUGNOT deposit revert and commit together. No public write.

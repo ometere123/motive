@@ -1,0 +1,23 @@
+{
+  "project": "motive-hackathon",
+  "deploymentId": "dpl_DRnCuEmqkAkSmzUWXMSFAmnmEa2s",
+  "gitCommit": "cd71d0d2923958e164e1eae6216ff0c64fd48154",
+  "branch": "work",
+  "vercelTarget": "production",
+  "readyState": "READY",
+  "url": "https://motive-hackathon.vercel.app/",
+  "observedAt": "2026-12-13T16:48:56.677148+00:00",
+  "httpStatus": 200,
+  "scope": "Development preview; not an Onyx deployment or completed MOTIVE product",
+  "limitations": [
+    "Onyx browser WUGNOT inspection timed out",
+    "wallet, publishing, protected execution and verified receipts are not implemented"
+  ],
+  "laterAutomaticDeployment": {
+    "id": "dpl_BTLEVKfhNp19p9oYEBq2xQeTyJGs",
+    "gitCommit": "0c7b9b97ffbad83452f5bf2bee3cb4eccf542671",
+    "state": "BLOCKED",
+    "errorLink": "https://vercel.com/docs/deployments/troubleshoot-project-collaboration#account-configuration",
+    "note": "Automatic Git deployment was blocked. Earlier cd71d0d deployment remains READY; this commit changes evidence and documentation only."
+  }
+}

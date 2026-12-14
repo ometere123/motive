@@ -1,0 +1,187 @@
+{
+  "network": "onyx-1",
+  "realm": "gno.land/r/demo/profile",
+  "nodeHeightBeforeQuery": "1859565",
+  "functions": [
+    {
+      "FuncName": "SetStringField",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "value",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "SetIntField",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "value",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "SetBoolField",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "value",
+          "Type": "bool",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetStringField",
+      "Params": [
+        {
+          "Name": "addr",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "def",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetBoolField",
+      "Params": [
+        {
+          "Name": "addr",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "def",
+          "Type": "bool",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "bool",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "GetIntField",
+      "Params": [
+        {
+          "Name": "addr",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "field",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "def",
+          "Type": "int",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "int",
+          "Value": ""
+        }
+      ]
+    },
+    {
+      "FuncName": "Render",
+      "Params": [
+        {
+          "Name": "path",
+          "Type": "string",
+          "Value": ""
+        }
+      ],
+      "Results": [
+        {
+          "Name": ".res.0",
+          "Type": "string",
+          "Value": ""
+        }
+      ]
+    }
+  ],
+  "scope": "read observation; writes not authorized"
+}

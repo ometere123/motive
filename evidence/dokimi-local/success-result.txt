@@ -1,0 +1,34 @@
+
+
+
+
+
+
+(1 uint64)
+
+
+
+
+
+
+
+
+
+
+OK!
+GAS WANTED: 35000000
+GAS USED:   24581118
+HEIGHT:     13
+STORAGE DELTA:  6222 bytes
+STORAGE FEE:    622200ugnot
+TOTAL TX COST:  657200ugnot
+EVENTS:     [{"type":"PlanLocked","attrs":[{"key":"id","value":"1"},{"key":"owner","value":"g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r"},{"key":"digest","value":"49db641ffe4e08aa158e41f7c310f654b4e15006a4ca7df8b2dac62c89196bcb"}],"pkg_path":"gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1"},{"bytes_delta":5179,"fee_delta":{"denom":"ugnot","amount":517900},"pkg_path":"gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1"},{"from":"g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r","to":"g15vj5q08amlvyd0nx6zjgcvwq2d0gt9fcchrvum","coins":[{"denom":"ugnot","amount":1000}]},{"type":"Transfer","attrs":[{"key":"token","value":"gno.land/r/gnoland/wugnot.wugnot.0000000"},{"key":"from","value":""},{"key":"to","value":"g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r"},{"key":"value","value":"1000"}],"pkg_path":"gno.land/p/nt/grc20/v0"},{"bytes_delta":1043,"fee_delta":{"denom":"ugnot","amount":104300},"pkg_path":"gno.land/r/gnoland/wugnot"}]
+INFO:       
+
+
+
+
+
+
+
+TX HASH:    Dhyk4BCt3QiEWHaYyjY8p/TXAt5IUeHhb3Gfrc9s5tM=

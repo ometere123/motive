@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": "",
+  "result": {
+    "response": {
+      "ResponseBase": {
+        "Error": null,
+        "Data": null,
+        "Events": null,
+        "Log": "",
+        "Info": ""
+      },
+      "Key": null,
+      "Value": "Cr8FChgKFi9zdGQuTm9TaWduYXR1cmVzRXJyb3IiogUtLT0gRXJyb3IgPS0tCkRhdGE6IHN0ZC5Ob1NpZ25hdHVyZXNFcnJvcnthYmNpRXJyb3I6c3RkLmFiY2lFcnJvcnt9fQpNc2cgVHJhY2VzOgogICAgMCAgL2dub3Jvb3QvdG0yL3BrZy9zdGQvZXJyb3JzLmdvOjE0NSAtIG5vIHNpZ25lcnMKU3RhY2sgVHJhY2U6CiAgICAwICAvZ25vcm9vdC90bTIvcGtnL2Vycm9ycy9lcnJvcnMuZ286OTMKICAgIDEgIC9nbm9yb290L3RtMi9wa2cvc3RkL2Vycm9ycy5nbzoxNDUKICAgIDIgIC9nbm9yb290L3RtMi9wa2cvc3RkL3R4LmdvOjU0CiAgICAzICAvZ25vcm9vdC90bTIvcGtnL3Nkay9hdXRoL2FudGUuZ286MTI0CiAgICA0ICAvZ25vcm9vdC9nbm8ubGFuZC9wa2cvZ25vbGFuZC9hcHAuZ286MjQyCiAgICA1ICAvZ25vcm9vdC90bTIvcGtnL3Nkay9iYXNlYXBwLmdvOjEwNTcKICAgIDYgIC9nbm9yb290L3RtMi9wa2cvc2RrL2hlbHBlcnMuZ286MTI3CiAgICA3ICAvZ25vcm9vdC90bTIvcGtnL3Nkay9iYXNlYXBwLmdvOjUwMwogICAgOCAgL2dub3Jvb3QvdG0yL3BrZy9zZGsvYmFzZWFwcC5nbzo0NjYKICAgIDkgIC9nbm9yb290L3RtMi9wa2cvYmZ0L2FiY2kvY2xpZW50L2xvY2FsX2NsaWVudC5nbzoxOTMKICAgMTAgIC9nbm9yb290L3RtMi9wa2cvYmZ0L2FwcGNvbm4vYXBwX2Nvbm4uZ286MTQ0Ci4uLiAxNiBtb3JlIGxpbmVzIGVsaWRlZA==",
+      "Proof": null,
+      "Height": "0"
+    }
+  }
+}

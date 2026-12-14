@@ -1,0 +1,28 @@
+GAS WANTED: 25000000
+GAS USED:   1785156
+HEIGHT:     15
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    7cz9FjOIeqhUsev7Itl1Ku85uhgH4PRs543xf0mYaBs=
+--= Error =--
+Data: guard accepts no coins
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"guard accepts no coins", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: guard accepts no coins
+Stacktrace:
+panic: guard accepts no coins
+check at gno.land/r/motivefixture/outcomes/outcomes.gno:13
+AssertWugnotExact at gno.land/r/motivefixture/outcomes/outcomes.gno:39
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/motive/.tools/go/src/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

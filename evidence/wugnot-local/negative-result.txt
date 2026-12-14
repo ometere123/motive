@@ -1,0 +1,28 @@
+GAS WANTED: 25000000
+GAS USED:   6695089
+HEIGHT:     13
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    gV+WiKQ8Ou0fQybbnNeqs/xCqKGyba0ATiswonXmyZ4=
+--= Error =--
+Data: negative amount
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"negative amount", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: negative amount
+Stacktrace:
+panic: negative amount
+nonnegative at gno.land/r/motivefixture/outcomes/outcomes.gno:20
+AssertWugnotExact at gno.land/r/motivefixture/outcomes/outcomes.gno:39
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+    4  /workspace/motive/.tools/go/src/runtime/panic.go:783
+... 27 more lines elided,events:[]
+--= /Error =--
+

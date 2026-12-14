@@ -1,0 +1,11 @@
+GAS USED:   50000043
+HEIGHT:     0
+EVENTS:     []
+INFO:       suggested gas-wanted (gas used + 5%): 52500046
+TX HASH:    
+--= Error =--
+Data: out of gas error
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:gas used (50000043) exceeds tx's gas wanted (50000000) during operation: CPUCycles; simulate with consensus maximum (10000000000) to get real transaction usage
+--= /Error =--
+

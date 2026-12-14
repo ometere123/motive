@@ -1,0 +1,28 @@
+GAS WANTED: 25000000
+GAS USED:   2019351
+HEIGHT:     17
+EVENTS:     []
+INFO:       vm.version=develop
+TX HASH:    S/syxGOvhQ7Qg4Oxk2/C47enngOcVFbKjjnMT3yMxJc=
+--= Error =--
+Data: invalid non-origin call
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - deliver transaction failed: log:msg:0,success:false,log:--= Error =--
+Data: errors.FmtError{format:"invalid non-origin call", args:[]interface {}(nil)}
+Msg Traces:
+    0  gno/tm2/pkg/errors/errors.go:103 - VM panic: invalid non-origin call
+Stacktrace:
+panic: invalid non-origin call
+AssertOriginCall at chain/runtime/native.gno:native
+Deposit at gno.land/r/gnoland/wugnot/wugnot.gno:35
+Attempt at gno.land/r/motivefixture/wugnotintermediary/intermediary.gno:7
+
+
+Stack Trace:
+    0  gno/tm2/pkg/errors/errors.go:88
+    1  gno/tm2/pkg/errors/errors.go:103
+    2  gno/gno.land/pkg/sdk/vm/keeper.go:1567
+    3  gno/gno.land/pkg/sdk/vm/keeper.go:1521
+... 28 more lines elided,events:[]
+--= /Error =--
+

@@ -1,0 +1,164 @@
+{
+  "network": "onyx-1",
+  "realm": "gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/outcomes/v1",
+  "nodeHeightBeforeQuery": "1859141",
+  "functions": [
+    {
+      "FuncName": "AssertDeadline",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "maxHeight",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AssertNativeExact",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "owner",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "expected",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AssertNativeAtLeast",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "owner",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "minimum",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AssertWugnotExact",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "owner",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "expected",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AssertWugnotAtLeast",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "owner",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "minimum",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    },
+    {
+      "FuncName": "AssertWugnotAllowanceExact",
+      "Params": [
+        {
+          "Name": "cur",
+          "Type": "interface {.seal func(); Address func() .uverse.address; IsCode func() bool; IsCurrent func() bool; IsEphemeral func() bool; IsUser func() bool; IsUserCall func() bool; IsUserRun func() bool; PkgPath func() string; Previous func() .uverse.realm; String func() string; Sub func(string) .uverse.realm; Subpath func() string}",
+          "Value": ""
+        },
+        {
+          "Name": "signer",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "owner",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "spender",
+          "Type": "string",
+          "Value": ""
+        },
+        {
+          "Name": "expected",
+          "Type": "int64",
+          "Value": ""
+        }
+      ],
+      "Results": null
+    }
+  ],
+  "scope": "read observation; writes not authorized"
+}

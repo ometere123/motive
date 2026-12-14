@@ -1,0 +1,29 @@
+{
+  "status": "UNREVIEWED_LOCAL_ARTIFACT",
+  "owner": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
+  "networks": [
+    "onyx-1",
+    "gnoland-1"
+  ],
+  "files": [
+    {
+      "packagePath": "gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/outcomes/v1",
+      "source": "outcomes.gno",
+      "sourceSha256": "a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa",
+      "gnomodSha256": "2bda7e6f7577d5539d2a97b911271fc13e289657758915553ed2266b96fc497e"
+    },
+    {
+      "packagePath": "gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/dokimi/v1",
+      "source": "guard.gno",
+      "sourceSha256": "cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf",
+      "gnomodSha256": "a9f176b185bf60c5b440f93d03f2007b6ba22c972300deeb51606c2c4f7733a9"
+    },
+    {
+      "packagePath": "gno.land/r/g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y/motive/registry/v1",
+      "source": "registry.gno",
+      "sourceSha256": "30b181a3983d9594dc0aa4d4e1a121ffb91b52da9440816800642fa46a24eaf9",
+      "gnomodSha256": "9ad7a26d361f8b8e02b18269f40e720f7ec4bbe05f782787d16a0c7b32eb5fef"
+    }
+  ],
+  "warning": "Prototype sources only. No deployment, ownership, GPAS activation, package compatibility or costs are established."
+}
