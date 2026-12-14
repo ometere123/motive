@@ -5,9 +5,9 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | ID | Requirement | Fresh status | Evidence / next action |
 |---|---|---|---|
 | F01 | Pinned compatible Gno toolchain and endpoint versions | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| F02 | Local multi-message execution across two realms | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| F03 | Terminating final assertion fails | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| F04 | Repeat F02/F03 on Onyx | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| F02 | Local multi-message execution across two realms | PASS (local only) | evidence/fresh/native-local-2026-12-14.log (verify-local.sh, pinned gno 296f29a on dev chain). Onyx/public repeat: F04. |
+| F03 | Terminating final assertion fails | PASS (local only) | evidence/fresh/native-local-2026-12-14.log: final failure rolled back earlier mutation; corrected tx committed. Fee/sequence comparison not yet recorded. |
+| F04 | Repeat F02/F03 on Onyx | BLOCKED | No recoverable autonomous signer or funded fresh address (SIGNING.md gate). Needs one owner-side account authorization; see CONTINUATION.md. |
 | F05 | Read-only guard observes state changed in preceding message | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | F06 | Direct-user and intermediary caller context differentiated | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | F07 | Actual send envelope and native bank transaction schema | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
@@ -43,7 +43,7 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | D16 | Publish independent integration without host redeploy | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D17 | Fork and deprecate | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D18 | Curation and provenance | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| D19 | Open integration SDK | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| D19 | Open integration SDK | NOT RUN | Partial: @motive-gno/schema/@motive-gno/sdk published; create-app scaffold validates and prints the registry digest in a clean install. Loading a live published app is not demonstrated. |
 | D20 | Availability classification | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E01 | Outcome-first supported team payment | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E02 | Visual manual composition | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
@@ -65,7 +65,7 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | E18 | Corrected outcome | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E19 | Non-trading use case | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E20 | Recipe publish, import and reuse | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| E21 | SDK and CLI reproduce same recipe | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| E21 | SDK and CLI reproduce same recipe | NOT RUN | Partial: SDK and CLI share one engine (packages/sdk, packages/cli); published to npm and clean-install tested (evidence/fresh/npm-registry-clean-install-2026-12-14.log). No public receipt exists to reproduce yet. |
 | E22 | Public verification | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E23 | Receipts not manufactured | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | E24 | Baseline comparisons | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
@@ -85,13 +85,13 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | S01 | Secrets and custody | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | S02 | Secure transport | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | S03 | Security tests | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| S04 | CI | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| S04 | CI | NOT RUN | Partial: CI rewritten for free ubuntu-latest runners; npm run verify works without Actions. No CI run at a released commit yet. |
 | S05 | Free-tier design | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| R01 | Onyx deployment activation | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| R02 | Mainnet deployment | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| R03 | Mainnet actual execution | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| R04 | Mainnet release | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| R05 | Independent proof | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| R01 | Onyx deployment activation | BLOCKED | Blocked on signer/funding, same as F04. |
+| R02 | Mainnet deployment | BLOCKED | Mainnet requires explicit owner consent and legitimate funds; none authorized. |
+| R03 | Mainnet actual execution | BLOCKED | Blocked on R02. |
+| R04 | Mainnet release | BLOCKED | Blocked on R02. |
+| R05 | Independent proof | BLOCKED | Blocked on R02. |
 | R06 | Documentation and demo | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | R07 | Honest competitive evidence | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | R08 | Final owner blockers | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
