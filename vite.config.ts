@@ -7,5 +7,5 @@ const src=(p:string)=>fileURLToPath(new URL(p,import.meta.url));
 export default defineConfig({
   plugins:[react()],
   resolve:{alias:{'@motive-gno/schema':src('./packages/schema/src/index.ts'),'@motive-gno/sdk':src('./packages/sdk/src/index.ts')}},
-  test:{include:['packages/**/*.test.ts','signer/**/*.test.ts']},
+  test:{include:['packages/**/*.test.ts','signer/**/*.test.ts','src/**/*.test.{ts,tsx}']},
 });

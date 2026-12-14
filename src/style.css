@@ -20,3 +20,4 @@
 
 .hero .eyebrow{color:#2f4a3b}
 .hero h1 em{color:#2f6045}
+.rich{overflow-wrap:anywhere}.rich h4,.rich h5{margin:.8rem 0 .3rem}.rich ul{padding-left:1.2rem}.rich code{font-family:var(--mono,monospace);background:var(--surface-2,rgba(127,127,127,.15));padding:0 .25rem;border-radius:4px}
