@@ -1,9 +1,9 @@
 # Continuation (agent-facing)
 
-Last checkpoint: see `git log -1`. Branch `claude/keen-feynman-3en566` (public repo `ometere123/motive`; `main` untouched).
+Last checkpoint: see `git log -1`. Branch `main` of public repo `ometere123/motive`; author and maintainer PAPITO.
 
 ## Done and verified this session
-- npm workspaces: `@motive-gno/schema|sdk|cli|create-app` 0.1.0 **published** (public, MIT) and re-tested from the registry in a clean directory: `evidence/fresh/npm-registry-clean-install-2026-12-14.log`. App, CLI and SDK share one engine.
+- npm workspaces: `@motive-gno/schema|sdk|cli|create-app` 0.1.0 **published** (public, MIT; 0.1.1 carries PAPITO author metadata) and re-tested from the registry in a clean directory: `evidence/fresh/npm-registry-clean-install-2026-12-14.log`. App, CLI and SDK share one engine.
 - Fail-closed deployment loader (`loadDeployment`), protected plan composition/verification (`plan.ts`), unit tests (`npm test`), `npm run verify` (works without GitHub Actions), free-runner CI, manual `release-packages` workflow.
 - Pinned Gno toolchain built; native local checks pass (`evidence/fresh/native-local-2026-12-14.log`, plus `verify-owner-packages-local.sh` with a fixture owner). Mocked-RPC browser regression passes (emulation only).
 
@@ -17,4 +17,3 @@ Last checkpoint: see `git log -1`. Branch `claude/keen-feynman-3en566` (public r
 - Retry Vercel deploy of the branch tip; verify live origin serves that commit.
 - Once a signer exists: set `deployment/canonical.json` ACTIVE with source digests, deploy outcomes/dokimioutcomes/registry to Onyx within the 28,772,200 ugnot remaining ceiling, record receipts.
 - Remaining product gaps vs the 91 IDs are listed in PROGRESS.md (most rows NOT RUN).
-- npm: fix `bin` path to `dist/bin.js` for create-app in the next version (npm normalized it on publish).
