@@ -15,8 +15,8 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | F09 | Real independent realm imports and getter interfaces | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | F10 | Mainnet transaction and deployment cost budget | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | F11 | Public RPC availability and simulation support | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| C01 | Registry publisher identity bound to runtime caller | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| C02 | Immutable version/digest, duplicate version rejection | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| C01 | Registry publisher identity bound to runtime caller | PASS (onyx-1) | Publication by key motive-demo-publisher is recorded under that caller address (registry.Get on Onyx); evidence/onyx/README.md |
+| C02 | Immutable version/digest, duplicate version rejection | PASS (onyx-1) | Failed attempt reverted, v1 then committed once; registry enforces version=latest+1 and digest match (native tests + Onyx). |
 | C03 | Bounded lists and input/storage caps | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | C04 | Source/Gnoweb registry discoverable | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | C05 | Guard is noncustodial and read-only | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
@@ -40,7 +40,7 @@ Fresh repository and deployment identity; no acceptance status from the prior re
 | D13 | Manifest actions share host review and wallet | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D14 | Install/uninstall app and version | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D15 | Publisher wizard validates live contract | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
-| D16 | Publish independent integration without host redeploy | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
+| D16 | Publish independent integration without host redeploy | PARTIAL (onyx-1) | Independent account published a validated manifest on-chain without a host redeploy; host loading it live from the registry still to be shown. |
 | D17 | Fork and deprecate | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D18 | Curation and provenance | NOT RUN | Prior evidence: historical/PROGRESS.md. Verify on fresh release. |
 | D19 | Open integration SDK | NOT RUN | Partial: @motive-gno/schema/@motive-gno/sdk published; create-app scaffold validates and prints the registry digest in a clean install. Loading a live published app is not demonstrated. |

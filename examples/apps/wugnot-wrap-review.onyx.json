@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "id": "wugnot-wrap-review",
+ "version": 1,
+ "name": "WUGNOT wrap review (independent publisher demo)",
+ "publisher": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+ "network": "onyx-1",
+ "realm": "gno.land/r/gnoland/wugnot",
+ "components": [
+  {
+   "type": "text",
+   "text": "Published by an independent account directly to the on-chain registry without redeploying the MOTIVE host. Read the WUGNOT realm and review wrapping."
+  },
+  {
+   "type": "read",
+   "label": "WUGNOT realm",
+   "readId": "realm-render"
+  },
+  {
+   "type": "action",
+   "label": "Review wrap",
+   "adapterId": "wugnot-wrap-v1"
+  }
+ ]
+}
