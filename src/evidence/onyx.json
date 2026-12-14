@@ -3,6 +3,7 @@
  "items": [
   {
    "id": "deploy-outcomes",
+   "intended": null,
    "title": "Deploy outcomes guard",
    "expected": "success",
    "summary": "Package upload of the protected-outcome guard.",
@@ -14,6 +15,7 @@
   },
   {
    "id": "deploy-registry",
+   "intended": null,
    "title": "Deploy registry",
    "expected": "success",
    "summary": "Package upload of the app and recipe registry.",
@@ -25,6 +27,7 @@
   },
   {
    "id": "deploy-dokimioutcomes",
+   "intended": null,
    "title": "Deploy Dokimi guard",
    "expected": "success",
    "summary": "Package upload of the Dokimi outcome guard.",
@@ -36,6 +39,42 @@
   },
   {
    "id": "rollback-failing",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
+      "func": "Publish",
+      "args": [
+       "recipe",
+       "rollback-probe",
+       "1",
+       "6c17821dbae40873a7095ae7beb0572fd2f7493e0be978ac80aecd65db3c4cb0",
+       "{\"schema\":\"motive.recipe/1\",\"id\":\"rollback-probe\",\"title\":\"Rollback probe\",\"purpose\":\"Public demonstration that a failing final assertion reverts the earlier publication.\"}"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "1"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive rollback demo fail"
+   },
    "title": "Registry publish + failing deadline guard",
    "expected": "failure",
    "summary": "Publish was applied, then the final guard panicked and the whole transaction was reverted.",
@@ -47,6 +86,42 @@
   },
   {
    "id": "rollback-corrected",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
+      "func": "Publish",
+      "args": [
+       "recipe",
+       "rollback-probe",
+       "1",
+       "6c17821dbae40873a7095ae7beb0572fd2f7493e0be978ac80aecd65db3c4cb0",
+       "{\"schema\":\"motive.recipe/1\",\"id\":\"rollback-probe\",\"title\":\"Rollback probe\",\"purpose\":\"Public demonstration that a failing final assertion reverts the earlier publication.\"}"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "999999999"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive rollback demo ok"
+   },
    "title": "Corrected: registry publish + passing guard",
    "expected": "success",
    "summary": "Same publish with a valid deadline committed; it only succeeds as version 1 because the failed attempt was reverted.",
@@ -58,6 +133,34 @@
   },
   {
    "id": "payment-failing",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "amount": "2000000ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeAtLeast",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "9000000"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive protected native payment fail"
+   },
    "title": "Native payment + failing balance guard",
    "expected": "failure",
    "summary": "A send followed by an impossible balance assertion; the send was reverted.",
@@ -69,6 +172,34 @@
   },
   {
    "id": "payment-corrected",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "amount": "2000000ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeAtLeast",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "2000000"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive protected native payment ok"
+   },
    "title": "Corrected native payment",
    "expected": "success",
    "summary": "Same send with the right assertion committed.",
@@ -80,6 +211,111 @@
   },
   {
    "id": "dokimi-wugnot-failing",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "1863568"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+      "func": "AssertCount",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "2"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "0"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1",
+      "func": "Register",
+      "args": [
+       "MOTIVE composition probe",
+       "Guards make independent app mutations atomic",
+       "completion-rate",
+       "manual",
+       "guarded",
+       "increase",
+       "5",
+       "100"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "100000ugnot",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/gnoland/wugnot",
+      "func": "Deposit"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+      "func": "AssertPlan",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "3",
+       "MOTIVE composition probe",
+       "Guards make independent app mutations atomic",
+       "completion-rate",
+       "manual",
+       "guarded",
+       "increase",
+       "5",
+       "100"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "200000"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "1000000ugnot"
+    },
+    "memo": "motive dokimi+wugnot fail"
+   },
    "title": "Dokimi + WUGNOT with wrong final guard",
    "expected": "failure",
    "summary": "Two independent apps (Dokimi Register, WUGNOT Deposit) mutated state, then the final guard failed and both were reverted.",
@@ -91,6 +327,111 @@
   },
   {
    "id": "dokimi-wugnot-corrected",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "1863574"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+      "func": "AssertCount",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "2"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "0"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1",
+      "func": "Register",
+      "args": [
+       "MOTIVE composition probe",
+       "Guards make independent app mutations atomic",
+       "completion-rate",
+       "manual",
+       "guarded",
+       "increase",
+       "5",
+       "100"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "100000ugnot",
+      "max_deposit": "1000000ugnot",
+      "pkg_path": "gno.land/r/gnoland/wugnot",
+      "func": "Deposit"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+      "func": "AssertPlan",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "3",
+       "MOTIVE composition probe",
+       "Guards make independent app mutations atomic",
+       "completion-rate",
+       "manual",
+       "guarded",
+       "increase",
+       "5",
+       "100"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "100000"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "1000000ugnot"
+    },
+    "memo": "motive dokimi+wugnot ok"
+   },
    "title": "Corrected Dokimi + WUGNOT composition",
    "expected": "success",
    "summary": "The corrected plan committed once: one experiment and one deposit.",
@@ -102,6 +443,91 @@
   },
   {
    "id": "multipay-failing",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "1864095"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "2505500"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "0"
+      ]
+     },
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "amount": "150000ugnot"
+     },
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+      "amount": "250000ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "2655500"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "250001"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive multi-recipient fail"
+   },
    "title": "Two-recipient payment, wrong final guard",
    "expected": "failure",
    "summary": "Two sends reverted by a failing final guard.",
@@ -113,6 +539,91 @@
   },
   {
    "id": "multipay-corrected",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "1864100"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "2505500"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "0"
+      ]
+     },
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "amount": "150000ugnot"
+     },
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+      "amount": "250000ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "2655500"
+      ]
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+      "send": "",
+      "max_deposit": "",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "250000"
+      ]
+     }
+    ],
+    "fee": {
+     "gas_wanted": "30000000",
+     "gas_fee": "500000ugnot"
+    },
+    "memo": "motive multi-recipient ok"
+   },
    "title": "Corrected two-recipient payment",
    "expected": "success",
    "summary": "Both sends committed with exact before/after balances.",

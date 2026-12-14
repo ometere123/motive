@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds src/evidence/onyx.json (public, no secrets) from evidence/onyx/receipts. Each item is re-verifiable live from the Proof screen.
-import {readFileSync,readdirSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,readdirSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 const dir=new URL('../evidence/onyx/receipts/',import.meta.url);
 const meta={
  'deploy-outcomes':['Deploy outcomes guard','success','Package upload of the protected-outcome guard.'],
@@ -19,7 +19,8 @@ const items=[];
 for(const f of readdirSync(dir).filter(x=>x.endsWith('.receipt.txt'))){
  const id=f.replace('.receipt.txt','');if(!meta[id])continue;const t=readFileSync(new URL(f,dir),'utf8');
  const g=r=>r.exec(t)?.[1];
- items.push({id,title:meta[id][0],expected:meta[id][1],summary:meta[id][2],height:g(/HEIGHT:\s+(\d+)/),hash:g(/TX HASH:\s+(\S+)/),sequence:g(/sequence=(\d+)/),gasUsed:g(/GAS USED:\s+(\d+)/),spentUgnot:g(/spentUgnot=(\d+)/)});
+ let intended=null;if(existsSync(new URL(id+'.signed.json',dir))){const j=JSON.parse(readFileSync(new URL(id+'.signed.json',dir),'utf8'));intended={msg:j.msg,fee:j.fee,memo:j.memo}}
+ items.push({id,intended,title:meta[id][0],expected:meta[id][1],summary:meta[id][2],height:g(/HEIGHT:\s+(\d+)/),hash:g(/TX HASH:\s+(\S+)/),sequence:g(/sequence=(\d+)/),gasUsed:g(/GAS USED:\s+(\d+)/),spentUgnot:g(/spentUgnot=(\d+)/)});
 }
 items.sort((a,b)=>Number(a.height)-Number(b.height));
 mkdirSync(new URL('../src/evidence/',import.meta.url),{recursive:true});

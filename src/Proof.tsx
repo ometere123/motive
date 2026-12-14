@@ -1,9 +1,10 @@
 import {useRef,useState} from 'react';
-import {observeTransaction,dokimiCount,type Network} from '@motive-gno/sdk';
+import {observeTransaction,dokimiCount,decodeTransaction,verifyDecodedAgainstIntent,type DecodedTx,type Network} from '@motive-gno/sdk';
 import evidence from './evidence/onyx.json';
 import {activeDeployment} from './deployment';
 type Item=(typeof evidence)['items'][number];
-type State={status:'idle'|'checking'|'match'|'mismatch'|'error';note?:string};
+type State={status:'idle'|'checking'|'match'|'mismatch'|'error';note?:string;decoded?:DecodedTx|null;intent?:string};
+const describe=(m:Record<string,unknown>)=>m['@type']==='/bank.MsgSend'?`Send ${m.amount} to ${m.to_address}`:m['@type']==='/vm.m_call'?`Call ${String(m.pkg_path).split('/').slice(-2).join('/')}.${m.func}(${(m.args as string[]).map(a=>a.length>24?a.slice(0,24)+'…':a).join(', ')})${m.send?` sending ${m.send}`:''}`:String(m['@type']);
 /** Public-network proof screen: every item is re-checked live against the Onyx node by block height and hash. */
 export function Proof({network}:{network:Network}){
  const [state,setState]=useState<Record<string,State>>({});
@@ -16,7 +17,12 @@ export function Proof({network}:{network:Network}){
   try{
    const r=await observeTransaction('onyx-1',item.height,item.hash);
    const ok=r.nodeReportedResult===item.expected;
-   setState(s=>({...s,[item.id]:{status:ok?'match':'mismatch',note:`Node reports ${r.nodeReportedResult} at block ${r.height}, index ${r.index}.`}}));
+   const intended=(item as {intended?:unknown}).intended;
+   const v=intended?verifyDecodedAgainstIntent(r.transactionBase64,intended,dep?.owner??''):null;
+   const decoded=v?v.decoded:(()=>{try{return decodeTransaction(r.transactionBase64)}catch{return null}})();
+   const intent=v?(v.matches?'Decoded messages, order, fee and memo equal the plan MOTIVE authorized.':`Decoded transaction differs from the authorized plan: ${v.reason}`):'No message plan recorded for this item (package upload).';
+   const good=ok&&(!v||v.matches);
+   setState(s=>({...s,[item.id]:{status:good?'match':'mismatch',decoded,intent,note:`Node reports ${r.nodeReportedResult} at block ${r.height}, index ${r.index}.`}}));
   }catch(e){setState(s=>({...s,[item.id]:{status:'error',note:e instanceof Error?e.message:'Check failed'}}))}
  }
  async function all(){const id=++run.current;for(const it of evidence.items){if(id!==run.current)return;await verify(it)}}
@@ -30,8 +36,28 @@ export function Proof({network}:{network:Network}){
    <strong>{it.title}</strong><span className="eyebrow">{it.expected==='failure'?'DELIBERATE FAILURE · REVERTED':'COMMITTED'} · block {it.height} · sequence {it.sequence}</span>
    <p>{it.summary}</p><p className="mono">{it.hash}</p><small>Gas used {it.gasUsed} · debited {it.spentUgnot} ugnot (fees and storage)</small>
    <button className="secondary" disabled={s?.status==='checking'} onClick={()=>void verify(it)}>Verify on Onyx</button>
-   <p role="status" className={s?.status==='mismatch'||s?.status==='error'?'error':''}>{badge(s)}{s?.note?` — ${s.note}`:''}</p></li>})}</ol>
-  <div className="empty stack"><strong>State read-back</strong><p>The corrected Dokimi + WUGNOT plan registered exactly one experiment; the failed attempt left none.</p>
+   <p role="status" className={s?.status==='mismatch'||s?.status==='error'?'error':''}>{badge(s)}{s?.note?` — ${s.note}`:''}</p>
+   {s?.decoded&&<details open><summary>Decoded from the on-chain bytes</summary><ol className="mono">{s.decoded.msg.map((m,i)=><li key={i}>{describe(m)}</li>)}</ol><small>Fee {s.decoded.fee.gas_fee}, gas wanted {s.decoded.fee.gas_wanted}, memo “{s.decoded.memo}”, signer key {s.decoded.signatures[0]?.pubKeyBase64.slice(0,16)}… ({s.decoded.signatures.length} signature)</small><p>{s.intent}</p></details>}</li>})}</ol>
+  <Reconcile/>
+  <div className="empty stack"><strong>Current-state observation (not historical evidence)</strong><p>The corrected Dokimi + WUGNOT plan registered exactly one experiment; the failed attempt left none.</p>
    <button className="secondary" onClick={async()=>{setExtra('Reading…');try{setExtra('Dokimi experiments on Onyx now: '+await dokimiCount())}catch{setExtra('Count unavailable')}}}>Read Dokimi count</button><p role="status">{extra}</p></div>
  </section>
+}
+
+/** Reconcile any transaction a user submits by block height and hash. Unrelated hashes are rejected: the hash must hash-match bytes inside that block. */
+function Reconcile(){
+ const [height,setHeight]=useState('');const [hash,setHash]=useState('');const [out,setOut]=useState<{ok:boolean;lines:string[]}|null>(null);const [busy,setBusy]=useState(false);
+ async function go(e:React.FormEvent){e.preventDefault();setBusy(true);setOut(null);
+  try{const r=await observeTransaction('onyx-1',height.trim(),hash.trim());const d=decodeTransaction(r.transactionBase64);
+   const known=evidence.items.find(i=>i.hash===r.hashBase64);
+   setOut({ok:true,lines:[`Found in block ${r.height} at index ${r.index}; node reports ${r.nodeReportedResult}.`,...d.msg.map(describe),`Fee ${d.fee.gas_fee}, memo “${d.memo}”.`,known?`This is MOTIVE evidence item “${known.title}”.`:'Not one of MOTIVE’s recorded transactions: only decoded contents and the node-reported result are shown, intent is unknown.']})}
+  catch(err){setOut({ok:false,lines:[err instanceof Error?err.message:'Check failed']})}
+  setBusy(false)}
+ return <form className="empty stack" onSubmit={e=>void go(e)} aria-label="Reconcile a transaction">
+  <strong>Reconcile your own transaction</strong><p>Enter the block height and transaction hash from your wallet receipt. A hash that does not appear in that block is rejected.</p>
+  <label>Block height<input inputMode="numeric" value={height} onChange={e=>setHeight(e.target.value)} required/></label>
+  <label>Transaction hash<input value={hash} onChange={e=>setHash(e.target.value)} className="mono" required/></label>
+  <button className="secondary" disabled={busy}>{busy?'Checking…':'Reconcile'}</button>
+  {out&&<div role="status" className={out.ok?'':'error'}>{out.lines.map((l,i)=><p key={i}>{l}</p>)}</div>}
+ </form>
 }
