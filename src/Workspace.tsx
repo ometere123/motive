@@ -15,7 +15,7 @@ export function Workspace(){
   <label>Import workspace<input type="file" accept="application/json,.json" onChange={e=>void pick(e.currentTarget.files?.[0])}/></label>
   {pending&&<button className="primary" onClick={apply}>Replace this device’s workspace</button>}
   <p role="status">{msg}</p>
-  <h3>App permissions</h3>
+  <h2>App permissions</h2>
   {apps.length===0?<p>No installed apps. Installed apps can never sign, send or hold keys; they only propose reviewed actions.</p>:<ul>{apps.map(a=>{const p=permissionsOf(a);return <li key={a.network+a.id+a.version}><b>{a.name}</b> v{a.version} · {a.network}<br/><small>{p.reads} reads · {p.actions.length} actions · cannot sign · cannot hold keys. {p.note}</small></li>})}</ul>}
  </div>
 }
