@@ -25,6 +25,7 @@
     "packages/*/src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.ts",
-    "vite.config.ts"
+    "vite.config.ts",
+    "signer/**/*.ts"
   ]
 }
