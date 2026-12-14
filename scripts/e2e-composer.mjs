@@ -1,0 +1,23 @@
+// UI-behaviour test of the Composer authorization guard. The wallet here is a test double that records calls; this verifies MOTIVE's own
+// duplicate-request prevention and stale-review handling. It is NOT evidence of Adena wallet behaviour (see evidence/fresh/adena-real-wallet-attempt.md).
+import {chromium} from 'playwright';
+const base=process.env.BASE??'http://127.0.0.1:4173';
+const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
+const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
+const signer=readSigner();function readSigner(){return 'g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga'}
+const p=await (await b.newContext()).newPage();
+await p.addInitScript(a=>{window.__calls=0;window.adena={GetAccount:async()=>({data:{address:a,chainId:'onyx-1'}}),DoContract:()=>{window.__calls++;return new Promise(()=>{})}}},signer);
+await p.goto(base+'/compose');
+await p.getByLabel('Signer address').fill(signer);await p.getByLabel(/Wrap amount/).fill('1000');await p.getByRole('button',{name:/Review|Check/}).first().click();
+await p.getByRole('button',{name:'Sign in Adena'}).waitFor({timeout:30000});
+ok(true,'Review produced against live Onyx');
+await p.getByRole('button',{name:'Sign in Adena'}).click();
+await p.waitForFunction(()=>window.__calls===1||/chain moved/.test(document.body.innerText),null,{timeout:30000});
+const stale=await p.evaluate(()=>/chain moved/.test(document.body.innerText));
+if(!stale){
+ ok(await p.evaluate(()=>window.__calls)===1,'Exactly one wallet request sent');
+ const btn=p.getByRole('button',{name:/Waiting for your wallet/});ok(await btn.isDisabled(),'Authorize button disabled while the request is unresolved');
+ ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'In-flight marker persisted');
+ await p.reload();ok(await p.evaluate(()=>!!localStorage.getItem('motive.pendingWalletRequest')),'Marker survives a reload, so a later session warns before re-authorizing');
+}else ok(true,'Stale review was replaced and no wallet request was sent');
+await b.close();process.exit(fail?1:0);

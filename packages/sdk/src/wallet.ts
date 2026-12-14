@@ -13,6 +13,9 @@ export function toAdenaRequest(tx: ReviewedTx) {
     gasFee: Number(tx.fee.gas_fee.replace('ugnot', '')), gasWanted: Number(tx.fee.gas_wanted), memo: tx.memo,
   };
 }
+const inflight = new Set<string>();
+/** True while a wallet request for this exact transaction is unresolved. A second authorization is refused, never queued. */
+export const isPending = (tx: ReviewedTx) => inflight.has(JSON.stringify(tx));
 export type SignOutcome = {ok: true; hash?: string} | {ok: false; reason: string};
 /** Refuses unless the wallet's active account equals the reviewed signer and the wallet is on onyx-1. */
 export async function signWithAdena(tx: ReviewedTx, expectedSigner: string): Promise<SignOutcome> {
@@ -24,11 +27,15 @@ export async function signWithAdena(tx: ReviewedTx, expectedSigner: string): Pro
   if ((acct.data.chainId ?? acct.data.networkId) !== 'onyx-1') return {ok: false, reason: 'The wallet is not on Onyx (onyx-1). Switch network in the wallet; nothing was signed.'};
   const signers = new Set(tx.msg.map(m => (m['@type'] === '/vm.m_call' ? m.caller : m.from_address)));
   if (signers.size !== 1 || !signers.has(expectedSigner)) return {ok: false, reason: 'The reviewed transaction has an unexpected signer; nothing was signed.'};
+  const key = JSON.stringify(tx);
+  if (inflight.has(key)) return {ok: false, reason: 'A wallet request for this transaction is still unresolved. Resolve it in the wallet first; a second request was not sent.'};
+  inflight.add(key);
   try {
     const r = await w.DoContract(toAdenaRequest(tx));
     if (r.status === 'failure' || r.type === 'ACCESS_DENIED' || /reject|denied|cancel/i.test(r.message ?? r.type ?? '')) return {ok: false, reason: 'The wallet request was rejected or failed. Nothing was broadcast by MOTIVE.'};
     return {ok: true, hash: r.data?.hash};
   } catch { return {ok: false, reason: 'The wallet request was interrupted. Check Activity before retrying; do not assume it failed.'}; }
+  finally { inflight.delete(key); }
 }
 const b64u = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));

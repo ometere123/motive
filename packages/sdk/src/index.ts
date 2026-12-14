@@ -9,5 +9,5 @@ export {deploymentPaths} from './deployment.ts';
 export {compareDecodedTransaction, type ComparableTransaction} from './transaction-comparison.ts';
 export {composePlan, verifyPlanIntegrity, verifyAgainstPlan, planInputSchema, canonicalJson, sha256Hex, type ProtectedPlan, type PlanInput, type Verification, type Verdict} from './plan.ts';
 export {compileLocalWugnot, compileLocalWrapAndSend, compileLocalDokimiAndWugnot} from './local-recipe.ts';
-export {adena, signWithAdena, toAdenaRequest, encodeHandoff, decodeHandoff, type ReviewedTx, type SignOutcome, type Handoff} from './wallet.ts';
+export {adena, signWithAdena, isPending, toAdenaRequest, encodeHandoff, decodeHandoff, type ReviewedTx, type SignOutcome, type Handoff} from './wallet.ts';
 export {decodeTransaction, verifyDecodedAgainstIntent, type DecodedTx} from './tx-decode.ts';

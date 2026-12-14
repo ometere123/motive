@@ -3,7 +3,7 @@ import {dokimiCount} from '@motive-gno/sdk';
 import {reviewPayment} from '@motive-gno/sdk';
 import {requireDeployment} from './deployment';
 import type {Network} from '@motive-gno/sdk';
-import {adena,signWithAdena,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
+import {adena,signWithAdena,isPending,requireFresh,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
 
 export function download(name:string, value:unknown){
   const link=document.createElement('a');
@@ -27,12 +27,14 @@ function saved():typeof blank{
   } catch { /* invalid local draft */ }
   return blank;
 }
+const PENDING='motive.pendingWalletRequest';
 export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experiment'}){
   const [experiment,enable]=useState(entry==='experiment');
   const [form,setForm]=useState(entry?blank:saved);
   const [review,setReview]=useState<Awaited<ReturnType<typeof reviewPayment>>>();
   const [message,notice]=useState('');
   const [busy,setBusy]=useState(false);
+  const [signing,setSigning]=useState(false);const [pending,setPendingState]=useState(()=>{try{return localStorage.getItem(PENDING)??''}catch{return ''}});
   const [walletMsg,setWalletMsg]=useState('');const [link,setLink]=useState('');
   if(network!=='onyx-1')return <section className="simple"><h1>Compose</h1><p>Switch to Onyx to review a payment. Mainnet guard activation is pending.</p></section>;
   const change=(edit:Partial<typeof blank>)=>{
@@ -40,6 +42,21 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
     setReview(undefined);
     notice('');
   };
+  /** Re-reviews against the live chain first: a stale review is replaced, never signed. Only one wallet request may be unresolved. */
+  async function authorize(){
+    if(!review||signing)return;
+    setSigning(true);setWalletMsg('Refreshing the review against the chain…');
+    try{
+      const fresh=await reviewPayment({...review.intent,network} as never,requireDeployment(network));
+      try{requireFresh(review as never,fresh)}catch{setReview(fresh);setWalletMsg('The chain moved since this review. A fresh review is shown; read it and authorize again. Nothing was sent to your wallet.');return}
+      try{localStorage.setItem(PENDING,review.sha256);setPendingState(review.sha256)}catch{/* storage optional */}
+      setWalletMsg('Waiting for your wallet…');
+      const r=await signWithAdena(review.tx as unknown as ReviewedTx,review.intent.signer);
+      if(r.ok||!/interrupted|still unresolved/.test(r.reason)){try{localStorage.removeItem(PENDING)}catch{/* ok */}setPendingState('')}
+      setWalletMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Open Proof → Reconcile with the block height to verify the on-chain result; acceptance is not a verified outcome.`:r.reason);
+    }catch(e){setWalletMsg(e instanceof Error?e.message:'Review refresh failed; nothing was sent to your wallet.')}
+    finally{setSigning(false)}
+  }
   async function check(fields:FormData){
     setBusy(true);setReview(undefined);notice('Checking balances and matching source files…');
     try {
@@ -100,7 +117,8 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       <button className="secondary" onClick={()=>download('motive-intent.json',review.intent)}>Export unsigned intent</button>
       <h3>Authorize in your own wallet</h3>
       <p>MOTIVE never holds your keys. Your wallet shows and signs exactly the messages above. The wallet account must equal the signer address and be on Onyx; otherwise nothing is requested.</p>
-      <button className="primary" disabled={busy||!adena()} onClick={async()=>{setWalletMsg('Waiting for your wallet…');const r=await signWithAdena(review.tx as unknown as ReviewedTx,review.intent.signer);setWalletMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Open Activity to verify the on-chain result; acceptance is not a verified outcome.`:r.reason)}}>{adena()?'Sign in Adena':'Adena not detected in this browser'}</button>
+      <button className="primary" disabled={busy||!adena()||signing||isPending(review.tx as unknown as ReviewedTx)} onClick={()=>void authorize()}>{signing?'Waiting for your wallet…':adena()?'Sign in Adena':'Adena not detected in this browser'}</button>
+      {pending&&!signing&&<p role="alert">An earlier wallet request ({pending.slice(0,12)}…) was never resolved on this device. Check Activity and your wallet before authorizing again. <button className="text-button" onClick={()=>{localStorage.removeItem(PENDING);setPendingState('')}}>I checked, clear this notice</button></p>}
       <button className="secondary" onClick={()=>{const i=review.intent;setLink(encodeHandoff({signer:i.signer,wrap:i.wrap,...(i.payment?{recipient:i.payment.recipient,amount:i.payment.amount}:{}),...(i.reserve?{reserve:i.reserve}:{}),...(i.team?.length?{team:i.team}:{})},location.origin))}}>Create cross-device handoff link</button>
       {link&&<><p>Open this link on the device that holds your wallet. It carries only the unsigned intent in the URL fragment (never sent to any server) and that device recomputes a fresh review before anything can be signed.</p><input readOnly value={link} aria-label="Handoff link" onFocus={e=>e.currentTarget.select()}/><button className="text-button" onClick={()=>{void navigator.clipboard?.writeText(link).then(()=>setWalletMsg('Link copied.'),()=>setWalletMsg('Copy failed; select the link and copy it manually.'))}}>Copy link</button></>}
       <p role="status">{walletMsg}</p>
