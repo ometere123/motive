@@ -3,7 +3,7 @@ import {dokimiCount} from '@motive-gno/sdk';
 import {reviewPayment} from '@motive-gno/sdk';
 import {requireDeployment} from './deployment';
 import type {Network} from '@motive-gno/sdk';
-import {adena,signWithAdena,encodeHandoff,decodeHandoff,type ReviewedTx} from './wallet';
+import {adena,signWithAdena,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
 
 export function download(name:string, value:unknown){
   const link=document.createElement('a');

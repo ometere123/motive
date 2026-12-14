@@ -53,4 +53,8 @@ describe('motive CLI', () => {
     const main = await cli('deployment', '--file', 'deployment/canonical.json', '--network', 'gnoland-1');
     expect(main.code).toBe(1);
   });
+  it('rejects a bad --start for the registry listing without any network access', async () => {
+    const r = await cli('registry', '--file', 'deployment/canonical.json', '--start', '-1');
+    expect(r.code).not.toBe(0);
+  });
 });

@@ -1,5 +1,5 @@
 import {describe,expect,it,vi} from 'vitest';
-import {toAdenaRequest,encodeHandoff,decodeHandoff,signWithAdena,type ReviewedTx} from './wallet';
+import {toAdenaRequest,encodeHandoff,decodeHandoff,signWithAdena,type ReviewedTx} from './wallet.ts';
 const s='g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er', r='g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr';
 const tx:ReviewedTx={msg:[{'@type':'/vm.m_call',caller:s,send:'',pkg_path:'gno.land/r/x',func:'F',args:['a'],max_deposit:''},{'@type':'/bank.MsgSend',from_address:s,to_address:r,amount:'5ugnot'}],fee:{gas_wanted:'30000000',gas_fee:'500000ugnot'},memo:'m'};
 describe('wallet boundary',()=>{

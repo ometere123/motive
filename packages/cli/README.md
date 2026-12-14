@@ -17,3 +17,6 @@ motive deployment --file deployment/canonical.json --network onyx-1   # fails cl
 Exit code is `0` only on success (`verify` exits `0` only for verdict `confirmed`). Output files are created exclusively and never overwritten. Inputs are size-bounded.
 
 Node >= 20. MIT licensed. Author and maintainer: PAPITO.
+
+## 0.2.0
+`motive registry --file deployment/canonical.json [--start n]` lists apps published to the active Onyx registry after verifying each entry's digest, publisher identity and schema.

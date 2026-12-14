@@ -7,11 +7,11 @@ Last checkpoint: see `git log -1`. Branch `main` of public repo `ometere123/moti
 - Fail-closed deployment loader (`loadDeployment`), protected plan composition/verification (`plan.ts`), unit tests (`npm test`), `npm run verify` (works without GitHub Actions), free-runner CI, manual `release-packages` workflow.
 - Pinned Gno toolchain built; native local checks pass (`evidence/fresh/native-local-2026-12-14.log`, plus `verify-owner-packages-local.sh` with a fixture owner). Mocked-RPC browser regression passes (emulation only).
 
-## Real blockers (not agent-solvable)
-1. **Recoverable autonomous signer** (needs env var `MOTIVE_KEY_PASSPHRASE` set by the owner in the environment settings, then a new session; plus one faucet CAPTCHA for the published address; see signer/README.md) (SIGNING.md): this cloud container is ephemeral and has no persistent encrypted vault or owner-recovery channel, so no funded key was created. Needs one owner-side account decision: an authorized persistent signer/recovery route. Until then no Onyx writes (F04, R01, E15-E18 public parts).
-2. **Vercel**: project `motive-hackathon` exists (old origin, production branch `work`). Deployment API returned `402 api-deployments-free-per-day` (100/day free limit) at 2026-12-14; retry after ~24h or let the git integration build. Do not promote over the old production deployment without owner consent.
-3. **Mainnet**: no consent, no funds. **DoraHacks submission** and GitHub repo-secret `NPM_TOKEN` for the manual release workflow: not done (account-level).
-4. teapawt.net/_gnoland returned HTTP 429; official rules not re-verified.
+## Real blockers
+1. **Adena/real-device wallet tests (F08, U08)**: need an actual wallet on a device; adapter is unit-tested with a labeled mock.
+2. **DoraHacks submission**: account-level action; materials in SCREENING.md/JUDGE.md.
+3. **Vercel**: no deploys before 2026-12-15 00:00 UTC; then check quota (free limit returned 402 earlier); Netlify free fallback allowed.
+4. **Mainnet**: prohibited until separate consent and funding. Remaining Onyx budget 9,303,300 ugnot at last reconcile.
 
 ## Next executable tasks
 - Retry Vercel deploy of the branch tip; verify live origin serves that commit.

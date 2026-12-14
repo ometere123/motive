@@ -1,5 +1,5 @@
 # DoraHacks — fresh release submission checklist
-Current status: not submitted by this package; no fresh public deployment. The agent must confirm the latest official rules and complete the authorized workflow. Source for reported dates: https://teapawt.net/_gnoland (Dec 11 organizer update, recheck), https://dorahacks.io/hackathon/gnome-tavern/detail. Same key for qualifying Onyx and mainnet; GPAS and live package required for screening. Funding not guaranteed. Only latest BUIDL considered per reported notice.
+Current status: not submitted (DoraHacks account action pending). Fresh public Onyx deployment exists under the canonical deployer (see JUDGE.md); production Vercel URL pending the post-2026-12-15 deploy. The agent must confirm the latest official rules and complete the authorized workflow. Source for reported dates: https://teapawt.net/_gnoland (Dec 11 organizer update, recheck), https://dorahacks.io/hackathon/gnome-tavern/detail. Same key for qualifying Onyx and mainnet; GPAS and live package required for screening. Funding not guaranteed. Only latest BUIDL considered per reported notice.
 
 | Gate | UTC | WAT |
 |---|---|---|

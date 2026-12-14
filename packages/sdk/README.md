@@ -48,3 +48,8 @@ const deployment = loadDeployment(JSON.parse(canonicalJson), 'onyx-1'); // throw
 Also exported: everything from `@motive-gno/schema`, `interfaces`/`typedValue` (typed forms from `qfuncs`), `manifestDigest`, `compareDecodedTransaction`, and the Onyx payment review compiler.
 
 Node >= 20, ESM, TypeScript declarations included. MIT licensed. Author and maintainer: PAPITO.
+
+## 0.2.0
+- `signWithAdena`, `toAdenaRequest`: user-wallet boundary. Refuses unless the wallet account equals the reviewed signer and the wallet is on `onyx-1`; sends the reviewed messages unchanged and in order. Never holds keys.
+- `encodeHandoff`, `decodeHandoff`: cross-device handoff of an unsigned intent in a URL fragment (strictly validated; tampered fragments return `undefined`).
+- `registryPage`, `loadDeployment`: read the on-chain registry of the active Onyx deployment with per-entry digest and publisher checks.

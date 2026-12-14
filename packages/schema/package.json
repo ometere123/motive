@@ -1,6 +1,6 @@
 {
   "name": "@motive-gno/schema",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Versioned, strict schemas and validators for MOTIVE mini-apps, recipes and Gno transaction fields.",
   "license": "MIT",
   "type": "module",

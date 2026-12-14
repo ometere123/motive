@@ -2,7 +2,7 @@ import {readFile, stat, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {
   parseDocument, validateManifest, validateRecipe, compareDecodedTransaction, composePlan, verifyAgainstPlan, loadDeployment,
-  getStatus, getRealmFunctions, discoverRealms, getNativeAccount, observeTransaction, getRealmSource, type Network,
+  getStatus, getRealmFunctions, discoverRealms, getNativeAccount, observeTransaction, getRealmSource, registryPage, type Network,
 } from '@motive-gno/sdk';
 
 export const usage = `motive <command> [options]
@@ -17,6 +17,7 @@ export const usage = `motive <command> [options]
   verify --plan <plan.json> --decoded <decoded-tx.json> --observation <observation.json>
   compare-decoded --expected <file> --actual <file> --signer <g1...>
   deployment --file <canonical.json> --network <n>
+  registry --file <canonical.json> [--start <n>]   list registry apps (digest- and publisher-verified)
 Read-only: this tool never holds keys, signs or broadcasts.`;
 
 export type IO = {out: (s: string) => void; err: (s: string) => void};
@@ -32,6 +33,7 @@ const spec: Record<string, {flags: string[]; positional?: boolean; network?: boo
   verify: {flags: ['--plan', '--decoded', '--observation']},
   'compare-decoded': {flags: ['--expected', '--actual', '--signer']},
   deployment: {flags: ['--file', '--network'], network: true},
+  registry: {flags: ['--file', '--start']},
 };
 async function readBounded(path: string, max = 1_048_576): Promise<string> {
   const meta = await stat(path);
@@ -90,6 +92,14 @@ export async function run(argv: string[], io: IO = {out: console.log, err: conso
         need('--file');
         const d = loadDeployment(await readJson(o['--file']), network);
         json({network: d.network, owner: d.owner, paths: d.paths, sourceDigests: d.sourceDigests, scope: 'public configuration check; activation on chain is not verified'}); return 0;
+      }
+      case 'registry': {
+        need('--file');
+        const d = loadDeployment(await readJson(o['--file']), 'onyx-1');
+        const start = Number(o['--start'] ?? '0');
+        if (!Number.isInteger(start) || start < 0 || start > 100000) throw new Error('Invalid --start');
+        const page = await registryPage(start, d);
+        json({network: 'onyx-1', registry: d.paths.registry, start, total: page.total, apps: page.apps, scope: 'entries whose digest, publisher identity and schema were verified; publication does not grant execution authority'}); return 0;
       }
       case 'doctor': json({...(await getStatus(network)), scope: 'public status observation; not a state proof'}); return 0;
       case 'account': need('--address'); json(await getNativeAccount(network, o['--address'])); return 0;

@@ -1,7 +1,7 @@
 /** User-wallet boundary. This module never holds keys; the autonomous release signer is not reachable from the browser. */
 type AdenaResult = {status?: string; type?: string; message?: string; data?: {hash?: string; address?: string; chainId?: string; networkId?: string}};
 type Adena = {GetAccount: () => Promise<AdenaResult>; DoContract: (req: unknown) => Promise<AdenaResult>};
-export const adena = (): Adena | undefined => (typeof window !== 'undefined' ? (window as unknown as {adena?: Adena}).adena : undefined);
+export const adena = (): Adena | undefined => ((globalThis as unknown as {window?: {adena?: Adena}}).window?.adena);
 type Msg = {'@type': '/vm.m_call'; caller: string; send: string; pkg_path: string; func: string; args: string[] | null; max_deposit: string} | {'@type': '/bank.MsgSend'; from_address: string; to_address: string; amount: string};
 export type ReviewedTx = {msg: Msg[]; fee: {gas_wanted: string; gas_fee: string}; memo: string};
 /** Converts the exact reviewed transaction into Adena's request shape. Nothing is added, removed or reordered. */

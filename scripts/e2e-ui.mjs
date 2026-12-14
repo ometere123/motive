@@ -4,7 +4,7 @@ const base=process.env.BASE??'http://127.0.0.1:4173';const axeSrc=readFileSync('
 const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
 const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});mkdirSync('evidence/ui',{recursive:true});
 let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
-const views=[['mobile',360,740],['tablet',768,1024],['desktop',1280,800]];
+const views=[['phone-320',320,640],['phone-390',390,844],['phone-430',430,932],['tablet-768p',768,1024],['tablet-820p',820,1180],['tablet-1024p',1024,1366],['tablet-1024l',1024,768],['desktop-1280',1280,800],['desktop-1440',1440,900]];
 for(const [name,w,h] of views)for(const theme of ['light','dark']){
  const ctx=await b.newContext({viewport:{width:w,height:h},ignoreHTTPSErrors:true});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(t=>localStorage.setItem('motive.theme',t),theme);
