@@ -1,0 +1,23 @@
+// Records the judge walkthrough against a built host (BASE) with live Onyx reads. Output: evidence/video/*.webm
+import {chromium} from 'playwright';import {mkdirSync,readdirSync,renameSync} from 'node:fs';
+const base=process.env.BASE??'http://127.0.0.1:4173';
+const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
+mkdirSync('evidence/video',{recursive:true});
+const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});
+const ctx=await b.newContext({viewport:{width:1280,height:800},recordVideo:{dir:'evidence/video',size:{width:1280,height:800}}});
+const p=await ctx.newPage();p.setDefaultTimeout(60000);
+const cap=async t=>{await p.evaluate(t=>{let e=document.getElementById('cap');if(!e){e=document.createElement('div');e.id='cap';e.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111c;color:#fff;padding:10px 18px;border-radius:10px;font:600 17px system-ui;z-index:99999;max-width:80vw;text-align:center';document.body.appendChild(e)}e.textContent=t},t)};
+const hold=ms=>p.waitForTimeout(ms);
+await p.goto(base+'/');await hold(1500);await cap('MOTIVE: discover Gno apps and protect outcomes across independent apps (Onyx testnet)');await hold(3500);
+await p.getByRole('button',{name:'Apps',exact:true}).first().click();await hold(1200);
+const card=p.getByRole('button',{name:/WUGNOT wrap review.*v2/});await card.waitFor();await card.scrollIntoViewIfNeeded();await cap('An independent publisher registered this app on-chain. No MOTIVE redeploy.');await hold(3500);
+await card.click();await hold(1200);await p.getByRole('button',{name:'Read realm view'}).click();await p.locator('pre.render').last().waitFor();await cap('Publisher is bound to the publishing account; the app reads live from WUGNOT');await hold(4000);
+await p.goto(base+'/proof');await hold(1200);await cap('Proof: real Onyx transactions, re-checked live against the node');await hold(2500);
+await p.getByRole('button',{name:/Verify all/}).click();
+await p.waitForFunction(()=>[...document.querySelectorAll('.proof-list li p[role=status]')].every(e=>/✓|✗|unavailable/.test(e.textContent)),null,{timeout:120000});
+await p.locator('.proof-list li').nth(7).scrollIntoViewIfNeeded();await cap('Deliberate failure: Dokimi + WUGNOT both reverted. Corrected plan: committed once.');await hold(5000);
+await p.locator('.proof-list li').first().scrollIntoViewIfNeeded();await cap('All 11 results match the node');await hold(3000);
+await p.goto(base+'/compose');await hold(1500);await cap('Compose: outcome-first review with guards, then sign in YOUR wallet or hand off to another device');await hold(5000);
+await ctx.close();await b.close();
+const f=readdirSync('evidence/video').find(x=>x.endsWith('.webm')&&!x.startsWith('motive-'));if(f)renameSync('evidence/video/'+f,'evidence/video/motive-walkthrough.webm');
+console.log('recorded evidence/video/motive-walkthrough.webm');

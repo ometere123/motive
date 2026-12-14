@@ -9,6 +9,7 @@ Deployer: `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`. Evidence class for everyth
 | Independent publisher without host redeploy | `node scripts/e2e-registry-live.mjs` (after `npm run build` and `npx vite preview --port 4173`; set `CHROMIUM` to a Chromium binary) | app listed from registry, opened, read |
 | Dokimi + WUGNOT composition | README in evidence/onyx; query `Dokimi.Count()` and `WUGNOT.BalanceOf(deployer)` | 3 and 100000 |
 | Full local suite | `npm run verify` | PASS |
+| Demo video / UI evidence | `evidence/video/motive-walkthrough.webm`, `evidence/ui/*.png`, `evidence/fresh/e2e-ui-2026-12-14.log` (237 checks, 9 viewports) | present |
 
 Spend: see `deployment/canonical.json` budgetUgnot and `evidence/onyx/ledger.json` (reconciled to the chain). Not done / not claimed: GnoSwap swaps (no verified liquidity route), mainnet, DoraHacks submission, production Vercel URL (deploys held until 2026-12-15 00:00 UTC).
 
