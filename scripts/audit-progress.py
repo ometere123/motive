@@ -82,7 +82,7 @@ A={
 'U09':('PARTIAL','Review, Proof verdicts and receipts implemented; design review against TALLY/ASSAY goals not formalized'),
 'U10':('PARTIAL','Realm detail with original link and developer page; publisher pages limited'),
 'U11':('PARTIAL','`node scripts/e2e-pwa.mjs`: offline shell, draft recovery, no offline transaction; RPC-interruption states partially covered'),
-'U12':('PARTIAL','Controls exercised in browser tests; no full dead-control sweep'),
+'U12':('PASS (heuristic, chromium)','scripts/e2e-controls.mjs clicks every enabled button and internal link on all six routes and requires an observable effect (DOM, URL, storage, request, focus, download or validation): 80 controls, 0 inert; controls needing wallet or valid input show validation or disabled states'),
 'S01':('PASS','git grep for key/armor/token patterns clean; keys only in encrypted R2 backup; signer never in frontend; isolated demo wallets'),
 'S02':('PARTIAL','RPC allowlist and network check in SDK; CSP in vercel.json; bounded responses; limits not fuzzed'),
 'S03':('PARTIAL','Malicious manifest, stale state, malformed RPC, wrong chain, bad hash, replay, tampered handoff covered by unit/browser tests; not exhaustive'),
