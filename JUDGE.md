@@ -11,3 +11,5 @@ Deployer: `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`. Evidence class for everyth
 | Full local suite | `npm run verify` | PASS |
 
 Spend: see `deployment/canonical.json` budgetUgnot and `evidence/onyx/ledger.json` (reconciled to the chain). Not done / not claimed: GnoSwap swaps (no verified liquidity route), mainnet, DoraHacks submission, production Vercel URL (deploys held until 2026-12-15 00:00 UTC).
+
+Packages: `@motive-gno/schema|sdk|cli|create-app@0.2.0` on npm (clean-install evidence: `evidence/fresh/npm-registry-clean-install-0.2.0.log`). Independent check: `npm i @motive-gno/cli@0.2.0 && npx motive registry --file deployment/canonical.json` lists the independently published app. In the app, open **Proof** to re-verify all 11 Onyx transactions against the node.
