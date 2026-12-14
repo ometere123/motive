@@ -28,6 +28,13 @@ if(!stale){
  await r.getByRole('button',{name:/Review|Check/}).first().click();await r.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
  const items=await r.locator('article ol li').allInnerTexts();const iSend=items.findIndex(t=>/^Send /.test(t)),iDep=items.findIndex(t=>/Deposit/.test(t));
  ok(iSend>=0&&iDep>=0&&iSend<iDep,'Reviewed transaction lists the reordered Send before the Deposit');}
+{const r=await (await b.newContext()).newPage();await r.goto(base+'/compose');
+ await r.getByText('Use a recipe').click();await r.getByRole('button',{name:'Load example recipe'}).click();
+ await r.getByLabel('Your signer address').fill(signer);await r.getByLabel(/^wrap-amount/).fill('2000');await r.getByLabel(/^who/).fill('g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr');await r.getByLabel(/^pay-amount/).fill('1000');
+ await r.getByRole('button',{name:'Prepare for review'}).click();await r.waitForFunction(()=>location.hash.startsWith('#handoff='));await r.reload();
+ await r.getByLabel('Signer address').waitFor();
+ ok((await r.getByLabel(/Wrap amount/).inputValue())==='2000'&&(await r.getByLabel('Recipient address').inputValue()).startsWith('g15wf2d4')&&(await r.getByLabel(/Send amount/).inputValue())==='1000','Recipe parameters prefill the Composer for normal review');
+ await r.getByText('Use a recipe').click();await r.getByLabel('Recipe JSON').fill('{"schemaVersion":1}');ok(await r.getByRole('alert').filter({hasText:'Not a valid MOTIVE recipe'}).count()>0,'Invalid recipe rejected with a reason');}
 const q=await (await b.newContext()).newPage();await q.goto(base+'/apps');await q.getByRole('button',{name:'Discover realms'}).click();await q.getByLabel(/Search projects/).waitFor({timeout:60000});
 const sum=await q.locator('small').filter({hasText:'packages grouped'}).first().innerText();const m=/(\d+) packages grouped into (\d+) projects/.exec(sum);
 ok(!!m&&Number(m[2])<Number(m[1]),'Catalogue groups packages into fewer projects (no package=app equation)');

@@ -65,7 +65,7 @@ A={
 'E17':('PASS (onyx-1)','dokimi-wugnot-failing: both app mutations absent afterwards; fee charged; sequence advanced'),
 'E18':('PASS (onyx-1)','dokimi-wugnot-corrected: Dokimi count 3, WUGNOT 100000, read back'),
 'E19':('PASS (onyx-1)','Dokimi experiment registration (research domain) protected by the same guard engine'),
-'E20':('PARTIAL','Recipe published to registry (rollback-probe); import/reuse with new inputs in host not demonstrated'),
+'E20':('PARTIAL','Recipe import, parameter editing and reuse with new inputs feed the normal host review (recipe-intent.test.ts, e2e-composer.mjs); unapproved adapters fail closed. Recipe publication to the registry is proven (rollback-probe) but the host does not yet list registry recipes for one-click import'),
 'E21':('PARTIAL','CLI plan/verify/compare reproduce plan semantics offline and the npm-installed CLI reads the same Onyx registry entry (evidence/fresh/cli-0.2.0-registry-from-npm.log); independent public execution from SDK/CLI not recorded'),
 'E22':('PARTIAL','Proof/Activity fetch exact block by height+hash and compare node result; message decoding and rejection of unrelated hash tested only in unit tests'),
 'E23':('PARTIAL','Node-observation labels limit claims; separate pending/unknown/simulation states not all surfaced in UI'),
