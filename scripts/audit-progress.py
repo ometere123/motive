@@ -73,7 +73,7 @@ A={
 'E25':('PARTIAL','Negative tests across plan, SDK, schema and policy; not mapped one-to-one to the listed cases'),
 'U01':('PARTIAL','Home/Apps/Proof/Activity browse without login with live data and error states; app receipt flow partial'),
 'U02':('PARTIAL','Address-only view labeled; signer mismatch refused in wallet adapter; balance hide toggle; network-change reset implemented, browser test absent'),
-'U03':('PARTIAL','Pins, installed apps and drafts stored locally; JSON export/import and permissions view still missing'),
+'U03':('PASS (unit+chromium)','Pins, installed apps, drafts and observed transactions stored locally; validated JSON export/import and per-app permissions view (workspace.test.ts, scripts/e2e-workspace.mjs)'),
 'U04':('PASS (local build, chromium)','scripts/e2e-ui.mjs at 320/390/430: no horizontal overflow, axe clean, labeled dock; real iOS/Android not tested'),
 'U05':('PASS (local build, chromium)','scripts/e2e-ui.mjs at 768/820/1024 portrait and 1024 landscape; no dedicated split view'),
 'U06':('PASS (local build, chromium)','scripts/e2e-ui.mjs at 1280/1440; scripts/e2e-a11y.mjs scripts a keyboard-only walk of every route with visible-focus checks and Enter activation'),

@@ -13,3 +13,4 @@ export {adena, signWithAdena, isPending, toAdenaRequest, encodeHandoff, decodeHa
 export {decodeTransaction, verifyDecodedAgainstIntent, type DecodedTx} from './tx-decode.ts';
 export {groupProjects, availabilityCounts, searchCatalogue, projectKey, type Project, type Counts, type Provenance, type Availability} from './catalogue.ts';
 export {parseMarkdown, safeHref, type Block, type Inline} from './markdown.ts';
+export {exportWorkspace, parseWorkspace, permissionsOf, workspaceSchema, type Workspace} from './workspace.ts';

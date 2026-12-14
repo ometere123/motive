@@ -2,6 +2,7 @@ import {Interface} from './Interface';
 import {interfaces} from '@motive-gno/sdk';
 import {Catalogue} from './Catalogue';
 import {Rich} from './Rich';
+import {Workspace} from './Workspace';
 import {Composer} from './Composer';
 import {Proof} from './Proof';
 import React, { useEffect, useRef, useState } from 'react';
@@ -45,7 +46,7 @@ function App() {
   {page==='Compose'&&<Composer key={network} network={network}/>}
   {page==='Activity'&&<ActivityPanel key={network} network={network}/>}
   {page==='Proof'&&<Proof key={network} network={network}/>}
-  {page==='Account'&&<AccountPanel key={network} network={network} theme={theme} onTheme={()=>setTheme(t=>t==='light'?'dark':'light')}/>}
+  {page==='Account'&&<><AccountPanel key={network} network={network} theme={theme} onTheme={()=>setTheme(t=>t==='light'?'dark':'light')}/><Workspace/></>}
   </main><footer>Built for Gno.land <span>·</span> Observations are network-specific</footer></div><nav className="dock" aria-label="Mobile navigation">{nav.map((n,i)=><button key={n} aria-current={page===n?'page':undefined} onClick={()=>navigate(n)}><span aria-hidden="true">{icons[i]}</span><small>{n}</small></button>)}</nav></div>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
