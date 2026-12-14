@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {owner} from '../packages/core/onyx.ts';
+import {fixtureOwner as owner} from './deployment.mjs';
 const origin=process.argv.includes('--local')?'http://127.0.0.1:4176':process.env.MOTIVE_PUBLIC_ORIGIN;
 if(!origin || (!process.argv.includes('--local') && !/^https:\/\//.test(origin))) throw Error('Set MOTIVE_PUBLIC_ORIGIN to the verified fresh deployment.');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});

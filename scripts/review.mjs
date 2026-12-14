@@ -1,11 +1,12 @@
-import {parseDocument} from '../packages/core/document.ts';
+import {parseDocument} from '@motive-gno/sdk';
 import {readFile,writeFile} from 'node:fs/promises';
-import {reviewPayment} from '../packages/core/onyx.ts';
+import {reviewPayment} from '@motive-gno/sdk';
+import {deployment} from './deployment.mjs';
 const [input,output]=process.argv.slice(2);
 if(!input||!output)throw Error('Usage: node scripts/review.mjs intent.json unsigned.json');
 const raw=await readFile(input);
 if(raw.length>4096)throw Error('Oversized intent');
-const review=await reviewPayment(parseDocument(raw.toString()));
+const review=await reviewPayment(parseDocument(raw.toString()),deployment());
 console.log(JSON.stringify(review,null,2));
 await writeFile(output,JSON.stringify(review.tx),{flag:'wx',mode:0o600});
 await writeFile(output+'.review.json',JSON.stringify(review),{flag:'wx',mode:0o600});

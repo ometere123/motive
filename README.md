@@ -1,14 +1,37 @@
-# MOTIVE — fresh repository / fresh deployment
+# MOTIVE
 
-This is a **source bootstrap, not a completed application**. It can seed a new repository without access to the old one. The implementation is recovered from the supplied Codex checkpoint `77b4da637b1ffca372860b86cb8d144dee1ddccc`. The old deployment, unsigned proposals, previous CI and demonstration are historical. No new wallet has been generated; no transaction has been signed or submitted by this handover.
+Mobile-first Gno.land super-app and developer toolkit for independent mini-apps and outcome-protected, single-transaction composition. **Status: release candidate in progress; not a completed submission.** See [Status and limits](#status-and-limits).
 
-**Claude Code:** Read `CLAUDE.md` first, then `START-HERE.txt`, `AUTONOMOUS_RELEASE.md`, `SIGNING.md`, `RELEASE_GATES.md` and all seven files in `specifications/`. The original specifications and 91 baseline requirements are binding. `PROGRESS.md` is reset for fresh verification. `historical/PROGRESS.md` preserves prior status. `deployment/canonical.json` deliberately has no canonical address.
+## npm packages (public, free, MIT)
 
-## Builder commands (not founder tasks)
-The coding agent installs the pinned genuine toolchain and Node 24, runs `python3 scripts/check-handover.py`, `npm ci`, `make test`, `make build`, the native/local checks in `.github/workflows/checks.yml`, and `make e2e` using supported Chromium. Existing tests exercise the historical local fixture namespace only. Live scripts require a verified new `MOTIVE_PUBLIC_ORIGIN`. `make verify-onyx` deliberately fails until rebuilt for the new canonical identity. `packages/core/release.ts` keeps public write preparation disabled. Do not remove that gate until signer, network, source and budget checks are implemented. Never broadcast with historical addresses or old signed/unsigned proposals.
+| Package | Purpose | Install |
+|---|---|---|
+| [`@motive-gno/sdk`](https://www.npmjs.com/package/@motive-gno/sdk) | Bounded read client, protected plan composition, deployment gate, transaction verification | `npm install @motive-gno/sdk` |
+| [`@motive-gno/cli`](https://www.npmjs.com/package/@motive-gno/cli) | `motive` command: discover, inspect, validate, plan, verify | `npm install -g @motive-gno/cli` |
+| [`@motive-gno/schema`](https://www.npmjs.com/package/@motive-gno/schema) | Versioned manifest, recipe and address/path validators | `npm install @motive-gno/schema` |
+| [`@motive-gno/create-app`](https://www.npmjs.com/package/@motive-gno/create-app) | Scaffold a MOTIVE-compatible mini-app | `npm create @motive-gno/app my-app -- --id my-app --publisher g1... --realm gno.land/r/...` |
 
-## Repository and deployment
-Seed a new clean git history. Do not import the previous history bundle or depend on the old repository URL. Commit source, lockfiles, requirements, and reviewed public evidence only after a secret scan. Obtain authorized GitHub, hosting and DoraHacks access using supported account connections. Deploy static Vite on an existing free Vercel project only if explicitly authorized to replace it; otherwise use a fresh free project. No database, paid services, relayer, embedded deployment private key or unauthorized spend.
+The app, CLI and SDK share one engine: `src/` imports `@motive-gno/sdk` from `packages/sdk/src`, and the CLI is a thin wrapper over the same exports. None of the packages holds keys, signs or broadcasts. Developer guide: [SDK.md](SDK.md) and `public/developers.html`.
 
-## What remains
-Fresh encrypted/recoverable autonomous signer, legitimate faucet funds, new packages and GPAS, actual Onyx protected execution, independent publisher and receipt verification, complete wallet/runtime/composer/SDK, UI and security acceptance, public repo, current frontend/demo, screening and separately authorized mainnet. See the detailed runbook. No guarantee of organizer funding or cloud permissions.
+## Verify everything without GitHub Actions
+
+```sh
+npm ci
+npm run verify          # types, unit tests, package build, clean-directory package install test
+npm run build           # static app
+```
+
+Needs only Node >= 20 and npm. GitHub Actions runs the same commands on free standard runners (`.github/workflows/checks.yml`); no paid runners or services are used. Native Gno checks (`./scripts/setup-gno.sh` then the `verify-*-local.sh` scripts) additionally need Go and network access to fetch the pinned toolchain.
+
+## Releasing packages
+
+`node scripts/release-packages.mjs` (dry run) builds, tests and verifies the tarballs in a clean directory. `--publish` publishes any version not yet on npm, using `NPM_TOKEN` from the environment only (temporary `0600` npmrc outside the repository, never printed or packed). Bump the shared version in all four `package.json` files, keep internal dependencies pinned to it, then release. After publishing, `MOTIVE_FROM_REGISTRY=<version> npm run verify:packages` re-tests the registry artifacts.
+
+## Status and limits
+
+The acceptance ledger is [PROGRESS.md](PROGRESS.md) (91 IDs, evidence-linked, no silent reductions). The release gate in `deployment/canonical.json` is **closed**: no recoverable autonomous signer, no fresh Onyx deployment and no public contract writes exist yet, and mainnet is neither funded nor authorized. Prior local and public observations in `evidence/` and `historical/` are archived, not fresh proof. See [CONTINUATION.md](CONTINUATION.md) for exact blockers.
+
+## Original release documents
+[CLAUDE.md](CLAUDE.md), [AUTONOMOUS_RELEASE.md](AUTONOMOUS_RELEASE.md), [SIGNING.md](SIGNING.md), [RELEASE_GATES.md](RELEASE_GATES.md), [SECURITY.md](SECURITY.md), [CONTRACT_REVIEW.md](CONTRACT_REVIEW.md), [DESIGN.md](DESIGN.md), [INTEGRATIONS.md](INTEGRATIONS.md), `specifications/`.
+
+License: MIT ([LICENSE](LICENSE)).

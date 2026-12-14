@@ -1,10 +1,10 @@
-import {parseDocument} from '../packages/core/document';
+import {parseDocument} from '@motive-gno/schema';
 import {Composer} from './Composer';
-import {token} from '../packages/core/onyx';
+import {token} from '@motive-gno/sdk';
 import {Studio} from './Studio';
 import { useState } from 'react';
-import { validateManifest, type Manifest } from '../packages/core/contracts';
-import { renderRealm, getStatus, type Network } from '../packages/core/rpc';
+import { validateManifest, type Manifest } from '@motive-gno/schema';
+import { renderRealm, getStatus, type Network } from '@motive-gno/sdk';
 
 // A local preview, not registry publication or permission to execute an action.
 export function ManifestPreview({network}: {network:Network}) {

@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tools="$root/.tools"; key="$tools/bin/gnokey"; dev="$tools/bin/gnodev"; port=27661
-owner=g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y
+owner=g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5
 bundle="$root/release-artifacts/$owner"
 tmp="$(mktemp -d)"
 cleanup(){ if [[ -n "${node_pid:-}" ]]; then kill "$node_pid" 2>/dev/null || true; wait "$node_pid" 2>/dev/null || true; fi; rm -rf "$tmp"; }; trap cleanup EXIT
@@ -10,7 +10,7 @@ cleanup(){ if [[ -n "${node_pid:-}" ]]; then kill "$node_pid" 2>/dev/null || tru
 python3 - "$bundle" <<'PYVERIFY'
 import hashlib,json,pathlib,sys
 bundle=pathlib.Path(sys.argv[1]); manifest=json.loads((bundle/'manifest.json').read_text())
-assert manifest['owner']=='g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y'
+assert manifest['owner']=='g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5'
 for item in manifest['files']:
     sub={'outcomes.gno':'outcomes','guard.gno':'dokimi','registry.gno':'registry'}[item['source']]
     for name,expected in [(item['source'],item['sourceSha256']),('gnomod.toml',item['gnomodSha256'])]:
@@ -27,7 +27,7 @@ import json,sys
 assert json.load(open(sys.argv[1]))['result']['node_info']['network']=='dev'
 PY
 query(){ "$key" query -remote "127.0.0.1:$port" "$@"; }
-query vm/qeval -data 'gno.land/r/gnoland/wugnot.BalanceOf("g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y")' > "$tmp/bootstrap"
+query vm/qeval -data 'gno.land/r/gnoland/wugnot.BalanceOf("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")' > "$tmp/bootstrap"
 addpkg(){
  local dir="$1" path="$2" label="$3"
  if ! printf 'local-only-password\n' | "$key" maketx addpkg -home "$tmp/keys" -insecure-password-stdin -remote "127.0.0.1:$port" -chainid dev -simulate skip -gas-fee 200000ugnot -gas-wanted 200000000 -max-deposit 50000000ugnot -pkgdir "$dir" -pkgpath "$path" localtest > "$tmp/$label" 2>&1; then cat "$tmp/$label"; return 1; fi
@@ -73,18 +73,19 @@ for flow in team research; do
  query auth/accounts/"$addr" > "$tmp/account"
  curl -fsS --max-time 3 "http://127.0.0.1:$port/status" > "$tmp/status"
  node --input-type=module - "$tmp" "$flow" <<'JS'
-import {compilePayment} from './packages/core/onyx.ts';
+import {compilePayment,loadDeployment} from '@motive-gno/sdk';
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const [tmp,flow]=process.argv.slice(2);
+const dep=loadDeployment({schemaVersion:1,status:'ACTIVE',network:'onyx-1',canonicalAddress:'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5',packages:{}},'onyx-1');
 const raw=readFileSync(tmp+'/account','utf8');
 const a=JSON.parse(raw.slice(raw.indexOf('{'))).BaseAccount;
 const status=JSON.parse(readFileSync(tmp+'/status')).result;
 assert.equal(status.node_info.network,'dev');
 const experiment={title:'Navigation',hypothesis:'Fewer steps',metric:'Completion',control:'Classic',variant:'Short',direction:'increase',target:'5',sample:'100'};
-const payments={payment:{recipient:'g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p',amount:'17'},team:[{recipient:'g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx',amount:'23'},{recipient:'g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r',amount:'11'},{recipient:'g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y',amount:'19'}],reserve:'10000'};
+const payments={payment:{recipient:'g14a0y9a64dugh3l7hneshdxr4w0rfkkww9ls35p',amount:'17'},team:[{recipient:'g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx',amount:'23'},{recipient:'g104eg0rfq5lguumljngzkstwzmqvglcp2c9gg3r',amount:'11'},{recipient:'g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5',amount:'19'}],reserve:'10000'};
 const plan=compilePayment({network:'onyx-1',signer:a.address,wrap:'1000',...flow==='team'?payments:{experiment}},
- {height:status.sync_info.latest_block_height,native:a.coins.replace(/ugnot$/,''),...flow==='team'?{wrapped:'0',recipientBalance:'0',teamBalances:['0','0','0']}:{wrapped:'1000',count:'0'}});
+ {height:status.sync_info.latest_block_height,native:a.coins.replace(/ugnot$/,''),...flow==='team'?{wrapped:'0',recipientBalance:'0',teamBalances:['0','0','0']}:{wrapped:'1000',count:'0'}},dep);
 writeFileSync(tmp+'/flow.json',JSON.stringify(plan.tx));
 writeFileSync(tmp+'/nonce',a.account_number+' '+a.sequence+'\n');
 JS

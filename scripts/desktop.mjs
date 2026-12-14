@@ -1,21 +1,23 @@
-import {parseDocument} from '../packages/core/document.ts';
+import {parseDocument} from '@motive-gno/sdk';
 // Interactive Onyx-only signer. No broadcast on review, signing, or simulation.
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,statSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {homedir} from 'node:os';
 import {createInterface} from 'node:readline/promises';
-import {owner,verifyReview,requireFresh,reviewPayment} from '../packages/core/onyx.ts';
+import {verifyReview,requireFresh,reviewPayment} from '@motive-gno/sdk';
+import {deployment} from './deployment.mjs';
+const dep=deployment();
 const [file,hash,mode]=process.argv.slice(2);
 if(!file||!hash||!['check','sign','submit'].includes(mode)||statSync(file).size>32768)throw Error('Expected review.json trusted-review-hash check|sign|submit');
-const approved=await verifyReview(parseDocument(readFileSync(file,'utf8')),hash);
+const approved=await verifyReview(parseDocument(readFileSync(file,'utf8')),hash,dep);
 const {intent,account,sequence,tx}=approved;
-const refresh=async()=>requireFresh(approved,await reviewPayment(intent));
+const refresh=async()=>requireFresh(approved,await reviewPayment(intent,dep));
 await refresh();
 console.log(JSON.stringify(approved,null,2));
 if(mode==='check')process.exit(0);
 if(!process.stdin.isTTY||!process.stdout.isTTY)throw Error('Use an interactive desktop terminal');
-if(intent.signer===owner)throw Error('Deployment account reserved for budget-reviewed batches. Use a separate test account for personal transactions.');
+if(intent.signer===dep.owner)throw Error('Deployment account reserved for budget-reviewed batches. Use a separate test account for personal transactions.');
 const remote='https://rpc.latest.testnets.gno.land:443';
 const dir=join(homedir(),'.motive','onyx-1',intent.signer,account+'-'+sequence);
 mkdirSync(dir,{recursive:true,mode:0o700});

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {isGnoAddress} from './address.ts';
+import {isGnoAddress} from '@motive-gno/schema';
 const name=z.string().regex(/^[A-Za-z_][A-Za-z_0-9]{0,79}$/);
 const metadata=z.object({FuncName:name,Params:z.array(z.object({Name:name,Type:z.string().max(1024)})).max(24).nullish()});
 export function interfaces(raw:unknown){

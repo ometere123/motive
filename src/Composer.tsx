@@ -1,7 +1,8 @@
 import {useState} from 'react';
-import {dokimiCount} from '../packages/core/rpc';
-import {reviewPayment} from '../packages/core/onyx';
-import type {Network} from '../packages/core/rpc';
+import {dokimiCount} from '@motive-gno/sdk';
+import {reviewPayment} from '@motive-gno/sdk';
+import {requireDeployment} from './deployment';
+import type {Network} from '@motive-gno/sdk';
 
 export function download(name:string, value:unknown){
   const link=document.createElement('a');
@@ -39,7 +40,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
     setBusy(true);setReview(undefined);notice('Checking balances and matching source files…');
     try {
       const {signer,wrap,pay,recipient,amount}=form;
-      setReview(await reviewPayment({network,signer,wrap,experiment:experiment?Object.fromEntries(fields):undefined,payment:pay?{recipient,amount}:undefined,team:pay&&form.team.length?form.team:undefined,reserve:pay?form.reserve:undefined}));
+      setReview(await reviewPayment({network,signer,wrap,experiment:experiment?Object.fromEntries(fields):undefined,payment:pay?{recipient,amount}:undefined,team:pay&&form.team.length?form.team:undefined,reserve:pay?form.reserve:undefined},requireDeployment(network)));
       notice('');
     } catch(e){ notice(e instanceof Error && e.name!=='ZodError'?e.message:'Check addresses and whole-number amounts.'); }
     finally { setBusy(false); }

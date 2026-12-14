@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { isRealmPath } from './paths.ts';
-import { isGnoAddress } from './address.ts';
+import { isRealmPath } from '@motive-gno/schema';
+import { isGnoAddress } from '@motive-gno/schema';
 
 export type Network = 'gnoland-1' | 'onyx-1';
 const endpoints: Record<Network, string> = {

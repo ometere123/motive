@@ -1,7 +1,7 @@
 import {useState} from 'react';
-import {interfaces,typedValue} from '../packages/core/interface';
+import {interfaces,typedValue} from '@motive-gno/sdk';
 import {Composer} from './Composer';
-import {token,dokimi} from '../packages/core/onyx';
+import {token,dokimi} from '@motive-gno/sdk';
 
 export function Interface({functions,realm,onyx}:{functions:ReturnType<typeof interfaces>,realm:string,onyx:boolean}){
  const [index,choose]=useState(-1);

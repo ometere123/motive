@@ -4,11 +4,15 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "vitest run packages/core",
+    "test": "vitest run packages",
     "typecheck": "tsc --noEmit",
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
-    "preview": "vite preview --host 0.0.0.0"
+    "build": "npm run build:packages && tsc --noEmit && vite build && node scripts/offline.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "build:packages": "npm run build -w @motive-gno/schema && npm run build -w @motive-gno/sdk && npm run build -w @motive-gno/cli && npm run build -w @motive-gno/create-app",
+    "verify": "npm run typecheck && npm test && npm run build:packages && bash scripts/verify-packages.sh",
+    "verify:packages": "bash scripts/verify-packages.sh",
+    "release:packages": "node scripts/release-packages.mjs"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
@@ -27,6 +31,10 @@
     "zod": "4.6.7"
   },
   "bin": {
-    "motive": "./scripts/motive.mjs"
-  }
+    "motive": "./packages/cli/dist/bin.js"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "license": "MIT"
 }

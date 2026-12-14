@@ -1,11 +1,8 @@
-import {requireCanonicalDeployment} from './release.ts';
+import type {Deployment} from './release.ts';
 import {z} from 'zod';
-import {isGnoAddress} from './address.ts';
-import {deploymentPaths} from './deployment.ts';
+import {isGnoAddress} from '@motive-gno/schema';
 import {dokimiCount,getNativeAccount, getRealmSource, getStatus, renderRealm} from './rpc.ts';
 
-export const owner='g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y';
-export const paths=deploymentPaths(owner);
 export const token='gno.land/r/gnoland/wugnot';
 export const dokimi='gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1';
 const address=z.string().refine(isGnoAddress);
@@ -32,8 +29,10 @@ export async function checkFile(realm:string,file:string,hash:string){
   if(await digest(source)!==hash)throw new Error('Source changed for '+realm);
 }
 
-export function compilePayment(input:unknown, snapshot:unknown) {
+export function compilePayment(input:unknown, snapshot:unknown, deployment:Deployment) {
+  const paths=deployment.paths;
   const plan=intent.parse(input);
+  if(plan.network!==deployment.network||false)throw Error('Deployment network mismatch');
   const observed=state.parse(snapshot);
   const {signer, payment}=plan;
   const wrap=BigInt(plan.wrap);
@@ -84,9 +83,12 @@ export function compilePayment(input:unknown, snapshot:unknown) {
   return {intent:plan,observed,deadline,finalWrapped,maxCost:String(maxCost),tx};
 }
 
-export async function reviewPayment(input:unknown){
-  requireCanonicalDeployment();
+export async function reviewPayment(input:unknown,deployment:Deployment){
+  const paths=deployment.paths;
   const plan=intent.parse(input);
+  if(plan.network!==deployment.network)throw Error('Deployment network mismatch');
+  const guardDigest=deployment.sourceDigests.outcomes;
+  if(!guardDigest)throw Error('Deployment lacks a verified guard source digest');
   const status=await getStatus(plan.network);
   if(status.catchingUp)throw new Error('Onyx is catching up');
   const [from,to,wrapped,others]=await Promise.all([
@@ -94,26 +96,27 @@ export async function reviewPayment(input:unknown){
     plan.payment?getNativeAccount(plan.network,plan.payment.recipient):undefined,
     renderRealm(plan.network,token,fetch,8000,'balance/'+plan.signer),
     Promise.all((plan.team??[]).map(t=>getNativeAccount(plan.network,t.recipient))),
-    checkFile(paths.guard,'outcomes.gno','a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa'),
+    checkFile(paths.guard,'outcomes.gno',guardDigest),
     checkFile(token,'wugnot.gno','c8c23da9f01b7bb7c5daf2766e7cb726143df03eac0e532b628c05135fd125ec')
   ]);
   if(!from.exists || others.some(t=>!t.exists) || (to&&!to.exists))throw new Error('An account could not be verified');
   let count;
   if(plan.experiment){
     try{
-      await checkFile(paths.dokimiGuard,'guard.gno','cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf');
+      if(!deployment.sourceDigests.dokimiOutcomes)throw Error('missing digest');
+      await checkFile(paths.dokimiGuard,'guard.gno',deployment.sourceDigests.dokimiOutcomes);
     }catch{throw Error('Cannot verify the Onyx Dokimi guard. Registration blocked until its deployment and activation are confirmed.')}
     await checkFile(dokimi,'dokimi.gno','877871b61380924179300d62091524574d52b3cb01e4f8dcfbfd951c1c99594c');
     count=await dokimiCount();
   }
-  const review={version:1,...compilePayment(plan,{count,height:status.height,native:from.nativeUgnot,wrapped,recipientBalance:to?.nativeUgnot,teamBalances:plan.team?others.map(t=>t.nativeUgnot):undefined}),account:units.parse(from.account),sequence:units.parse(from.sequence)};
+  const review={version:1,...compilePayment(plan,{count,height:status.height,native:from.nativeUgnot,wrapped,recipientBalance:to?.nativeUgnot,teamBalances:plan.team?others.map(t=>t.nativeUgnot):undefined},deployment),account:units.parse(from.account),sequence:units.parse(from.sequence)};
   return {...review,sha256:await digest(JSON.stringify(review))};
 }
 
 // Rebuild from typed inputs. No fields of a dropped transaction are trusted.
-export async function verifyReview(input:unknown,approvedHash:string){
+export async function verifyReview(input:unknown,approvedHash:string,deployment:Deployment){
   const saved=z.object({version:z.literal(1),intent,observed:state,account:units,sequence:units,sha256:z.string(),tx:z.unknown(),deadline:units,finalWrapped:units,maxCost:units}).strict().parse(input);
-  const canonical={version:1,...compilePayment(saved.intent,saved.observed),account:saved.account,sequence:saved.sequence};
+  const canonical={version:1,...compilePayment(saved.intent,saved.observed,deployment),account:saved.account,sequence:saved.sequence};
   if(!/^[a-f0-9]{64}$/.test(approvedHash)||saved.sha256!==approvedHash||await digest(JSON.stringify(canonical))!==approvedHash||
     saved.maxCost!==canonical.maxCost||saved.deadline!==canonical.deadline||saved.finalWrapped!==canonical.finalWrapped||JSON.stringify(saved.tx)!==JSON.stringify(canonical.tx))throw Error('Review changed or unsupported');
   return canonical;

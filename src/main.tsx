@@ -1,10 +1,10 @@
 import {Interface} from './Interface';
-import {interfaces} from '../packages/core/interface';
+import {interfaces} from '@motive-gno/sdk';
 import {Catalogue} from './Catalogue';
 import {Composer} from './Composer';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { discoverRealms, getRealmFunctions, getStatus, renderRealm, type Network } from '../packages/core/rpc';
+import { discoverRealms, getRealmFunctions, getStatus, renderRealm, type Network } from '@motive-gno/sdk';
 import './style.css';
 import { ManifestPreview } from './ManifestPreview';
 import { AccountPanel } from './AccountPanel';

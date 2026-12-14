@@ -1,6 +1,7 @@
 import {useState} from 'react';
-import {manifestSchema,type Manifest} from '../packages/core/contracts';
-import {publication,registryPage} from '../packages/core/registry';
+import {manifestSchema,type Manifest} from '@motive-gno/schema';
+import {publication,registryPage} from '@motive-gno/sdk';
+import {requireDeployment} from './deployment';
 import {download} from './Composer';
 
 export function Studio({open}:{open:(app:Manifest)=>void}){
@@ -15,7 +16,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
     finally{wait(false)}
   }
   function load(offset:number){
-    void run(async()=>{const result=await registryPage(offset);setPage(result);setStart(offset)});
+    void run(async()=>{const result=await registryPage(offset,requireDeployment('onyx-1'));setPage(result);setStart(offset)});
   }
   return <section className="catalog stack">
     <h2>Publisher studio</h2>
@@ -40,7 +41,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
     {draft&&<><pre className="render">{JSON.stringify(draft,null,2)}</pre>
       <button className="secondary" onClick={()=>download('manifest.json',draft)}>Download manifest</button>
       <button className="secondary" disabled={busy} onClick={()=>void run(async()=>{
-        const tx=await publication(draft);
+        const tx=await publication(draft,requireDeployment('onyx-1'));
         download('publish.unsigned.json',tx);
         report('Unsigned Onyx publication downloaded. Review public text, fee of 0.1 GNOT and storage limit of 3 GNOT before signing.');
       })}>Check registry and export publication</button></>}

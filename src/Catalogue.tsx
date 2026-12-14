@@ -1,7 +1,8 @@
 import {useState} from 'react';
-import {token,dokimi,paths} from '../packages/core/onyx';
+import {token,dokimi} from '@motive-gno/sdk';
+import {activeDeployment} from './deployment';
 
-const groups=new Map([[token,'Finance'],[dokimi,'Research'],[paths.guard,'Tools']]);
+const groups=new Map([[token,'Finance'],[dokimi,'Research'],...(activeDeployment('onyx-1')?[[activeDeployment('onyx-1')!.paths.guard,'Tools'] as [string,string]]:[])]);
 export function Catalogue({paths:items,open}:{paths:string[],open:(realm:string)=>void}){
   const [search,filter]=useState('');
   const [category,choose]=useState('');

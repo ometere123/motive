@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';
-import {owner} from '../packages/core/onyx.ts';
+import {fixtureOwner as owner} from './deployment.mjs';
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const size={width:1280,height:800};
 const ctx=await b.newContext({viewport:size,recordVideo:{dir:'release-artifacts/recordings',size}});

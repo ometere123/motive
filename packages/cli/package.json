@@ -1,0 +1,20 @@
+{
+  "name": "@motive-gno/cli",
+  "version": "0.1.0",
+  "description": "MOTIVE command-line tool for Gno.land: discovery, inspection, validation, plan building and receipt verification. Read-only; never holds keys or broadcasts.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {"motive": "./dist/bin.js"},
+  "main": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
+  "exports": {".": {"types": "./dist/cli.d.ts", "motive-source": "./src/cli.ts", "default": "./dist/cli.js"}, "./package.json": "./package.json"},
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {"node": ">=20"},
+  "keywords": ["gno", "gnoland", "motive", "cli"],
+  "repository": {"type": "git", "url": "git+https://github.com/ometere123/motive.git", "directory": "packages/cli"},
+  "homepage": "https://github.com/ometere123/motive#readme",
+  "bugs": "https://github.com/ometere123/motive/issues",
+  "publishConfig": {"access": "public"},
+  "scripts": {"build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/bin.js"},
+  "dependencies": {"@motive-gno/sdk": "0.1.0"}
+}

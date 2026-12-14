@@ -1,6 +1,6 @@
 import {useRef,useState} from 'react';
 import {download} from './Composer';
-import {observeTransaction,type Network} from '../packages/core/rpc';
+import {observeTransaction,type Network} from '@motive-gno/sdk';
 export function ActivityPanel({network}:{network:Network}) {
  const key='motive.activity.'+network;
  type Attempt={height:string;hash:string;result:'success'|'failure';observedAt:string};

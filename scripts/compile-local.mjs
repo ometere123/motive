@@ -1,5 +1,5 @@
 // Local proof harness only; no signing, private keys or RPC access.
-import { compileLocalWugnot, compileLocalWrapAndSend, compileLocalDokimiAndWugnot } from '../packages/core/local-recipe.ts';
+import { compileLocalWugnot, compileLocalWrapAndSend, compileLocalDokimiAndWugnot } from '@motive-gno/sdk';
 const [signer,mode]=process.argv.slice(2);
 if(!['fail','success','composition-fail','composition-success','dokimi-fail','dokimi-success'].includes(mode)) throw new Error('Unsupported proof mode');
 const compositional=mode.startsWith('composition-'), dokimi=mode.startsWith('dokimi-');

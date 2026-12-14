@@ -10,11 +10,21 @@
     "types": [
       "node"
     ],
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "customConditions": [
+      "motive-source"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "resolveJsonModule": true
   },
   "include": [
-    "packages/**/*.ts",
+    "packages/*/src/**/*.ts",
     "src/**/*.tsx",
+    "src/**/*.ts",
     "vite.config.ts"
   ]
 }

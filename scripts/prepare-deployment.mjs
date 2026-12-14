@@ -4,7 +4,7 @@ import {mkdir,readFile,writeFile,lstat,realpath} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {deploymentPaths} from '../packages/core/deployment.ts';
+import {deploymentPaths} from '@motive-gno/sdk';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 try {
  const args=process.argv.slice(2);

@@ -1,4 +1,4 @@
-import { isGnoAddress } from './address.ts';
+import { isGnoAddress } from '@motive-gno/schema';
 
 /** Derives candidate address-namespace paths. It proves neither ownership nor activation. */
 export function deploymentPaths(owner: unknown) {

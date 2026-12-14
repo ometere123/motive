@@ -1,6 +1,6 @@
 import {useRef,useState} from 'react';
-import {token,checkFile} from "../packages/core/onyx";
-import {renderRealm,getNativeAccount,type Network} from '../packages/core/rpc';
+import {token,checkFile} from '@motive-gno/sdk';
+import {renderRealm,getNativeAccount,type Network} from '@motive-gno/sdk';
 function formatUgnot(units:string){const n=BigInt(units);const whole=n/1_000_000n;const fraction=(n%1_000_000n).toString().padStart(6,'0').replace(/0+$/,'');return fraction?`${whole}.${fraction}`:String(whole)}
 export function AccountPanel({network,onTheme,theme}:{network:Network;onTheme:()=>void;theme:string}) {
  const [wrapped,showWrapped]=useState('');

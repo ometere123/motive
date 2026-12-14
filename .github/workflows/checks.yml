@@ -2,8 +2,9 @@ name: checks
 on: [push, pull_request]
 permissions:
   contents: read
+# Free standard GitHub-hosted runners only. Every step is also runnable locally (see README).
 jobs:
-  typescript:
+  typescript-and-packages:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,8 +13,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - run: npm run verify
       - run: npm run build
   local-chain:
     runs-on: ubuntu-latest
@@ -24,6 +24,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: npm run build:packages
       - run: ./scripts/setup-gno.sh
       - run: ./.tools/bin/gno test -root-dir "$PWD/.tools/gno" ./contracts/registry
       - run: ./scripts/verify-registry-local.sh
@@ -32,7 +33,7 @@ jobs:
       - run: ./scripts/verify-dokimi-local.sh
       - run: ./scripts/verify-txinspect.sh
       - run: ./scripts/verify-txdraft.sh
-      - run: node scripts/prepare-deployment.mjs --owner g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y
+      - run: node scripts/prepare-deployment.mjs --owner g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5
       - run: ./scripts/verify-owner-packages-local.sh
   browser:
     runs-on: ubuntu-latest
@@ -43,6 +44,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: npm run build:packages
       - run: ./scripts/e2e.sh
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome

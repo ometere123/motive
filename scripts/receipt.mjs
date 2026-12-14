@@ -1,15 +1,16 @@
-import {parseDocument} from '../packages/core/document.ts';
+import {parseDocument} from '@motive-gno/sdk';
 // Read only. Use the hash from the final review on the signing device.
 import {execFileSync} from 'node:child_process';
 import {mkdtempSync,writeFileSync,readFileSync,rmSync,statSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
-import {verifyReview} from '../packages/core/onyx.ts';
-import {observeTransaction} from '../packages/core/rpc.ts';
+import {verifyReview} from '@motive-gno/sdk';
+import {deployment} from './deployment.mjs';
+import {observeTransaction} from '@motive-gno/sdk';
 
 const [file,approvedHash,height,hash]=process.argv.slice(2);
 if(!hash||statSync(file).size>32768)throw Error('Expected review.json approved-sha256 height tx-hash');
-const review=await verifyReview(parseDocument(readFileSync(file,'utf8')),approvedHash);
+const review=await verifyReview(parseDocument(readFileSync(file,'utf8')),approvedHash,deployment());
 const obs=await observeTransaction('onyx-1',height,hash);
 const dir=mkdtempSync(join(tmpdir(),'motive-receipt-'));
 try{

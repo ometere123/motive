@@ -1,6 +1,6 @@
 /** Local-chain-only proof compiler. Not an authorization or broadcast API. */
 import { z } from 'zod';
-import { isGnoAddress } from './address.ts';
+import { isGnoAddress } from '@motive-gno/schema';
 const address = z.string().refine(isGnoAddress, 'Invalid Gno address checksum');
 const units = z.string().regex(/^(0|[1-9][0-9]{0,18})$/);
 const recipe = z.object({

@@ -38,7 +38,7 @@ printf 'PASS: local registry identity, immutable v1/v2, duplicate and digest rej
 cd "$root"
 other=$("$key" list -home "$tmp/keys" | sed -n '/other/s/.*addr: \(g1[^ ]*\).*/\1/p')
 node --input-type=module - "$other" "$tmp" <<'JS'
-import {manifestSchema} from './packages/core/index.ts';
+import {manifestSchema} from '@motive-gno/sdk';
 import {readFileSync,writeFileSync} from 'node:fs';
 const [publisher,tmp]=process.argv.slice(2);
 const app=manifestSchema.parse({...JSON.parse(readFileSync('examples/apps/wrap.json')),publisher,id:'local-review'});
@@ -52,7 +52,7 @@ for signer in publisher other; do
  grep -E 'TX HASH:|GAS USED:|TOTAL TX COST:' "$tmp/manifest-$signer"
 done
 node --input-type=module - "$port" "$tmp" <<'JS'
-import {decodePage} from './packages/core/registry.ts';
+import {decodePage} from '@motive-gno/sdk';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const [port,tmp]=process.argv.slice(2);

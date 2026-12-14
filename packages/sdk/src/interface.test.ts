@@ -15,7 +15,7 @@ it('bounds signed and unsigned values without floating point coercion',()=>{
  expect(typedValue('int8','-128')).toBe(true);
 });
 
-import {parseDocument} from './document.ts';
+import {parseDocument} from '@motive-gno/schema';
 it('rejects ambiguous, oversized or deeply nested manifest and review files',()=>{
  for(const s of ['{"a":1,"a":2}','{"app":{"id":1,"\\u0069d":2}}','{"__proto__":{}}','['.repeat(13)+']'.repeat(13),JSON.stringify('é'.repeat(16384))])expect(()=>parseDocument(s)).toThrow();
  const good=[{id:'text "hi" : [ {'},{id:'text'}];
