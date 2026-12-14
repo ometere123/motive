@@ -1,6 +1,6 @@
 {
   "name": "@motive-gno/cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MOTIVE command-line tool for Gno.land: discovery, inspection, validation, plan building and receipt verification. Read-only; never holds keys or broadcasts.",
   "license": "MIT",
   "type": "module",
@@ -45,7 +45,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/bin.js"
   },
   "dependencies": {
-    "@motive-gno/sdk": "0.2.0"
+    "@motive-gno/sdk": "0.3.0"
   },
   "author": {
     "name": "PAPITO",
