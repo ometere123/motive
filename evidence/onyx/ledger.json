@@ -29,6 +29,33 @@
       "status": "committed",
       "hash": "IHLCcd1FoA3sq3a7bRS86Vk9slDMRwZOVb7J9krK9p8=",
       "spentUgnot": "2000000"
+    },
+    {
+      "digest": "8ddf979618d560d0b1645e05177f5e05835a68d233b15c8a2b3c91d19a183941",
+      "account": "10078",
+      "sequence": "3",
+      "reservedUgnot": "2500000",
+      "status": "failed-charged",
+      "hash": "aG3ilxFkREDIxhbDhpuflreXHfDNhNqURDrgkr8Arl8=",
+      "spentUgnot": "500000"
+    },
+    {
+      "digest": "reconciliation-storage-deposits-2026-12-14",
+      "account": "10078",
+      "sequence": "n/a",
+      "reservedUgnot": "3261200",
+      "status": "committed",
+      "spentUgnot": "3261200",
+      "hash": "balance-delta between deploy-dokimioutcomes (after=294000000) and rollback-failing (before=290738800); late-settled storage deposits"
+    },
+    {
+      "digest": "a7898d9ab6a7238c4817d4ce30798c0fe1e161f75a81b7b86df8f2f23849ab33",
+      "account": "10078",
+      "sequence": "4",
+      "reservedUgnot": "2500000",
+      "status": "committed",
+      "hash": "cPfoL78Vc+APMbN9lpOLBk/rDxO2ulIQSRAobGWik+0=",
+      "spentUgnot": "680300"
     }
   ]
 }

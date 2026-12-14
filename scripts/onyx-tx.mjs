@@ -40,13 +40,13 @@ const signed = JSON.parse(readFileSync(sp, 'utf8'));
 if (!(await signedMatches(signed, d.digest))) { ledger = reconcile(ledger, d.digest, {status: 'abandoned'}); saveLedger(ledgerPath, ledger); console.error('signed bytes differ from authorized tx'); process.exit(4); }
 const dry = run(['broadcast', '-dry-run', '-remote', RPC, sp]);
 const dout = (dry.stdout ?? '') + (dry.stderr ?? '');
-if (dry.status !== 0 || /error|fail/i.test(dout.replace(/GAS WANTED|0 errors/g, '')) && !/OK!/.test(dout)) { ledger = reconcile(ledger, d.digest, {status: 'abandoned'}); saveLedger(ledgerPath, ledger); console.error('DRY RUN FAILED\n' + dout.slice(0, 1500)); process.exit(6); }
+if (!process.env.EXPECT_FAIL && (dry.status !== 0 || /error|fail/i.test(dout.replace(/GAS WANTED|0 errors/g, '')) && !/OK!/.test(dout))) { ledger = reconcile(ledger, d.digest, {status: 'abandoned'}); saveLedger(ledgerPath, ledger); console.error('DRY RUN FAILED\n' + dout.slice(0, 1500)); process.exit(6); }
 const b = run(['broadcast', '-remote', RPC, sp]);
 const out = (b.stdout ?? '') + (b.stderr ?? '');
 // Never print signatures/keys; the broadcast output carries only result text.
 const hash = /TX HASH:\s+(\S+)/.exec(out)?.[1];
 const ok = /OK!/.test(out);
-await new Promise(r => setTimeout(r, 6000));
+await new Promise(r => setTimeout(r, 15000));
 const balAfter = BigInt(JSON.parse(await abci('bank/balances/' + owner, '')).replace('ugnot', ''));
 const spent = String(balBefore - balAfter);
 const after = JSON.parse(await abci('auth/accounts/' + owner, ''));

@@ -1,0 +1,25 @@
+
+
+
+
+
+OK!
+GAS WANTED: 30000000
+GAS USED:   4126186
+HEIGHT:     1862989
+STORAGE DELTA:  1803 bytes
+STORAGE FEE:    180300ugnot
+TOTAL TX COST:  680300ugnot
+EVENTS:     [{"bytes_delta":1803,"fee_delta":{"denom":"ugnot","amount":180300},"pkg_path":"gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1"}]
+INFO:       
+
+TX HASH:    cPfoL78Vc+APMbN9lpOLBk/rDxO2ulIQSRAobGWik+0=
+
+owner=g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er
+account=10078
+sequence=4
+balanceBefore=290238800
+balanceAfter=289558500
+spentUgnot=680300
+sequenceAfter=5
+digest=a7898d9ab6a7238c4817d4ce30798c0fe1e161f75a81b7b86df8f2f23849ab33
