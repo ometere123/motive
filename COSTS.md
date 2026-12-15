@@ -1,13 +1,15 @@
 # Costs, budgets and free-tier design (F10, S05)
 
 ## Measured on Onyx (testnet, ugnot; 1 GNOT = 1,000,000 ugnot)
-Source: `evidence/onyx/ledger.json` (reconciled to the chain balance: 22,977,300 ugnot debited of the 28,772,200 ceiling), receipts in `evidence/onyx/receipts/`.
+Source: `evidence/onyx/ledger.json` (reconciled to the chain balance: 23,686,300 ugnot debited of the 28,772,200 ceiling), receipts in `evidence/onyx/receipts/`.
 
 | Operation | Debit | Gas used |
 |---|---|---|
 | Deploy package (each of 3: outcomes, dokimi guard, registry) | 2,000,000 (fee + storage) | 4.0M–8.3M |
 | Registry publish + guard (committed) | 680,300 | 4.1M |
 | Registry recipe publish (committed, 2026-12-15) | 708,400 | see receipt |
+| Registry fork (committed, 2026-12-15) | 709,000 | see receipt |
+| Deprecate by the publisher (paid by the demo publisher, not the release wallet) | 0 from release wallet | 2.42M |
 | Failed guarded transaction (fee only, state reverted) | 500,000 | 4.1M–27.9M |
 | Native payment + guards (committed) | 900,000–2,500,000 (includes the 2,000,000 sent in one case) | 6.6M–21.6M |
 | Dokimi + WUGNOT composition (committed) | 1,927,400 | 27.9M |

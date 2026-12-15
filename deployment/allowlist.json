@@ -1,51 +1,59 @@
 {
-  "calls": [
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
-      "func": "Publish"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
-      "func": "AssertDeadline"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
-      "func": "AssertNativeAtLeast"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
-      "func": "AssertWugnotExact"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
-      "func": "AssertCount"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
-      "func": "AssertPlan"
-    },
-    {
-      "pkg": "gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1",
-      "func": "Register"
-    },
-    {
-      "pkg": "gno.land/r/gnoland/wugnot",
-      "func": "Deposit",
-      "maxSendUgnot": "1000000"
-    },
-    {
-      "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
-      "func": "AssertNativeExact"
-    }
-  ],
-  "sends": [
-    {
-      "to": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
-      "maxUgnot": "1500000"
-    },
-    {
-      "to": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
-      "maxUgnot": "100000"
-    }
-  ]
+ "calls": [
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
+   "func": "Publish"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+   "func": "AssertDeadline"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+   "func": "AssertNativeAtLeast"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+   "func": "AssertWugnotExact"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+   "func": "AssertCount"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/dokimioutcomes/v1",
+   "func": "AssertPlan"
+  },
+  {
+   "pkg": "gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1",
+   "func": "Register"
+  },
+  {
+   "pkg": "gno.land/r/gnoland/wugnot",
+   "func": "Deposit",
+   "maxSendUgnot": "1000000"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+   "func": "AssertNativeExact"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
+   "func": "Fork"
+  },
+  {
+   "pkg": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/registry/v1",
+   "func": "Deprecate"
+  }
+ ],
+ "sends": [
+  {
+   "to": "g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga",
+   "maxUgnot": "1500000"
+  },
+  {
+   "to": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+   "maxUgnot": "100000"
+  }
+ ]
 }

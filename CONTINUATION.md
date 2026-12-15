@@ -11,7 +11,7 @@ Last checkpoint: see `git log -1`. Branch `main` of public repo `ometere123/moti
 1. **Adena/real-device wallet tests (F08, U08)**: need an actual wallet on a device; adapter is unit-tested with a labeled mock.
 2. **DoraHacks submission**: account-level action; materials in SCREENING.md/JUDGE.md.
 3. **Vercel**: no deploys before 2026-12-15 00:00 UTC; then check quota (free limit returned 402 earlier); Netlify free fallback allowed.
-4. **Mainnet**: prohibited until separate consent and funding. Remaining Onyx budget 5,794,900 ugnot at last reconcile.
+4. **Mainnet**: prohibited until separate consent and funding. Remaining Onyx budget 5,085,900 ugnot at last reconcile.
 
 ## Next executable tasks
 - Retry Vercel deploy of the branch tip; verify live origin serves that commit.
@@ -20,7 +20,7 @@ Last checkpoint: see `git log -1`. Branch `main` of public repo `ometere123/moti
 
 ## Update 2026-12-14 (late)
 - Signer: key `motive-onyx` (g1yu7fn0...n6er) backed up (encrypted) in private R2 bucket `motive-signer-backup/onyx/`; restore with scripts/signer-init.mjs using MOTIVE_ARMOR_PATH. Demo publisher key backed up the same way.
-- Onyx: outcomes, registry, dokimioutcomes deployed, GPAS passed, source verified (`node scripts/verify-onyx.mjs`). Public rollback + corrected success, protected native payment, independent publication: evidence/onyx/README.md. Spend ledger: evidence/onyx/ledger.json; reconciled to chain, 5,794,900 ugnot left under the ceiling at 2026-12-14 (see deployment/canonical.json budgetUgnot).
+- Onyx: outcomes, registry, dokimioutcomes deployed, GPAS passed, source verified (`node scripts/verify-onyx.mjs`). Public rollback + corrected success, protected native payment, independent publication: evidence/onyx/README.md. Spend ledger: evidence/onyx/ledger.json; reconciled to chain, 5,085,900 ugnot left under the ceiling at 2026-12-14 (see deployment/canonical.json budgetUgnot).
 - Pipeline: `scripts/onyx-addpkg.sh`, `scripts/onyx-tx.mjs` (policy-gated; EXPECT_FAIL=1 only for deliberate failing demos). Update deployment/allowlist.json for each new call.
 - Next: wire the host UI to deployment/canonical.json and registry discovery; WUGNOT/GnoSwap protected flows (policy currently forbids calls with sent funds); Vercel deploy after 2026-12-15 00:00 UTC (quota check); npm release when package changes justify; DoraHacks submission; F05-F11, D*, E*, U*, remaining NOT RUN rows.
 
