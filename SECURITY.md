@@ -1,6 +1,6 @@
 # Security and release status
 
-This project is not ready for production or custody of assets. The public browser UI does not authorize or broadcast transactions. The Onyx outcomes guard is active. The address-bound registry and Dokimi guard await deployment. No external audit has occurred.
+This project is a testnet release and has had **no third-party audit**. It does not custody user assets. The browser app never holds keys: transactions are reviewed in MOTIVE and signed in the user's own Adena wallet (or with the user's own gnokey through the CLI). Wallet attempts are persisted and block further authorization until reconciled. The Onyx guard realms and registry are active (GPAS passed). Mainnet is not deployed.
 
 ## Trust boundaries
 

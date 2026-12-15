@@ -33,3 +33,17 @@ SHA-256 of the inspected main-branch files, retrieved 2026-12-14. These are sour
 | Memba September audit | 7ca50457842cb0b9e147f8fad9f736e0b4912ee8c0157f1465db4021eee7ac79 |
 | RealmFlow App.tsx | 239f7af2e20284c6e499d8bcf88de8247b7d748ad61b47771f72509a8104349c |
 | RealmFlow adena.ts | b7ee8496962faa1eb3b04819ca4542b575790455a394a41a9afa311647dc1a63 |
+
+## Coverage attained (2026-12-15, `evidence/coverage-2026-12-15.json`)
+| Tier | Count |
+|---|---|
+| Raw packages on Onyx (qpaths) | 4,285 |
+| Distinct namespaces (project proxy) | 1,159 |
+| Sampled (one realm per namespace, first 250) | 250 |
+| …Render readable | 222 |
+| …export callable functions (generated forms only, no write attempted) | 248 (221 also render) |
+| Verified-active with GPAS evidence | 3 (MOTIVE guards and registry) |
+| Reviewed, executed write paths (tested writes) | 4 realms: WUGNOT, Dokimi, MOTIVE guards, MOTIVE registry |
+| Rich independent mini-apps | 1 published by an independent account (+ recipe and fork entries) |
+| Distinct protected workflows executed | 3: wrap+pay, Dokimi+WUGNOT, registry publish; plus CLI recipe runs |
+Stretch targets (20–30 tested interactive realms, 5–8 rich independent apps) were **not** attained; GnoSwap remains unsupported.

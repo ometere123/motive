@@ -1,0 +1,7 @@
+PASS /: 9 controls
+PASS /apps: 24 controls
+PASS /compose: 12 controls
+PASS /activity: 9 controls
+PASS /proof: 33 controls
+PASS /account: 10 controls
+95 controls exercised, 0 without effect

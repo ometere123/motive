@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MOTIVE · Developers</title><meta name="author" content="PAPITO"><link rel="stylesheet" href="/verify.css"></head><body><nav><strong>MOTIVE</strong><a href="/">Open workspace</a></nav><main>
 <h1>Build on MOTIVE</h1>
-<p>Four public, free, MIT-licensed npm packages. Install and use them without the MOTIVE frontend. None of them holds keys, signs or broadcasts.</p>
+<p>Four public, free, MIT-licensed npm packages. Install and use them without the MOTIVE frontend. The SDK and schema hold no keys; the CLI signs only through your own gnokey keyring when you run <code>motive execute</code> (no hosted signer). The CLI execute command broadcasts only a transaction you approved by its review hash.</p>
 <article><h2><a href="https://www.npmjs.com/package/@motive-gno/sdk">@motive-gno/sdk</a></h2><p>Bounded read client, protected plan composition, deployment gate and transaction verification.</p><pre>npm install @motive-gno/sdk</pre></article>
 <article><h2><a href="https://www.npmjs.com/package/@motive-gno/cli">@motive-gno/cli</a></h2><p>Discover, inspect, validate, plan and verify from the terminal. Same engine as the app.</p><pre>npm install -g @motive-gno/cli
 motive validate --kind manifest --file manifest.json</pre></article>

@@ -1,0 +1,7 @@
+PASS Publisher summary shows counts and the no-endorsement note
+PASS List is filtered to that publisher
+PASS Invalid address is refused
+PASS Recipe deprecation is reviewed as a recipe
+PASS Deprecation message carries kind recipe, ID and the publisher as caller
+PASS Signing is disabled until a wallet is connected on Onyx
+PASS Unsigned export remains as an advanced option

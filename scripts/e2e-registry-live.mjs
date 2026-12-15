@@ -19,12 +19,14 @@ const dep=p.locator('li',{hasText:/^wugnot-wrap-review v2/}).getByRole('button',
 const publisherAddr=(await p.locator('li',{hasText:/^wugnot-wrap-review v2/}).innerText()).includes('g15wf2d4qr')?'g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr':'';
 console.log((await dep.isDisabled()?'PASS':'FAIL')+' Deprecate disabled until the publisher address is entered');
 await p.getByLabel(/Your address/).fill(publisherAddr);
-const [dl]=await Promise.all([p.waitForEvent('download'),dep.click()]);
+await dep.click();const art=p.getByRole('article',{name:'Registry transaction review'});await art.waitFor({timeout:30000});console.log('PASS Deprecation opens the wallet review panel first');
+const [dl]=await Promise.all([p.waitForEvent('download'),art.getByRole('button',{name:/Advanced: export unsigned/}).click()]);
 const tx=JSON.parse((await import('node:fs')).readFileSync(await dl.path(),'utf8'));
 console.log((tx.msg[0].func==='Deprecate'&&tx.msg[0].caller===publisherAddr&&tx.msg[0].args.join()==='app,wugnot-wrap-review,2'?'PASS':'FAIL')+' Unsigned deprecation exported for the exact entry',JSON.stringify(tx.msg[0].args));
 const fork=p.locator('li',{hasText:/^wugnot-wrap-review v2/}).getByRole('button',{name:'Fork'});
 await p.getByLabel(/Your address/).fill('g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er');
-const [fd]=await Promise.all([p.waitForEvent('download'),fork.click()]);
+await fork.click();await art.getByText(/Fork wugnot-wrap-review/).waitFor({timeout:30000});
+const [fd]=await Promise.all([p.waitForEvent('download'),art.getByRole('button',{name:/Advanced: export unsigned/}).click()]);
 const ftx=JSON.parse((await import('node:fs')).readFileSync(await fd.path(),'utf8'));
 console.log((ftx.msg[0].func==='Fork'&&ftx.msg[0].args[5]==='wugnot-wrap-review'&&ftx.msg[0].args[6]==='2'&&/^[0-9a-f]{64}$/.test(ftx.msg[0].args[7])?'PASS':'FAIL')+' Unsigned fork exported with parent id, version and digest');
 await b.close();

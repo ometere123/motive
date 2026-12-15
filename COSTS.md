@@ -22,3 +22,6 @@ No mainnet transaction was made. Mainnet costs are **estimates only**: gas used 
 
 ## Free-tier design (S05)
 Recurring cost is zero: static frontend (Vercel Hobby or Netlify free; both configs in repo), public RPC reads without API keys, npm and GitHub free tiers, GitHub Actions standard runners. No server, database, indexer, paid RPC or token purchase. The only spend is testnet GNOT from the single funded wallet, bounded by `deployment/allowlist.json` and the policy engine (`signer/policy.ts`). The user's wallet pays its own fees.
+
+## Additions 2026-12-15
+Release wallet balance unchanged at 276,313,700 ugnot (spent 23,686,300; 5,085,900 remaining). Two CLI recipe executions, the four-transaction equivalent comparison, the registry deprecation and a CLI check were paid by the independent demo publisher from funding already counted in the ledger (balance 2.66 → 1.74 GNOT).

@@ -1,0 +1,15 @@
+PASS Manifest with an iframe component is rejected
+PASS Developer-authored text component renders (D12)
+PASS Reviewed read adapter is offered
+PASS Unreviewed action adapter cannot prepare a transaction (D13)
+PASS Local manifest labelled unverified
+PASS Rendered manifest output has no script or wallet object (host owns the wallet)
+PASS Installed v1 listed
+PASS Duplicate install refused
+PASS Same version with different content refused
+PASS v1 and v2 installed side by side
+PASS Installed apps survive refresh
+PASS Installed list still shown while offline (device storage)
+PASS Installed app re-opens from device storage
+PASS Removing v1 leaves v2 installed
+PASS Corrupt device state clears safely

@@ -23,3 +23,6 @@ Reconciliation: balance delta of 3,261,200 ugnot not visible in per-tx receipts 
 - Signer policy now permits attached funds only for an allowlisted call with a maximum, preceded by a deadline guard and a WUGNOT baseline guard, followed by a final guard, one funded call per tx (`signer/policy.ts`, 20 tests).
 - GnoSwap: not offered. No verified liquidity, quote or allowance route on Onyx (INTEGRATIONS.md); it is not allowlisted.
 - Spend reconciliation: ledger entries sum to 23,686,300 ugnot (incl. 1,700,000 for the isolated Adena test wallet and 1,100,000 for the E24 sequential baseline). Remaining under the 28,772,200 ceiling: 5,085,900 ugnot. Demo-account funding is counted once at send time.
+
+## Update 2026-12-15
+Additional Onyx evidence: registry recipe publish, fork, deprecate; Adena run (block 1865115); CLI runs (`evidence/cli`, heights 1880565, 1880576); equivalent atomic vs sequential comparison (heights 1880617–1880620). All appear on the Proof page (23 items). Release-wallet spend unchanged (see ledger.json / canonical.json).

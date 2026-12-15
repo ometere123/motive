@@ -1,0 +1,12 @@
+PASS Review produced against live Onyx
+PASS Exactly one wallet request sent
+PASS Authorize button disabled while the request is unresolved
+PASS Persisted attempt record in requested state
+PASS Attempt survives a reload
+PASS Step order control appears once two actions exist
+PASS Reviewed transaction lists the reordered Send before the Deposit
+PASS Recipe parameters prefill the Composer for normal review
+PASS Invalid recipe rejected with a reason
+PASS Catalogue groups packages into fewer projects (no package=app equation)
+PASS Search finds recipes and actions
+PASS MOTIVE project labelled verified active with provenance

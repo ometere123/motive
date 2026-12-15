@@ -3,6 +3,8 @@ import {chromium} from 'playwright';import {readFileSync} from 'node:fs';
 const base=process.env.BASE??'http://127.0.0.1:4173';const axeSrc=readFileSync('node_modules/axe-core/axe.min.js','utf8');
 const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
 const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
+// Production runs: axe-core is injected by this harness as an inline script, which the production CSP (correctly) forbids; BYPASS_CSP=1 applies only to this test context.
+{const nc=b.newContext.bind(b);b.newContext=(o={})=>nc({bypassCSP:!!process.env.BYPASS_CSP,...o})}
 // 1. Keyboard-only traversal of every route: every focusable control shows a visible focus indicator and focus never gets trapped.
 {const p=await (await b.newContext()).newPage();
  for(const r of ['/','/apps','/compose','/activity','/proof','/account']){
