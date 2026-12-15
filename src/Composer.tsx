@@ -103,6 +103,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
           <label>Keep at least · ugnot<input value={form.reserve} inputMode="numeric" required onChange={e=>change({reserve:e.target.value})}/></label>
           <small>Up to four native payments. The exact wrap amount is separate. No exchange, allowance or swap.</small>
           </>}
+        <label>Approval policy<select aria-describedby="policy-note" value="single" onChange={()=>{}}><option value="single">Approve this one transaction only</option></select></label><small id="policy-note">The only supported policy: no standing approval, no allowance, no session key. Your wallet approves each transaction.</small>
         <button className="primary">Review outcome</button>
         {present.length>1&&<div className="stack" role="group" aria-label="Step order"><strong>Step order</strong><small>Actions run top to bottom in one transaction. Guards before and after them do not change.</small>
           <ol>{order.map((k,i)=><li key={k}>{stepName[k]} <button type="button" className="text-button" aria-label={`Move ${stepName[k]} up`} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className="text-button" aria-label={`Move ${stepName[k]} down`} disabled={i===order.length-1} onClick={()=>move(i,1)}>↓</button></li>)}</ol></div>}
@@ -116,6 +117,10 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       <h2>{review.finalWrapped} WUGNOT units required</h2>
       <strong>Maximum debit {review.maxCost} ugnot</strong>
       <p>Gas limit {review.tx.fee.gas_wanted}. Fee 100,000 ugnot. Storage capped per call below. No token approvals. Observed near block {review.observed.height}. Deadline {review.deadline}.</p>
+      <dl className="facts"><dt>Atomicity</dt><dd>Atomic: one transaction. If any message or guard fails, every effect in it is reverted (the fee is still charged). Nothing here spans several transactions, and no rollback of a committed transaction is promised.</dd>
+        <dt>Enforcement tier</dt><dd>On-chain guard realm checks the final native balance and WUGNOT balance after the actions; a stale or unsupported requirement stops review and cannot be overridden.</dd>
+        <dt>Approval scope</dt><dd>This transaction only, signer {review.intent.signer}, account sequence {review.sequence}, until the deadline above. No token approval is granted.</dd>
+        <dt>Preflight</dt><dd>Reads made near block {review.observed.height} (node observation). No simulation was run by this page; any wallet or node dry-run is a preview and not a receipt. The real outcome is known only after commit.</dd></dl>
       <p>Single Onyx transaction · on-chain checks. The wrap uses exactly {review.intent.wrap} ugnot. Minimum retained native balance {review.intent.reserve??'0'} ugnot.</p>
       <ol>{review.tx.msg.map((m,i)=><li key={i}>{'func' in m?m.func+' · '+m.args.join(' → '):'Send '+m.amount+' to '+m.to_address}</li>)}</ol>
       <details><summary>Exact unsigned transaction</summary><pre className="render">{JSON.stringify(review.tx,null,2)}</pre></details>

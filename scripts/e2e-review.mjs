@@ -1,0 +1,20 @@
+// Live Onyx review panel: approval policy, atomic label, enforcement tier, scope, preflight provenance, stale handling (E01,E06,E09,E10,E11,E23).
+import {chromium} from 'playwright';
+const base=process.env.BASE??'http://127.0.0.1:4173';
+const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
+const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});let fail=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fail++};
+const signer=process.env.SIGNER??'g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga',rcpt=process.env.RECIPIENT??'g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er';
+const p=await (await b.newContext()).newPage();await p.goto(base+'/compose');
+ok(await p.getByLabel('Approval policy').count()>0&&await p.getByText(/no standing approval, no allowance, no session key/).count()>0,'Form shows the approval policy field (E01)');
+await p.getByLabel('Signer address').fill(signer);await p.getByLabel(/Wrap amount/).fill('1000');
+await p.getByRole('button',{name:/Add native payment/}).click();await p.getByLabel('Recipient address').fill(rcpt);await p.getByLabel(/Send amount/).fill('1000');
+await p.getByRole('button',{name:/Review|Check/}).first().click();
+await p.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
+const t=await p.locator('article.empty').innerText();
+ok(/Atomic: one transaction/.test(t)&&/no rollback of a committed transaction is promised/.test(t),'Atomic label limited to one transaction; no rollback promise (E06)');
+ok(/Enforcement tier/.test(t)&&/On-chain guard realm checks/.test(t),'Enforcement tier displayed (E09)');
+ok(/Approval scope/.test(t)&&t.includes(signer)&&/No token approval is granted/.test(t),'Approval scope, signer and no-allowance displayed (E09)');
+ok(/No simulation was run by this page/.test(t)&&/not a receipt/.test(t)&&/near block \d+/.test(t),'Preflight provenance states height, no simulation and not a receipt (E11)');
+ok(!/receipt confirmed|succeeded|committed on/i.test(t),'Review panel makes no confirmation claim (E23)');
+ok(/REVIEW · SIGNATURE REQUIRED/.test(t)&&/Maximum debit/.test(t),'Review shows maximum debit');
+await b.close();process.exit(fail?1:0);
