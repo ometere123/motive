@@ -92,7 +92,9 @@ export async function authorizeWithAttempt(store: KV, input: {tx: ReviewedTx; si
 }
 
 /** Cross-tab mutual exclusion for the whole check → record → wallet-request sequence. Uses the Web Locks API; if it is unavailable the call is refused (fail closed). */
-export async function withAuthorizationLock<T>(fn: () => Promise<T>, locks: {request: (name: string, opts: {ifAvailable: boolean}, cb: (l: unknown) => Promise<T | undefined>) => Promise<T | undefined>} | undefined = (globalThis as unknown as {navigator?: {locks?: never}}).navigator?.locks): Promise<{ok: true; value: T} | {ok: false; reason: string}> {
+export type LockLike<T> = {request: (name: string, opts: {ifAvailable: boolean}, cb: (l: unknown) => Promise<T | undefined>) => Promise<T | undefined>};
+/** `locks` defaults to the browser's Web Locks; pass `null` to force the unavailable (fail-closed) path. */
+export async function withAuthorizationLock<T>(fn: () => Promise<T>, locks: LockLike<T> | null | undefined = (globalThis as unknown as {navigator?: {locks?: never}}).navigator?.locks ?? null): Promise<{ok: true; value: T} | {ok: false; reason: string}> {
   if (!locks) return {ok: false, reason: 'This browser lacks cross-tab locking (Web Locks), so authorization is disabled to prevent simultaneous requests from several tabs.'};
   let ran = false; let value: T | undefined;
   await locks.request('motive-authorize', {ifAvailable: true}, async lock => { if (!lock) return undefined; ran = true; value = await fn(); return value; });

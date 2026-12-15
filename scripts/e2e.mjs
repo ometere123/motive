@@ -19,7 +19,7 @@ try {
   await page.goto('http://127.0.0.1:4174/',{waitUntil:'domcontentloaded'});
   await page.getByRole('heading',{name:/Discover apps/}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true,`home overflow ${width}/${theme}`);
-  await page.getByRole('button',{name:'Explore apps'}).click();
+  await page.getByRole('button',{name:'Browse apps',exact:true}).click();
   if(width===390 && theme==='light') {
     await page.getByRole('button',{name:'Inspect Dokimi'}).click();
     await page.getByText('gno.land/r/g1v9mz7rtgkvwkw90ey6496h5fk6pj6cgyawkvft/dokimi/v1',{exact:true}).waitFor();

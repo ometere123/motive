@@ -79,6 +79,24 @@ describe('hardening', () => {
     let inner: unknown;
     const outer = await withAuthorizationLock(async () => { inner = await withAuthorizationLock(async () => 1, locks as never); return 2; }, locks as never);
     expect(outer.ok).toBe(true); expect((inner as {ok: boolean}).ok).toBe(false);
-    expect((await withAuthorizationLock(async () => 1, undefined as never)).ok).toBe(false);
+    expect((await withAuthorizationLock(async () => 1, null)).ok).toBe(false);
+  });
+  it('lock is released when the wallet call throws, so a later attempt can run', async () => {
+    let held = false;
+    const locks = {request: async (_n: string, _o: {ifAvailable: boolean}, cb: (l: unknown) => Promise<unknown>) => { if (held) return cb(null); held = true; try { return await cb({}); } finally { held = false; } }};
+    await expect(withAuthorizationLock(async () => { throw new Error('wallet closed'); }, locks as never)).rejects.toThrow('wallet closed');
+    expect((await withAuthorizationLock(async () => 7, locks as never))).toEqual({ok: true, value: 7});
+  });
+  it('concurrent authorizations: exactly one runs, the rest are refused', async () => {
+    let held = false; let ran = 0;
+    const locks = {request: async (_n: string, _o: {ifAvailable: boolean}, cb: (l: unknown) => Promise<unknown>) => { if (held) return cb(null); held = true; try { return await cb({}); } finally { held = false; } }};
+    const slow = () => withAuthorizationLock(async () => { ran++; await new Promise(r => setTimeout(r, 20)); return 1; }, locks as never);
+    const results = await Promise.all([slow(), slow(), slow()]);
+    expect(results.filter(r => r.ok).length).toBe(1); expect(ran).toBe(1);
+    expect(results.filter(r => !r.ok).every(r => !r.ok && /Another MOTIVE tab/.test(r.reason))).toBe(true);
+  });
+  it('unavailable Web Locks is refused with an explanatory reason and runs nothing', async () => {
+    let ran = false; const r = await withAuthorizationLock(async () => { ran = true; return 1; }, null);
+    expect(r.ok).toBe(false); expect(ran).toBe(false); expect(!r.ok && /Web Locks/.test(r.reason)).toBe(true);
   });
 });
