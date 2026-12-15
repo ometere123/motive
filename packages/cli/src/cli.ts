@@ -2,7 +2,7 @@ import {readFile, stat, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {
   parseDocument, validateManifest, validateRecipe, compareDecodedTransaction, composePlan, verifyAgainstPlan, loadDeployment,
-  getStatus, getRealmFunctions, discoverRealms, getNativeAccount, observeTransaction, getRealmSource, registryPage, type Network,
+  getStatus, getRealmFunctions, discoverRealms, getNativeAccount, observeTransaction, getRealmSource, registryPage, importRecipe, encodeHandoff, type Network,
 } from '@motive-gno/sdk';
 
 export const usage = `motive <command> [options]
@@ -18,6 +18,7 @@ export const usage = `motive <command> [options]
   compare-decoded --expected <file> --actual <file> --signer <g1...>
   deployment --file <canonical.json> --network <n>
   registry --file <canonical.json> [--start <n>]   list registry apps (digest- and publisher-verified)
+  recipe --file <recipe.json> --signer <g1...> --params <values.json>   build the same unsigned intent/handoff the app builds
 Read-only: this tool never holds keys, signs or broadcasts.`;
 
 export type IO = {out: (s: string) => void; err: (s: string) => void};
@@ -34,6 +35,7 @@ const spec: Record<string, {flags: string[]; positional?: boolean; network?: boo
   'compare-decoded': {flags: ['--expected', '--actual', '--signer']},
   deployment: {flags: ['--file', '--network'], network: true},
   registry: {flags: ['--file', '--start']},
+  recipe: {flags: ['--file', '--signer', '--params']},
 };
 async function readBounded(path: string, max = 1_048_576): Promise<string> {
   const meta = await stat(path);
@@ -92,6 +94,14 @@ export async function run(argv: string[], io: IO = {out: console.log, err: conso
         need('--file');
         const d = loadDeployment(await readJson(o['--file']), network);
         json({network: d.network, owner: d.owner, paths: d.paths, sourceDigests: d.sourceDigests, scope: 'public configuration check; activation on chain is not verified'}); return 0;
+      }
+      case 'recipe': {
+        need('--file', '--signer', '--params');
+        const plan = importRecipe(await readBounded(o['--file'], 65536));
+        if (!plan.ok) throw new Error(plan.reason);
+        const r = plan.intent(await readJson(o['--params']), o['--signer']);
+        if (!r.ok) throw new Error(r.reason);
+        json({title: plan.title, handoff: r.handoff, link: encodeHandoff(r.handoff, 'https://motive.invalid'), scope: 'unsigned intent only; review and signing happen in the app and your wallet'}); return 0;
       }
       case 'registry': {
         need('--file');

@@ -32,3 +32,17 @@ describe('registry transaction builders validate before any network call',()=>{
   for(const [pub,id,v] of [['x','demo',1],[p,'Demo',1],[p,'demo',0],[p,'demo',1.5]] as const)await expect(deprecation(pub,id,v,dep)).rejects.toThrow();
  });
 });
+describe('registry recipes',()=>{
+ it('decodes a canonical recipe row, rejects a spoofed author and keeps the probe entry non-importable',async()=>{
+  const {exampleRecipe}=await import('./recipe-intent.ts');const {recipePublication}=await import('./registry.ts');
+  const dep2=loadDeployment({schemaVersion:1,status:'ACTIVE',network:'onyx-1',canonicalAddress:o,packages:{}},'onyx-1');void dep2;
+  const r={...exampleRecipe,author:p};const body=JSON.stringify(r);
+  const good=(await digest(body));
+  const ok=await decodeHistory(['2',`${p}:recipe:${r.id}:1|${good}|false||${hex(body)}`].join('\n'));
+  expect(ok.rows[0]).toMatchObject({kind:'recipe',valid:true});expect(ok.rows[0].recipe?.id).toBe(r.id);
+  const spoof=await decodeHistory(['2',`${o}:recipe:${r.id}:1|${good}|false||${hex(body)}`].join('\n'));expect(spoof.rows[0].valid).toBe(false);
+  const probe=JSON.stringify({schema:'motive.recipe/1',id:'rollback-probe'});
+  const pr=await decodeHistory(['2',`${p}:recipe:rollback-probe:1|${await digest(probe)}|false||${hex(probe)}`].join('\n'));expect(pr.rows[0].valid).toBe(false);
+  expect(typeof recipePublication).toBe('function');
+ });
+});

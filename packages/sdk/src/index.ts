@@ -14,5 +14,5 @@ export {decodeTransaction, verifyDecodedAgainstIntent, type DecodedTx, type FeeV
 export {groupProjects, availabilityCounts, searchCatalogue, projectKey, type Project, type Counts, type Provenance, type Availability} from './catalogue.ts';
 export {parseMarkdown, safeHref, type Block, type Inline} from './markdown.ts';
 export {exportWorkspace, parseWorkspace, permissionsOf, workspaceSchema, type Workspace} from './workspace.ts';
-export {decodeHistory, registryHistory, forkPublication, deprecation, type HistoryRow} from './registry.ts';
+export {decodeHistory, registryHistory, forkPublication, deprecation, recipePublication, type HistoryRow} from './registry.ts';
 export {importRecipe, exampleRecipe, approvedAdapters} from './recipe-intent.ts';

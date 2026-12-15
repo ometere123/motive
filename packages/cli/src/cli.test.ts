@@ -58,3 +58,20 @@ describe('motive CLI', () => {
     expect(r.code).not.toBe(0);
   });
 });
+
+describe('recipe parity between CLI and SDK (E21)', () => {
+  it('the CLI builds exactly the intent the app builds, and refuses bad input', async () => {
+    const {importRecipe, exampleRecipe, encodeHandoff} = await import('@motive-gno/sdk');
+    const values = {'wrap-amount': '1000', who: other, 'pay-amount': '500'};
+    const plan = importRecipe(JSON.stringify(exampleRecipe)); if (!plan.ok) throw new Error('fixture');
+    const sdk = plan.intent(values, signer); if (!sdk.ok) throw new Error('fixture');
+    const r = await cli('recipe', '--file', write('r.json', exampleRecipe), '--signer', signer, '--params', write('p.json', values));
+    expect(r.code).toBe(0);
+    const out = JSON.parse(r.out);
+    expect(out.handoff).toEqual(sdk.handoff);
+    expect(out.link).toBe(encodeHandoff(sdk.handoff, 'https://motive.invalid'));
+    expect((await cli('recipe', '--file', write('r.json', exampleRecipe), '--signer', signer, '--params', write('bad.json', {...values, who: 'nope'}))).code).toBe(1);
+    const unapproved = {...exampleRecipe, steps: [{id: 'x', adapterId: 'gnoswap-swap', bindings: []}]};
+    expect((await cli('recipe', '--file', write('u.json', unapproved), '--signer', signer, '--params', write('p.json', values))).code).toBe(1);
+  });
+});

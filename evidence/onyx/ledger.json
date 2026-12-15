@@ -153,6 +153,15 @@
       "status": "failed-charged",
       "hash": "1fVF2GyT1G2QvPS5LWxzNdrdzWptBbNNG6N8jIrc7rU=",
       "spentUgnot": "500000"
+    },
+    {
+      "digest": "b90d1531d3b99c0a6d12e154afb3e8acc81bc22f4c032e8a244a862d959bd710",
+      "account": "10078",
+      "sequence": "15",
+      "reservedUgnot": "3500000",
+      "status": "committed",
+      "hash": "Zp2pRSqeQURJa/ZXvTyigb9NfLoyJF95C9wbkkEKaXc=",
+      "spentUgnot": "708400"
     }
   ]
 }

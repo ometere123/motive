@@ -1,5 +1,5 @@
 import type {Deployment} from './release.ts';
-import {manifestSchema, type Manifest} from '@motive-gno/schema';
+import {manifestSchema, recipeSchema, type Manifest, type Recipe} from '@motive-gno/schema';
 import {checkFile, digest, token} from './onyx.ts';
 import {getStatus, renderRealm} from './rpc.ts';
 
@@ -51,7 +51,7 @@ export async function manifestDigest(input:unknown){
   return digest(JSON.stringify(manifestSchema.parse(input)));
 }
 
-export type HistoryRow={identity:string;kind:'app'|'recipe';publisher:string;id:string;version:number;deprecated:boolean;parent?:{publisher:string;kind:string;id:string;version:number;digest:string};valid:boolean;app?:Manifest};
+export type HistoryRow={identity:string;kind:'app'|'recipe';publisher:string;id:string;version:number;deprecated:boolean;parent?:{publisher:string;kind:string;id:string;version:number;digest:string};valid:boolean;app?:Manifest;recipe?:Recipe};
 /** Every registry row including deprecated ones and forks, with per-row validity. Used for version history and provenance; never grants authority. */
 export async function decodeHistory(text:string):Promise<{rows:HistoryRow[];total:number}>{
  const [count,...lines]=text.split('\n');
@@ -70,6 +70,12 @@ export async function decodeHistory(text:string):Promise<{rows:HistoryRow[];tota
     const app=manifestSchema.parse(JSON.parse(payload));
     row.valid=await digest(payload)===hash&&app.publisher===row.publisher&&app.id===row.id&&app.version===row.version&&app.network==='onyx-1'&&JSON.stringify(app)===payload;
     if(row.valid)row.app=app;
+   }
+   if(m[2]==='recipe'&&/^([0-9a-f]{2}){1,8192}$/.test(hex??'')){
+    const payload=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(hex!.match(/../g)!,v=>parseInt(v,16)));
+    const recipe=recipeSchema.parse(JSON.parse(payload));
+    row.valid=await digest(payload)===hash&&recipe.author===row.publisher&&recipe.id===row.id&&recipe.version===row.version&&recipe.networks.includes('onyx-1')&&JSON.stringify(recipe)===payload;
+    if(row.valid)row.recipe=recipe;
    }
   }catch{row.valid=false}
   rows.push(row);
@@ -94,4 +100,14 @@ export async function deprecation(publisher:string,id:string,version:number,depl
  await registryReady(deployment);
  return {msg:[{'@type':'/vm.m_call',caller:publisher,pkg_path:deployment.paths.registry,func:'Deprecate',args:['app',id,String(version)],send:'',max_deposit:''}],
   fee:{gas_wanted:'30000000',gas_fee:'100000ugnot'},memo:'',signatures:null};
+}
+
+/** Unsigned registry publication of a reviewed recipe. Recipes only name reviewed adapters; publishing grants no authority. */
+export async function recipePublication(input:unknown,deployment:Deployment){
+  const recipe=recipeSchema.parse(input);
+  const body=JSON.stringify(recipe);
+  if(!recipe.networks.includes('onyx-1')||recipe.id.length>48||new TextEncoder().encode(body).length>8192)throw Error('Unsupported recipe size, network or ID');
+  await registryReady(deployment);
+  return {msg:[{'@type':'/vm.m_call',caller:recipe.author,pkg_path:deployment.paths.registry,func:'Publish',args:['recipe',recipe.id,String(recipe.version),await digest(body),body],send:'',max_deposit:'3000000ugnot'}],
+    fee:{gas_wanted:'50000000',gas_fee:'100000ugnot'},memo:'',signatures:null};
 }
