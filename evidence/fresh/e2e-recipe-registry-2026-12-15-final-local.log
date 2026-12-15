@@ -1,0 +1,3 @@
+PASS Registry lists the published recipe wrap-and-pay as a valid recipe
+PASS Recipe JSON is pre-filled from the registry entry
+PASS Parameters shown; recipe cannot add messages

@@ -1,0 +1,19 @@
+PASS Sign is disabled before the wallet is connected
+PASS First-time connect control is offered
+PASS Declined connection is reported and nothing is shared
+PASS Connection established inside MOTIVE
+PASS Wrong network disables signing
+PASS Network switch performed from MOTIVE
+PASS Account change in the wallet disables signing and is explained
+PASS Rejection: exactly one wallet call
+PASS Rejected attempt is recorded and does not block
+PASS After rejection the user may authorize again
+PASS Unresolved request disables the button
+PASS After a refresh the unresolved attempt is shown
+PASS After a refresh signing stays blocked
+PASS Record holds the reviewed intent, signer, sequence and review identity
+PASS Record holds no key material
+PASS An unrelated hash does not release the block
+PASS Unchanged on-chain sequence lets the user explicitly release a lost request
+PASS Disconnect disables signing until reconnected
+PASS Handoff restores experiment parameters, wrap amount and network on another device

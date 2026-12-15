@@ -1,0 +1,15 @@
+PASS registry app listed, opened and read live; # wrapped GNOT ($wugnot)  * **Decimals**: 0 * **Total supply | page errors: 0
+PASS Deprecate disabled until the publisher address is entered
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at /home/user/motive/scripts/e2e-registry-live.mjs:22:33 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

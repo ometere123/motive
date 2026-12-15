@@ -1,0 +1,10 @@
+PASS Live: a typed form is generated from the on-chain function signature
+PASS Fields carry the advertised types (signer · string | maxHeight · int64)
+PASS Invalid int64 value is rejected with the field and type
+PASS Valid values pass and no call is sent
+PASS No write control exists for an unreviewed function
+PASS Synthetic: unsupported parameter types show no call controls
+PASS Synthetic: no form is offered for the unsupported function
+PASS RPC interruption: Apps shows a readable error instead of stale or empty data (Network unavailable. Drafts remain available on this device.)
+PASS RPC interruption: Proof reports "Check unavailable" and never a verdict
+PASS RPC recovery: the same control succeeds once the node is reachable

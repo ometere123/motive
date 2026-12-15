@@ -24,7 +24,7 @@ const ctx=await b.newContext({viewport:{width:1280,height:900},ignoreHTTPSErrors
 await p.goto(base+'/proof');await p.getByRole('button',{name:'Verify all 23 transactions'}).click();
 await p.waitForFunction(()=>document.querySelectorAll('.proof-list li p[role=status]').length===23&&[...document.querySelectorAll('.proof-list li p[role=status]')].every(e=>/✓|✗|unavailable/.test(e.textContent)),null,{timeout:120000});
 const verdicts=await p.$$eval('.proof-list li p[role=status]',e=>e.map(x=>x.textContent.slice(0,2)));
-ok(verdicts.every(v=>v==='✓ '||v.startsWith('✓')),`Proof: all 11 live node results match (${verdicts.join('')})`);
+ok(verdicts.every(v=>v==='✓ '||v.startsWith('✓')),`Proof: all ${verdicts.length} live node results match (${verdicts.join('')})`);
 await p.screenshot({path:'evidence/ui/proof-verified.png',fullPage:true});
 const s='g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er',r='g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr';
 const frag=Buffer.from(JSON.stringify({signer:s,wrap:'1000',recipient:r,amount:'5'})).toString('base64url');
