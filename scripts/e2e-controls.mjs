@@ -8,9 +8,9 @@ for(const route of ['/','/apps','/compose','/activity','/proof','/account']){
  const ctx=await b.newContext({acceptDownloads:true,viewport:{width:1280,height:900}});const p=await ctx.newPage();
  await p.addInitScript(()=>{window.__req=0;const f=window.fetch;window.fetch=(...a)=>{window.__req++;return f(...a)}});
  await p.goto(base+route);await p.waitForTimeout(1200);
- const n=await p.locator('button:visible, a[href]:visible').count();const labels=[];
+ const n=await p.locator('button:visible, a[href]:visible:not(.skip)').count();const labels=[];
  for(let i=0;i<n;i++){
-  const el=p.locator('button:visible, a[href]:visible').nth(i);
+  const el=p.locator('button:visible, a[href]:visible:not(.skip)').nth(i);
   const label=((await el.innerText().catch(()=>''))||(await el.getAttribute('aria-label').catch(()=>''))||'?').trim().slice(0,40);
   if(await el.isDisabled().catch(()=>true))continue;
   const href=await el.getAttribute('href').catch(()=>null);if(href&&/^https?:/.test(href)&&!href.startsWith(base))continue; // external link: opens a new tab

@@ -43,7 +43,8 @@ try {
   }
   await page.getByRole('button',{name:'Add to workspace'}).click();
   await page.getByRole('button',{name:'Remove from workspace'}).waitFor();
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true,`apps overflow ${width}/${theme}`);
+  const wide=await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth?'':[...document.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).slice(-6).map(e=>e.tagName+'.'+e.className+' '+e.clientWidth+'/'+e.scrollWidth+' '+e.textContent.slice(0,30)).join(' | '));
+  assert.equal(wide,'',`apps overflow ${width}/${theme}`);
   await page.keyboard.press('Tab'); assert.equal(await page.locator(':focus').count(),1);
   await page.goBack();
   if(width===390 && theme==='light') await page.goBack();

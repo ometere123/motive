@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;font:17px/1.55 system-ui;color:#133d34;background:#f5f3ec}
+:root{color-scheme:light dark;font:17px/1.55 system-ui;color:#12141c;background:#f6f4ef}
 body{max-width:850px;margin:auto;padding:clamp(16px,5vw,52px);overflow-wrap:anywhere}
 h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.055em;line-height:1.02}
 a{color:inherit;text-underline-offset:4px}code,pre{font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}

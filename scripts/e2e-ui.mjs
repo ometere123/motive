@@ -21,8 +21,8 @@ for(const [name,w,h] of views)for(const theme of ['light','dark']){
  ok(errs.length===0,`${name}/${theme} no page errors ${errs.join('|')}`);await ctx.close();
 }
 const ctx=await b.newContext({viewport:{width:1280,height:900},ignoreHTTPSErrors:true});const p=await ctx.newPage();
-await p.goto(base+'/proof');await p.getByRole('button',{name:'Verify all 11 transactions'}).click();
-await p.waitForFunction(()=>document.querySelectorAll('.proof-list li p[role=status]').length===11&&[...document.querySelectorAll('.proof-list li p[role=status]')].every(e=>/✓|✗|unavailable/.test(e.textContent)),null,{timeout:120000});
+await p.goto(base+'/proof');await p.getByRole('button',{name:'Verify all 13 transactions'}).click();
+await p.waitForFunction(()=>document.querySelectorAll('.proof-list li p[role=status]').length===13&&[...document.querySelectorAll('.proof-list li p[role=status]')].every(e=>/✓|✗|unavailable/.test(e.textContent)),null,{timeout:120000});
 const verdicts=await p.$$eval('.proof-list li p[role=status]',e=>e.map(x=>x.textContent.slice(0,2)));
 ok(verdicts.every(v=>v==='✓ '||v.startsWith('✓')),`Proof: all 11 live node results match (${verdicts.join('')})`);
 await p.screenshot({path:'evidence/ui/proof-verified.png',fullPage:true});

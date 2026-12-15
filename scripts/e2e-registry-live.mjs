@@ -15,14 +15,14 @@ await p.screenshot({path:process.env.SHOT??'evidence/onyx/registry-app-live.png'
 console.log('PASS registry app listed, opened and read live;',text.slice(0,60).replace(/\n/g,' '),'| page errors:',errs.length);
 // History, fork and deprecation exports (unsigned only; nothing is signed or broadcast).
 await p.getByText(/wugnot-wrap-review v2/).first().waitFor({timeout:45000});
-const dep=p.locator('li',{hasText:'wugnot-wrap-review v2'}).getByRole('button',{name:'Deprecate'});
-const publisherAddr=(await p.locator('li',{hasText:'wugnot-wrap-review v2'}).innerText()).includes('g15wf2d4qr')?'g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr':'';
+const dep=p.locator('li',{hasText:/^wugnot-wrap-review v2/}).getByRole('button',{name:'Deprecate'});
+const publisherAddr=(await p.locator('li',{hasText:/^wugnot-wrap-review v2/}).innerText()).includes('g15wf2d4qr')?'g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr':'';
 console.log((await dep.isDisabled()?'PASS':'FAIL')+' Deprecate disabled until the publisher address is entered');
 await p.getByLabel(/Your address/).fill(publisherAddr);
 const [dl]=await Promise.all([p.waitForEvent('download'),dep.click()]);
 const tx=JSON.parse((await import('node:fs')).readFileSync(await dl.path(),'utf8'));
 console.log((tx.msg[0].func==='Deprecate'&&tx.msg[0].caller===publisherAddr&&tx.msg[0].args.join()==='app,wugnot-wrap-review,2'?'PASS':'FAIL')+' Unsigned deprecation exported for the exact entry',JSON.stringify(tx.msg[0].args));
-const fork=p.locator('li',{hasText:'wugnot-wrap-review v2'}).getByRole('button',{name:'Fork'});
+const fork=p.locator('li',{hasText:/^wugnot-wrap-review v2/}).getByRole('button',{name:'Fork'});
 await p.getByLabel(/Your address/).fill('g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er');
 const [fd]=await Promise.all([p.waitForEvent('download'),fork.click()]);
 const ftx=JSON.parse((await import('node:fs')).readFileSync(await fd.path(),'utf8'));
