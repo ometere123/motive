@@ -43,6 +43,8 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
   const order=[...form.order.filter(k=>present.includes(k)),...present.filter(k=>!form.order.includes(k))];
   const moved=order.join()!==present.join();
   const move=(i:number,d:-1|1)=>{const o=[...order];const j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j]!,o[i]!];change({order:o})};
+  const ADDR=/^g1[a-z0-9]{38}$/,AMT=/^[1-9][0-9]{0,18}$/;
+  const problems=(k:'register'|'wrap'|'send'):string=>{if(k==='wrap')return !ADDR.test(form.signer)?'Enter a valid signer address (g1…).':!AMT.test(form.wrap)||BigInt(form.wrap)<1000n?'Wrap at least 1,000 ugnot (0.001 GNOT).':'';if(k==='send'){if(!ADDR.test(form.recipient))return 'Enter a valid recipient address.';if(!AMT.test(form.amount))return 'Enter a whole-number amount in ugnot.';const t=form.team.findIndex(r=>!ADDR.test(r.recipient)||!AMT.test(r.amount));return t>=0?`Recipient ${t+2} needs a valid address and amount.`:''}return 'Fill in every experiment field; they are checked when you review.'};
   const stepName={register:'Register Dokimi experiment',wrap:'Wrap GNOT into WUGNOT',send:'Send native GNOT'} as const;
   const change=(edit:Partial<typeof blank>)=>{
     setForm({...form,...edit});
@@ -98,8 +100,13 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
           </>}
         <label>Approval policy<select aria-describedby="policy-note" value="single" onChange={()=>{}}><option value="single">Approve this one transaction only</option></select></label><small id="policy-note">The only supported policy: no standing approval, no allowance, no session key. Your wallet approves each transaction.</small>
         <button className="primary">Review outcome</button>
-        {present.length>1&&<div className="stack" role="group" aria-label="Step order"><strong>Step order</strong><small>Actions run top to bottom in one transaction. Guards before and after them do not change.</small>
-          <ol>{order.map((k,i)=><li key={k}>{stepName[k]} <button type="button" className="text-button" aria-label={`Move ${stepName[k]} up`} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className="text-button" aria-label={`Move ${stepName[k]} down`} disabled={i===order.length-1} onClick={()=>move(i,1)}>↓</button></li>)}</ol></div>}
+        <div className="stack" role="group" aria-label="Step order"><strong>Actions in this transaction</strong><small>They run top to bottom, all or nothing. Guards before and after them are added for you and cannot be removed.</small>
+          <ol className="actions">{order.map((k,i)=>{const bad=problems(k);return <li key={k}><span><b>{stepName[k]}</b> <span className={bad?'badge warn':'badge ok'}>{bad?'Needs attention':'Ready'}</span>{bad&&<small role="note"> {bad}</small>}</span>
+            <span className="rowtools"><button type="button" className="text-button" aria-label={`Move ${stepName[k]} up`} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className="text-button" aria-label={`Move ${stepName[k]} down`} disabled={i===order.length-1} onClick={()=>move(i,1)}>↓</button>
+            {k==='wrap'?<small>required</small>:<button type="button" className="text-button" aria-label={`Remove ${stepName[k]}`} onClick={()=>k==='register'?(enable(false),change({})):change({pay:false})}>Remove</button>}</span></li>})}</ol>
+          {experiment&&<small role="note">Dependency: a Dokimi registration cannot be combined with a native payment in the same review, so payments are unavailable while it is included.</small>}
+          {form.pay&&<small role="note">Dependency: the payment is made from your native balance after the wrap, so your balance must cover the wrap, every payment and the fee. The final balances are checked on-chain.</small>}
+        </div>
         {!entry&&!experiment&&<button type="button" className="text-button" onClick={()=>{try{localStorage.setItem(key,JSON.stringify(form));notice('Draft saved on this device.')}catch{notice('Storage unavailable.')}}}>Save draft</button>}
         {!entry&&<button type="button" className="text-button" onClick={()=>{localStorage.removeItem(key);enable(false);change(blank)}}>Clear draft</button>}
       </fieldset>

@@ -4,7 +4,9 @@ const goals:{id:string;title:string;text:string;tag:string}[]=[
   {id:'pay',title:'Send GNOT',text:'Send GNOT to someone, with your final balance protected.',tag:'Payments · Works on Onyx'},
   {id:'team',title:'Pay a team',text:'Pay up to four people in a single all-or-nothing transaction.',tag:'Payments · Works on Onyx'},
   {id:'experiment',title:'Register a research experiment',text:'Lock a public experiment plan on Dokimi and wrap in one step.',tag:'Research · Works on Onyx'},
-  {id:'recipe',title:'Use a shared recipe',text:'Start from a recipe another publisher shared, change the numbers, review it.',tag:'Community · Works on Onyx'},
+  {id:'compose',title:'Build your own transaction',text:'Choose and order reviewed actions yourself: wrap, pay, register.',tag:'Compose · Works on Onyx'},
+  {id:'explore',title:'Explore apps',text:'Browse reviewed apps and the read-only realm directory.',tag:'Discover · No wallet needed'},
+  {id:'recipe',title:'Saved and shared recipes',text:'Start from a recipe another publisher shared, change the numbers, review it.',tag:'Community · Works on Onyx'},
 ];
 /** Task-first entry points. Each card opens a form for a workflow that has actually been reviewed and executed on Onyx. */
 export function Tasks({go}:{go:(goal:string)=>void}){

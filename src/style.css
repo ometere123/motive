@@ -141,3 +141,11 @@ p,li,dd,small,h1,h2,h3,label{overflow-wrap:anywhere}
 .ledger li b{white-space:nowrap;flex:none}
 .star{width:44px;padding:0;align-self:flex-start}
 @media(max-width:640px){.ledger li{flex-wrap:wrap}}
+.actions{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem}.actions li{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;border:2px solid var(--line-2);border-radius:12px;padding:.6rem .8rem;background:var(--paper)}
+.rowtools{display:flex;gap:.25rem;align-items:center}.badge.ok{background:#dff5e8;color:#124a2b}.badge.warn{background:#ffe9d9;color:#7a3000}
+:root[data-theme=dark] .badge.ok{background:#14382a;color:#9be8bf}:root[data-theme=dark] .badge.warn{background:#4a2a14;color:#ffc59f}
+/* Touch targets: at least 44x44 CSS px for every control (Phase 2 sweep). */
+.skip,.bar nav button,.bar nav a,header.top button,header.top select,.top select,select,.text-button,.rowtools button{min-height:44px}
+.rowtools button,.text-button{min-width:44px}
+.skip{display:inline-flex;align-items:center}
+header.top button[aria-label*="theme" i]{min-width:44px}
