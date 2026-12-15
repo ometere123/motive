@@ -5,6 +5,7 @@ import {requireDeployment} from './deployment';
 import type {Network} from '@motive-gno/sdk';
 import {requireFresh,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
 import {Authorize} from './WalletAuth';
+import {fmtGnot,hint,exact} from './units';
 
 export function download(name:string, value:unknown){
   const link=document.createElement('a');
@@ -14,6 +15,7 @@ export function download(name:string, value:unknown){
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 
+export function takeGoal():string{try{const g=sessionStorage.getItem('motive.goal')??'';sessionStorage.removeItem('motive.goal');return g}catch{return ''}}
 const key='motive.onyx.payment';
 const blank={signer:'', wrap:'',recipient:'',amount:'',pay:false,reserve:'0',team:[] as {recipient:string,amount:string}[],order:[] as ('register'|'wrap'|'send')[],experiment:undefined as Record<string,string>|undefined};
 function saved():typeof blank{
@@ -29,8 +31,9 @@ function saved():typeof blank{
   return blank;
 }
 export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experiment'}){
-  const [form,setForm]=useState(entry?blank:saved);
-  const [experiment,enable]=useState(entry==='experiment'||!!form.experiment);
+  const [goal]=useState(takeGoal);
+  const [form,setForm]=useState(()=>{const f=entry?blank:saved();return goal==='pay'||goal==='team'?{...f,pay:true,team:goal==='team'&&!f.team.length?[{recipient:'',amount:''}]:f.team}:f});
+  const [experiment,enable]=useState(entry==='experiment'||goal==='experiment'||!!form.experiment);
   const [review,setReview]=useState<Awaited<ReturnType<typeof reviewPayment>>>();
   const [message,notice]=useState('');
   const [busy,setBusy]=useState(false);
@@ -69,7 +72,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       <fieldset className="empty stack" disabled={busy}>
         <label>Signer address<input required value={form.signer} onChange={e=>change({signer:e.target.value})} placeholder="g1…"/></label>
         <label>Wrap amount · ugnot<input required inputMode="numeric" value={form.wrap} onChange={e=>change({wrap:e.target.value})} placeholder="Minimum 1,000"/></label>
-        <small>1 GNOT = 1,000,000 ugnot. Wrapping credits one WUGNOT unit per ugnot.</small>
+        <small>{hint(form.wrap)||'Amounts are in ugnot.'} 1 GNOT = 1,000,000 ugnot; wrapping gives you the same amount of WUGNOT. Minimum 1,000 ugnot (0.001 GNOT).</small>
         {!entry&&!form.pay&&<button type="button" className="secondary" aria-pressed={experiment} onClick={()=>{enable(!experiment);change({})}}>{experiment?'Remove experiment':'+ Register a Dokimi experiment'}</button>}
         {experiment&&<>
           <h2>Lock an experiment plan</h2>
@@ -82,7 +85,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
         </>}
         {!entry&&!experiment&&<button className="secondary" type="button" aria-pressed={form.pay} onClick={()=>change({pay:!form.pay})}>{form.pay?'Remove payment':'+ Add native payment'}</button>}
         {form.pay&&<><label>Recipient address<input value={form.recipient} required onChange={e=>change({recipient:e.target.value})}/></label>
-          <label>Send amount · ugnot<input value={form.amount} inputMode="numeric" required onChange={e=>change({amount:e.target.value})}/></label>
+          <label>Send amount · ugnot<input value={form.amount} inputMode="numeric" required onChange={e=>change({amount:e.target.value})}/></label><small>{hint(form.amount)}</small>
           {form.team.map((row,i)=><div className="stack" key={i}>
             <label>Recipient {i+2}<input required value={row.recipient} onChange={e=>change({team:form.team.map((t,j)=>j===i?{...t,recipient:e.target.value}:t)})}/></label>
             <label>Amount {i+2} · ugnot<input required inputMode="numeric" value={row.amount} onChange={e=>change({team:form.team.map((t,j)=>j===i?{...t,amount:e.target.value}:t)})}/></label>
@@ -104,18 +107,19 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
     <p role="status">{message}</p>
     {review&&<article className="empty stack">
       <span className="eyebrow">REVIEW · SIGNATURE REQUIRED</span>
-      <h2>{review.finalWrapped} WUGNOT units required</h2>
-      <strong>Maximum debit {review.maxCost} ugnot</strong>
-      <p>Gas limit {review.tx.fee.gas_wanted}. Fee 100,000 ugnot. Storage capped per call below. No token approvals. Observed near block {review.observed.height}. Deadline {review.deadline}.</p>
+      <h2>Review: what you are about to do</h2>
+      <Summary review={review as never}/>
+      <details><summary>Technical details</summary>
+      <p>Gas limit {review.tx.fee.gas_wanted}. Fee 100,000 ugnot. Storage capped per call. No token approvals. Observed near block {review.observed.height}. Deadline block {review.deadline}. Maximum debit {review.maxCost} ugnot. {review.finalWrapped} WUGNOT units required at the end.</p>
       <dl className="facts"><dt>Atomicity</dt><dd>Atomic: one transaction. If any message or guard fails, every effect in it is reverted (the fee is still charged). Nothing here spans several transactions, and no rollback of a committed transaction is promised.</dd>
         <dt>Enforcement tier</dt><dd>On-chain guard realm checks the final native balance and WUGNOT balance after the actions; a stale or unsupported requirement stops review and cannot be overridden.</dd>
         <dt>Approval scope</dt><dd>This transaction only, signer {review.intent.signer}, account sequence {review.sequence}, until the deadline above. No token approval is granted.</dd>
         <dt>Preflight</dt><dd>Reads made near block {review.observed.height} (node observation). No simulation was run by this page; any wallet or node dry-run is a preview and not a receipt. The real outcome is known only after commit.</dd></dl>
       <p>Single Onyx transaction · on-chain checks. The wrap uses exactly {review.intent.wrap} ugnot. Minimum retained native balance {review.intent.reserve??'0'} ugnot.</p>
-      <Conditions msgs={review.tx.msg as never}/>
-      <ol>{review.tx.msg.map((m,i)=><li key={i}>{'func' in m?m.func+' · '+m.args.join(' → '):'Send '+m.amount+' to '+m.to_address}</li>)}</ol>
       <details><summary>Exact unsigned transaction</summary><pre className="render">{JSON.stringify(review.tx,null,2)}</pre></details>
-      <small>Account {review.account} · sequence {review.sequence}<br/>Review SHA-256 · {review.sha256}</small>
+      <small>Account {review.account} · sequence {review.sequence}<br/>Review SHA-256 · {review.sha256}</small></details>
+      <Conditions msgs={review.tx.msg as never}/>
+      <h3>What happens, in order</h3><ol>{review.tx.msg.map((m,i)=><li key={i}>{'func' in m?m.func+' · '+m.args.join(' → '):'Send '+m.amount+' to '+m.to_address}</li>)}</ol>
       <p>Desktop handoff. Open the intent on your own computer and refresh the review before signing. The same guard pattern is proven on Onyx for registry, payment and Dokimi + WUGNOT flows (see Proof); this exact form has not been executed publicly by a user wallet.</p>
       <button className="secondary" onClick={()=>download('motive-review.json',review)}>Save review for verification</button>
       <button className="secondary" onClick={()=>download('motive-intent.json',review.intent)}>Export unsigned intent</button>
@@ -140,4 +144,24 @@ function Conditions({msgs}:{msgs:GM[]}){
       const a=m.args??[];const body=k==='AssertDeadline'?`Block height must not pass ${a[1]}.`:`${label[k]??k} of ${(a[1]??'').slice(0,12)}… must be exactly ${a[2]}${k==='AssertNativeAtLeast'?' or more':''}.`;
       return <div key={i} className="card"><small>{when}</small><p>{body}</p></div>})}
     <div className="card"><small>If any condition fails</small><p>The whole transaction reverts. Fees may still be charged.</p></div></div></section>;
+}
+
+type Rv={intent:{signer:string;wrap:string;experiment?:{title:string};payment?:{recipient:string;amount:string};team?:{recipient:string;amount:string}[];reserve?:string};maxCost:string;finalWrapped:string;deadline:string;observed:{height:string}};
+/** Plain-language summary first: what you do, what you spend, what you get, what protects you, what happens on failure. Technical detail is behind disclosure. */
+function Summary({review}:{review:Rv}){
+  const i=review.intent;const sends=[...(i.payment?[i.payment]:[]),...(i.team??[])];
+  const sendTotal=sends.reduce((a,t)=>a+BigInt(t.amount),0n);
+  const short=(a:string)=>a.slice(0,9)+'…'+a.slice(-4);
+  return <div className="summary stack">
+    <div className="cards">
+      <div className="card"><small>You are doing</small><ul>
+        <li>Wrapping <b>{fmtGnot(i.wrap)}</b> into WUGNOT</li>
+        {i.experiment&&<li>Registering a public, permanent research experiment: “{i.experiment.title}”</li>}
+        {sends.map((t,k)=><li key={k}>Sending <b>{fmtGnot(t.amount)}</b> to {short(t.recipient)}</li>)}</ul></div>
+      <div className="card"><small>You are spending</small><p><b>{fmtGnot(BigInt(i.wrap)+sendTotal)}</b> of your balance, plus fees. Worst case, including the network fee and storage deposit: <b>{fmtGnot(review.maxCost)}</b>.</p></div>
+      <div className="card"><small>You will have</small><p>{fmtGnot(review.finalWrapped,'WUGNOT')} in your wallet after this runs{sends.length?`, and the recipient${sends.length>1?'s':''} will have received ${fmtGnot(sendTotal)}`:''}.</p></div>
+      <div className="card"><small>If a condition fails</small><p>Nothing is kept: every step is undone. You still pay the network fee (0.1 GNOT).</p></div>
+    </div>
+    <small>Valid until block {review.deadline} (observed at block {review.observed.height}). Exact base units: wrap {exact(i.wrap)}; most you can spend {exact(review.maxCost)}.</small>
+  </div>;
 }

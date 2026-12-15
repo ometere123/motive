@@ -26,3 +26,4 @@ __pycache__/
 secrets/
 wallet-backups/
 **/*.signed.json
+.tmp/

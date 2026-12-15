@@ -2,7 +2,7 @@ import {parseDocument} from '@motive-gno/schema';
 import {Composer} from './Composer';
 import {token} from '@motive-gno/sdk';
 import {Studio} from './Studio';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { validateManifest, type Manifest } from '@motive-gno/schema';
 import { renderRealm, getStatus, type Network } from '@motive-gno/sdk';
 
@@ -31,6 +31,7 @@ export function ManifestPreview({network}: {network:Network}) {
     setFromRegistry(registry);setManifest(app);setMessage('');setView('');
     document.querySelector('.manifest-preview')?.scrollIntoView();
   }
+  useEffect(()=>{const f=(e:Event)=>{const m=(e as CustomEvent<Manifest>).detail;if(m)select(m,true)};window.addEventListener('motive:open-app',f);return()=>window.removeEventListener('motive:open-app',f)});// eslint-disable-line react-hooks/exhaustive-deps
   async function load(file: File | undefined) {
     setManifest(null);setFromRegistry(false);setMessage('');setView('');
     if (!file) return;

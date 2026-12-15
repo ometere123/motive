@@ -10,7 +10,7 @@ await p.getByLabel('Signer address').fill(signer);await p.getByLabel(/Wrap amoun
 await p.getByRole('button',{name:/Add native payment/}).click();await p.getByLabel('Recipient address').fill(rcpt);await p.getByLabel(/Send amount/).fill('1000');
 await p.getByRole('button',{name:/Review|Check/}).first().click();
 await p.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
-const t=await p.locator('article.empty').innerText();
+const t=await p.locator('article.empty').evaluate(e=>e.textContent);
 ok(/Atomic: one transaction/.test(t)&&/no rollback of a committed transaction is promised/.test(t),'Atomic label limited to one transaction; no rollback promise (E06)');
 ok(/Enforcement tier/.test(t)&&/On-chain guard realm checks/.test(t),'Enforcement tier displayed (E09)');
 ok(/Approval scope/.test(t)&&t.includes(signer)&&/No token approval is granted/.test(t),'Approval scope, signer and no-allowance displayed (E09)');
