@@ -7,7 +7,7 @@ Submission status: **not submitted**. Needs the owner's DoraHacks account sessio
 **Deployer (same key reserved for mainnet):** `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`
 **Packages:** `gno.land/r/<deployer>/motive/{outcomes,dokimioutcomes,registry}/v1` (GPAS passed; `node scripts/verify-onyx.mjs`)
 **Repository:** https://github.com/ometere123/motive
-**Frontend:** TODO production URL (Vercel deploy scheduled after 2026-12-15 00:00 UTC; Netlify free fallback)
+**Frontend:** https://motive-hackathon.vercel.app (Vercel production deployment of commit 6def129, verified live 2026-12-15 by e2e-guest/e2e-review/e2e-manifest: evidence/fresh/*live-vercel*)
 **npm:** `@motive-gno/schema|sdk|cli|create-app@0.2.0`
 **Video:** `evidence/video/motive-walkthrough.webm` (draft recorded on the local build with live Onyx reads; re-record on the public URL)
 **Verification:** JUDGE.md; the in-app Proof screen re-checks 11 real Onyx transactions against the node.

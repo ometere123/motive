@@ -1,4 +1,6 @@
 # Judge verification (Onyx testnet, onyx-1)
+
+**Live app:** https://motive-hackathon.vercel.app · repo https://github.com/ometere123/motive
 Deployer: `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`. Evidence class for everything below: **public network (onyx-1)** unless stated. Mainnet: not deployed, not claimed.
 
 | Claim | Reproduce (read-only) | Expected |

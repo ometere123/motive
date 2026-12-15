@@ -8,8 +8,8 @@
     "dokimiOutcomes": "cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf",
     "registry": "7d339109aacd41a9b2327f1f566f36a37cfccaa807b3735b6d0e1cae623bdef2"
   },
-  "publicOrigin": null,
-  "repository": null,
+  "publicOrigin": "https://motive-hackathon.vercel.app",
+  "repository": "https://github.com/ometere123/motive",
   "mainnetAuthorized": false,
   "budgetUgnot": {
     "aggregateAuthorized": "30000000",

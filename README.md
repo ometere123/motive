@@ -1,5 +1,7 @@
 # MOTIVE
 
+**Live app:** https://motive-hackathon.vercel.app (Onyx testnet; mainnet is not authorized or used)
+
 Mobile-first Gno.land super-app and developer toolkit for independent mini-apps and outcome-protected, single-transaction composition. **Status: release candidate in progress; not a completed submission.** See [Status and limits](#status-and-limits).
 
 ## npm packages (public, free, MIT)
