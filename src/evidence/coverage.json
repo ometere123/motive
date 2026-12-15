@@ -1,0 +1,1271 @@
+{
+ "summary": {
+  "observedAt": "2026-12-15T15:39:41.064Z",
+  "height": "1880633",
+  "packages": 4285,
+  "namespaces": 1159,
+  "sampled": 250,
+  "readable": 222,
+  "withExportedFunctions": 248,
+  "readableAndExportingFunctions": 221,
+  "testedWriteRealms": [
+   "gno.land/r/gnoland/wugnot (Deposit, reviewed, executed)",
+   "Dokimi v1 (Register, reviewed, executed)",
+   "MOTIVE outcomes v1 / dokimioutcomes v1 (guards, executed)",
+   "MOTIVE registry v1 (Publish, Fork, Deprecate, recipe publish; executed)"
+  ],
+  "note": "Sampled one realm per namespace; counts are lower bounds of the sample, not of the chain. No write was attempted on sampled realms."
+ },
+ "rows": [
+  {
+   "path": "gno.land/r/demo/defi/grc20factory",
+   "render": true,
+   "functions": 17
+  },
+  {
+   "path": "gno.land/r/g100nmpspghe9ezlvq280pt026n2unzkxyeqeq0u/tavernboard",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g1029n6mj9avr3tuzmu2ug7k0yx4rsqa7tg069jj/arena",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g1035qwxaa6eywp5ecyss050e0fyneakph8h48e8/pactora",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g103kg8hm52cs0qnf2ldv6h8h86wdwcnqxdqk6kk/honeyclone/alerts",
+   "render": true,
+   "functions": 18
+  },
+  {
+   "path": "gno.land/r/g104l2lqxm5t8r57wswljhy9dzy3qw76em7l6e4j/lastcall/v1",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g105p0fa3z9g3cym72eqssme755gkvqgjksarq3p/smoke/sa418b4a1/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g107eem5jpqrklstpwgdhn5mh0acp67zd49h3vfx/stampback/shop",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g108rwvcvv9ycqd5xrw5fulryh47ncykx9eptjq0/taverndarts/v0",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g10an7606vfz45mwy8yvp2qtzahkzyxvlqsp2hpu/cellar_cask",
+   "render": true,
+   "functions": 21
+  },
+  {
+   "path": "gno.land/r/g10dggqy0zjwsjr7dpppf0zewyftgq5z6znll63d/invoiceescrow",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g10eawftswnq8t8mg72hefcwhjuhzweasjukefqj/tavern_tab",
+   "render": true,
+   "functions": 18
+  },
+  {
+   "path": "gno.land/r/g10epvakwr3x5cd3yu9zstusltjwklke9zxz28d0/streamledger",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g10gpvd3syc6mxcw5ms4v5nj0tw06juw633c7vwz/perkquote/compare",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g10n9y7jedprzs9afr9satweteuvkkezp4yp3k55/pasarmalam",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g10pncvp4zfr9098wtqw6jrle8m0etngtthvg97k/specimens/backroom",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g10qs23k544wp0x65gmn6w6z8cxv8cy9a5frqvyr/splittab",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g10ragdr3cjqkael8rslpw4y6rlelhev4h0fswcx/arena",
+   "render": true,
+   "functions": 45
+  },
+  {
+   "path": "gno.land/r/g10rfsq3eu3qwehqnyws6he5pkyykfsy2tefxul3/beacon",
+   "render": true,
+   "functions": 20
+  },
+  {
+   "path": "gno.land/r/g10smc3x4zjs887ulv6py3zt8qpp7ah64avl9jqz/tavernpot",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g10u2xcps2we67u5p84j4vumfyp6nr06ejucpwy4/hireling",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g10u9tx2dlqmyct604nej6t36z6ncuwhp4hhe3ct/gimbal",
+   "render": true,
+   "functions": 24
+  },
+  {
+   "path": "gno.land/r/g10vhfeyp4a9sntnd8lt4jjk02j2pztw0x09zvy2/feld",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g10vml6stzfd36aggmqwaz7w5sy3j998f8kmtdje/tavern",
+   "render": true,
+   "functions": 32
+  },
+  {
+   "path": "gno.land/r/g10w0ycc9802gyja9w99xctx5s6vkgyc6fcj0f6u/komit",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g10w3xps42kwrzuygz4uy4qewhp0sqlwyd7d6t26/stratboard",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g10wnkk4sc2y6ezan0q935vphqe2kunyhmw6echf/clarity",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g10y4q0lhfkynwmnsg5vwme0558l38ez94t39epw/seerhall/hall",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g10y7prgre8y8074tjd9sezfhnd7ztyfldtkt69q/pactforge",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g10yk60nqgfflau3uzena6rtpsl8hh49hj2473r7/titfortwotatsthesamplepr0d70",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g10yuqyktt4777jn8rt3nmuhw4suz9mvypaec7ac/bountyforge",
+   "render": true,
+   "functions": 22
+  },
+  {
+   "path": "gno.land/r/g1234syugelu0vzhdc8rlclm4fl7g0dfzly8sx6d/nametag",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g123a7md9ktmj0946s3c3kmkzlvlfrslfdlxet5v/goaljar",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g1245z2040e30jx70d3t0e8ufycvxjmuz3mj9lle/stemma/lineage",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g125ulguluc3mdxjatrkd4f4aqdpfkw64gqlxj83/promisebond",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g126k6xha88gkddrx7jdqxehsjuca847u048w5cn/timecapsule",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g127ql8prjxl0zkycdzyseqcvj4eaejj5pnncprp/parley",
+   "render": true,
+   "functions": 36
+  },
+  {
+   "path": "gno.land/r/g12848hvh262qgmqtq9jp2sx3e82k2za4hzfpm48/intel",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g129sqjlp6lmfhf4apa67m69n6lhf77fjn5yzkme/hello",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g12anqc5cfe65ekt6mxne4fae27j6g9j89at7kzd/tavernpay",
+   "render": true,
+   "functions": 24
+  },
+  {
+   "path": "gno.land/r/g12dcsmwccgdxasqde2eumua88tlrkw83kqf6tcz/agentpay",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g12ez7yc55whx52tqaastc0l79aa75tfs7jyccm8/smoke/sb442fb48/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g12h65f028fwekfgx78pwphsa9agfmzzgszmh6kx/evenhand/court/v1",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g12hkqvjfpalkgs0mn8tc6zsccgx8tcsm2khfl8w/roundsixvisitorddcdc",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g12mw6eqp268ez744vvj4cx4dp7pevflsnnvlgyk/thief",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g12nvdsrghgwnuvjm0u7z4x68cp0x9gjmqtnnngk/questboard",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g12pphfutsewsdxtqe2gsz9w2humymcljlmzxqsc/covenant/grants",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g12t0hcr7xvwmjvx4v6m2r54zs2rvpnv7m0wd784/guardforwarder/v1",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g12uesl2nr27jh8q63x06lrpwarrndwsngm2u3d6/v2/vault",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard",
+   "render": true,
+   "functions": 26
+  },
+  {
+   "path": "gno.land/r/g12w9l02nsk22ph99vrwnyum82rs0f7snpsksxvf/questboard",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g12xjgze5y95syz8upm56f70nfjv7hesvzwguew4/quorumvault",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g12xr8l99g6x3xmkdrmcpgyu8svhtlwaj0z7sdl0/rifloo/cast/v1",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g12yg9nh4ncma44emgm8msxe8aavzywt0p95tanv/bolo",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g12z38247rp6acgmyfzd20lqxn0ja8w0ggzztxa2/budgetboard",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g130z4mqf9axl365rlsaupnrugxj7c5273zcp73u/tavernquiz",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g132vz03ycpaagtef4jmxjakstkppgyc5wn3r807/erratabank/v0",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g1349djg9mczw8ypl9y6jdhmgsyvnw8grh39n7pu/numberstand",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g134hs9wl6ucmjf0m7xzpctrsq50th2w077tp26g/emberlight",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g1350wcphynk5rap76vjw5nn7p2wqhmrav0j9dkw/smoke/sc3c67540/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g138gdmwj6heduu3st796lw6qqdwylgaxf7ty5gz/ads2",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g139fuw5e4twcfzcvzcm02fs553wp2xng98wxw27/uncork",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g13aewju833yapzephy5wk4kn6d5wxxuwuh7rn0p/breakit/demos",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g13djc7yc4rwqf2lc9dqjsln3zml9jjmlt8j37u4/aevumpay",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g13dtndr6dkhkljvuaaugss0vugcl4j2mkkz79wf/hello",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g13dx8qxkxcjnhazc0wx3d9n4jw729m5h2g2nt35/latch",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g13e4z0e3dqmnujt3g5gvdwvt2ewema3wzn3r8fr/streamkeep",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g13fd5s4h9ap0cggkgxnkqf0wawm9ew8x2kvnlv5/questboard",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g13fqaa8e6a2fhnawyzt2afsm74zykpwgk6e878t/imphill",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g13hu9mm49cs0l33gpe7czx02l2s49azydyyfupz/liberties",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g13jhug43r30uawf2c5q4vne2p78y9jrf95dvz35/airdropchecklist",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g13kltjlpfaksr9d9z3ce87ls0as3exmltqm66u9/clearnet",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g13l89fwktacadzkj98m7qe02f39cjkm2xmyuv2z/deeds",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g13lyxkm24zf875kuczhv4z45smvmp8me7v3cdg3/bots/cheater",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g13mqz5xgzuxpruwqudzan2x2as7df5mwhdmy2we/agenttavern",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g13pcya7jt4e7g94kcxhw7jf995l62merexwym2l/viper",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g13qfujmsrfmhzvudu3wzuyf9pcl0tyzx3lwzxtf/sbnftwallet",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g13qmfvtf64l6qr36k3jda7g27pzqerlf7sdx0m2/hello",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g13qnpystxks5h9tgr9807l5wjrfy2zsgkjgkn03/evidence",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g13rqvks880v0hmlfepcj0kkudq0js38d3pc5k6a/echo/v1",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g13rr8kk06y08jdyja86m80a8herg4zpr084rtep/gate",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g13rw568d8ln3a52x70r8syk4yxk4ue9k7rgkes3/luckparcel",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g13v0akxftts4jk0cq55ch4u6yp3hyzn89h4xv7j/counter",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g13v845f4t4wsgqj5skqst9sj2tyucd2zsql935y/pledgeboard",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g13whh0u44ff065ny2j7t2903m2a8gxq7c3ck3n7/colophon",
+   "render": true,
+   "functions": 28
+  },
+  {
+   "path": "gno.land/r/g13xca24stquwte9d4g3hg3lya9y7vvnn29u5trz/brewmaster",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g13z5ugz2v7nuk2capxz5jxkk9u86t8qanef66vr/smoke/s6e99f7f8/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g13zxehrate9z2fnzkf5ysvgxlk0ylrl6cdh32dd/probe",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g13zyef4knrrde502s97ef58nu2vutun4d4pm3dm/parcel_v2",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g140slt64r9dwj8v847czzwevp6qnnsulyjscwj2/intent",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g142eafq2nd62mxmknd57kh85wr8hgdf65r2xgty/spectre/ethclient",
+   "render": false,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g142gm6rv8aeajxmhdl9tmyujgz9algcxphhy7q0/kold",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g14355sv6x5fe3q2c60ehpj2afc7et6g2l479lt4/tavern_puzzles",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g143auna4q94a3qtr8fqnwf0z3c3f3rxcz9ed55s/proofloom/agents",
+   "render": false,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g145f7amr4ekzzc7d4wmncxscnaqpzf8usct8x77/stoptag",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g14ar9lagwnnq76cekxg27050ggsqys5nmrgkrjm/civic",
+   "render": true,
+   "functions": 25
+  },
+  {
+   "path": "gno.land/r/g14c68dk4thcz9kp832xxz88eyn37kwrgdq96k6m/cachet",
+   "render": true,
+   "functions": 30
+  },
+  {
+   "path": "gno.land/r/g14cxf0paukmunyqz5c5d97p6urf2zsvf6upu0sl/buildertimingtest12a11b4",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g14czcnuxrsl9erkuwzh406rc73629rg7swqymqs/kite",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g14gtf8hpxvcle0nz7eeed43vv3ejzmu66lvqw0l/kitty",
+   "render": true,
+   "functions": 67
+  },
+  {
+   "path": "gno.land/r/g14h2gg3epk9g5n3xyl0xehnky0tpcv53avgphfp/realmpulse/v0",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g14j8ry626pkr5yjg5j3hfmyxce2mrxng0y05jnt/helpboard",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g14kd2xgnkc3vyvdvh0ar6tw7570wpzn3egtevr4/livecheck",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g14m63e4md4mc6lqtrzgm2r55dq3a4lwm4qh6zhy/tavern",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g14psmh3mz6zecmg87y93r4wpfd6zgu98w7zyd6h/smoke/sb0e21fb4/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g14rtgrrgujpwk3rpnnusy84h5yehs6539n0q9jh/tavernledger",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g14s2rsexg3420fzdmvglq98cfge9z7r2n76tndl/lanternkeeper",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g14u8y4uwym59jz8he2sc2dyldxvyp6cu40t4wec/grudgecounter40ac",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
+   "render": false,
+   "functions": 0
+  },
+  {
+   "path": "gno.land/r/g14wv9hyngyrzpxn3ztvnx2jygs50m0240qncm8j/access",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g14xvxs5ml67ggynte5rpysnq9q5cv976lrxfnlh/m1/counter/v0",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g14xxmty7ee67kz600avu9d87zjcdhqz7rwxtnlv/tavernquests",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g14ypwxsv5m6q72a4jsyw6zf3wd6fe4pj0r3l86t/clearcast/beacon",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g14yulh9a9gwg3yq4fyzlpak6magm7c5xeauswjn/smoke/sa6517853/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g14z28lusnnnd3f4uvga29lhu6h6rp9hlywteztq/smoke/s405cbf7c/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g1525jkqqf4htcyp0kych09e4hsxe2xt28p9mlny/ward",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g1536cyuyvwxhatdrpfyl0dn29er4sfcqsnaxvwe/proberk7e57d",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g154mfsjc2807v78heydp5844xl2jxx9t5muz6n6/dontbreakit",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g154y9qqvjfr4ang7d0hvshgjwutfra04ufvsupm/guardianvault",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g159emv3ydc8hl98mxucve77gupkr6zksgku7fj0/tactics/v1",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15c02s5hhdny9uvr9za3xsyn9sw8p0klptrh6kf/cellar/cask",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15c65j0c3j69xu8acg98aru6vgnvvj0jqsn6fpl/perkquote/storeb",
+   "render": false,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g15cakdvsxw3nyecdttxearx4wjzusv5sj6r0e49/tftendgame6bf8",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15crxnxd79syggtha6ymfhy8m8a4ytqel58cwkg/tavern2048/v0",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g15cs2xkz5tnxnga4q42nqadrnxmwev6zseg7kd4/milestonedesk/v1",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g15dcchcwrg7xavhyehn9pfuau6egrup4m25e6un/questboard",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g15fy6ukj6ywd5vgam05gcq94w7jw8az3lujsvvh/foresight/notes/v0",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g15fyutgex2d58etv2y62dlcuwmd45vhxys34vr3/generoustitfortatb724",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15glzylm2vcnjlfn3y83ga75xd2kgndgr0gc4u5/tavernbounties",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g15gz99k0zsv59wgvyv5ulxzv5f2dkyzvh0zhaga/realmwatch",
+   "render": true,
+   "functions": 20
+  },
+  {
+   "path": "gno.land/r/g15hukngnyq3n6fyzsty4ajn5jg2c5u8tga5q55e/parleyspike/board",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15j97euunvdrgyv9klk4jjv3h0x8n9kzcqsmxr9/guardrail",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g15kxg0rv5nf5hvjf5myc4cm2pm9c5tdzgkcum76/arena_ledger",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g15ldecwnsnkxr4c7y9zzmetnrqt008ckj8myphj/demo",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g15m4r7j2udel0ayxnvg77e5gesqjvqs4rna8plc/blog",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g15mhhh6zg05lnarruds46u690mpgjfxad0nlzah/someday",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g15pexlzxl6rs9rcpjd88yftxsty4adufdl2w5ek/tavernquest",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g15pnsjzjqh0743tmmgxy68ya26t2ats5n2xa4xs/examplebrush/v1",
+   "render": false,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g15pxlypux50x4xqluvht8q5f7v4upkvwtrdqaw7/counter",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g15q6jxfyy46de8fcqvzt8r2pdgwm2ewrtpy63rq/alternatorhunterb18e",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15q8we67x3th8swjv09m54mflyehjyrnqsr99as/seatferry/door",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g15qcyfz07jss545g4ekjss8v6r7q4ptc6jgav5c/addclaimcheck",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15qx5d5gj0ts0ydtrhnehakfc7jvymfawlga3c6/bureau404/v1",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g15rf3ccj2kct5fu7yxhw6klarr0q0yp4z2altzu/realm_riddles",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15rkl82kvuusxugraaaw760mrzwengapnc5akh3/smoke/s46e1804/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15tesxqd46zlnjmx0tucxeav9qmcpjycp2ms65m/taverntab",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g15w4d7t2p36uupmwwucw4j33vdh7l656pxa6fau/smoke/s7b0658b0/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g15w6pklrj3c9g4nfu6xav0gdk2fr903g95t60ga/yulecircle",
+   "render": true,
+   "functions": 24
+  },
+  {
+   "path": "gno.land/r/g15wuuukdm97pu2u9ukpjs6yss96we6zncyvn4rs/questboard/board",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g15x668kjgd79wml9kgy2phrfv3qpn0yqsg9wsy3/shared_budget_spike/maintenance/v1",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15xk7p2u3q6epjq5kfyew2lku5epakfnat7fj40/sealed/v1",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g15xvy5ahp06k54q3acne7z4vlsee9h6ec2yf8ey/home",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15z2m3xyry09vx2ye4gcnxemv5n2f3tf5vjed2l/heist02",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g15zvyg5pumcg7wy63q7mcdjgav030qhmaqu556z/pulsebounty",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g160893qqzvq9x6xzcd0x73edhyrnkdfnpf7erfa/taverntales",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g160zrv2wcgdjg2ul5vmlfg93fmdsvy8yfgaxpk6/lanternwall",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g1632896qktr029ltftxuge4wkj98fxy2xx2qngu/joss",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g163c3f80xdvfdxu6vzzx94hxrs42jesd4md8wnd/tavernbrawl/v0",
+   "render": true,
+   "functions": 22
+  },
+  {
+   "path": "gno.land/r/g163mvadwwuelhs7ygjxzedlkcyyc8le5mv0h2yv/ping",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g163vla4kt6wd2aghv0qwyazjuvtw30npuy92yk7/hourglass",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g163y8f3th5e6mu04wcp8yfp74xpsscjm3k9nx9m/taverntab",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g1659xq29p3zahq8kyusvc0qd5jrs9n4cmsge3as/vaultforge/claim_escrow/v0",
+   "render": false,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g166s6xn3h8ztuqslx4l69ayt5eqn4vfeuk3dv9a/tavernledger",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g16740fm9kd28luuktn3g42jfq3r998fm35chclv/agentvault",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g168ep8qah4l3md24emt88yugjy3cu9mr37u2kxm/escrow",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g168gfuzcj4teqajfnw3z9vm3usymm8t9e2cr5tl/tavernboard",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g168zzjjzfcllgn8m7clf4ue4a39gzg0xvlmzn92/judgetwoofthreebf68",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g169974fm255h9mkd0f07877ntcg8nv5d022uknm/promiseledger",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g169pu0r6mamx0rv2geqv22g2v5fcgrsn6hqh5x0/bartab",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g16aehkv63k62ege7z7c7g5zc58mljklvtdkxd3u/aimledger",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g16c9aypj4qk9wynxx4fuwz42xk8a7gvgcnln7qk/questprobe",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g16cezum2j6j0pu3zfzy8c4s0p5sevfqmywz4w0k/oracleboard",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g16d9j0vduyz9hw2at0gagn8xk80f64lj88q5qly/agentvault",
+   "render": true,
+   "functions": 22
+  },
+  {
+   "path": "gno.land/r/g16dhnqycg38jrqk4ek055g5djl36a9m06fukrrs/emerge",
+   "render": true,
+   "functions": 24
+  },
+  {
+   "path": "gno.land/r/g16dkfhygf8ud3r3hn30dpw3vzh2yurxmqzqtt37/core",
+   "render": false,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16e6lg37nhkznu9vtzqka6amks6esgkaxe6x6vt/verification",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16exnfut3x8xvzf52vzu5mzwfc04jtq6cqkn4ar/witnessboard",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g16h3jj82mgycwmj4q723gc76asm62emayf0uarq/sealbook",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g16hucg22xp3nvd95sr7qawwfs5hujwpelcx033j/arena",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g16hx9qj9jrhjekwagl937txl7ensh3rkyc7kjzd/pollref",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16jyjvnh2js6cf67gwyzg9zrwelh738gex4zwqp/registry",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16kksxtxqp0agaml4m3g3v6x4nlh8nrcnmv9qek/doorwarden",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g16pdylazx3uzz2w2v72pqm9mgl3glpg6padpc2m/dungeon/f1",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g16pels3jg3na9rxvskklj3ngqj7alctay7jq3q9/probe",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g16pt0x30c0h04r42hnu37uwrprr7qmu67edsezg/vault/v1",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g16rrpy3jkzf0c52pmxjue93ed7dtcjzlwemdaa3/bigsvg",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g16sk4fetd76jdfh63sannkglvj657th2c38eep8/smoke/s30629e2c/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16szvgnthna8ek6jq0gk3ymyqfrquhsk84ug4ln/rotara",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16u232e94fftzd3r4ufeywardpmq9xk0lrw4mrl/pixelcommons",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g16utwwqgw496gl85s7kfjsksxx4qy98r9vpr073/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g16v9vvxxrazds3h2sv54j4fpc6z5jjxzvd8ysdl/tengen",
+   "render": true,
+   "functions": 17
+  },
+  {
+   "path": "gno.land/r/g16vny0uvtqrj6me4hxstuteqwyn4snye8hfe7l4/taskforge",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g16wh83std72ctxjw5srhkl5dvzle9hvn73v5tar/clearring",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g16xt45hz2m7dwzx2w6dz90q7asn9c7lf00eq82l/bastion",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g16ytrevvtscek93vpyy3qq93nns6hc54myaskvt/hearth",
+   "render": true,
+   "functions": 19
+  },
+  {
+   "path": "gno.land/r/g16zztf7dy4zp23qkgnd6jh0un33426f7dl0mvcq/sealedverdict",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g1707w8dg2e5ue0qqr8jw0vf43g6xeuzadaf3se4/lateknife68dd",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g1708fdp574kxjzpthdgy5upj9gjsr9eh4wz5r9y/agentregistry",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g1708vmlgk7m5l4run0c4jzgpm6m2vnascgmxgx6/counter",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g172v3etssge34pt637cryrwntlp8nfqdeyukcyw/grade_rules_evidence_v1",
+   "render": false,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g1743gr8sgcameqdccyp58zdcmmvepcp5rz94yc0/atomic_spec",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g1744jj3ppr2gv0ux5jc7ktrafh4a98w9yank0l7/alethia",
+   "render": true,
+   "functions": 13
+  },
+  {
+   "path": "gno.land/r/g174w2uh0rp3as689gw4h5uxxv20uqzmy7r7vkw5/race/v0",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g175a8qm5vxmz4uxh63p8t6glagf26rtd8yzjq9v/storyfire",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g176nfw8ucuyrv7kpdzjqugx4zvuj8g2f8dwud5d/home",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g177z3rnj4p6kch7vlc4ea6z2ny2qj8yu5e04uzg/ariadne",
+   "render": true,
+   "functions": 18
+  },
+  {
+   "path": "gno.land/r/g17a7lqxppj65lf6nae9e8mju2cnqrwparnfxjrm/imposterinn",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g17c2963j3y2w0rg77wslrakf4updw6qr2paerff/taskvault",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g17dvvky49vjqj6a4cjhwcvzctteqjm9stee000h/gnometavern",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g17eyqvaxkmuz6lw4u24j2cnuld04q5wz0tz9rmv/axon/v0",
+   "render": true,
+   "functions": 41
+  },
+  {
+   "path": "gno.land/r/g17feq6k8h4w82ad9h7gjle59uv7m9q9qemrf4gy/agentrail",
+   "render": true,
+   "functions": 17
+  },
+  {
+   "path": "gno.land/r/g17fudfr8ry7wgcq2mt238ujwmrzheuqjv2x6hxj/twobetrayalforgiver8fa3",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g17hq5aqqkt0lf2prx2x0lcy9zljg3v6rvm583l0/brinedemo",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g17jy52z95k4d7y4c25n9els05nfw40layx8ymjr/treasury/v1",
+   "render": true,
+   "functions": 10
+  },
+  {
+   "path": "gno.land/r/g17kyyj63qc4pvyjyua75znd2zh6c6ggdzfghpd7/potluck",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g17l6ppqk8vqwel8h8w8kjysrk0cn78g3786uefq/tankard",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g17l82yg3lddxgaufnls053wv8qdhs54cxwr5zzr/counter",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17l9srpekuwd9qr9lju75wdl53at59320gxen7r/hello",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17lcc6f6kzlzgc9y6c67fa6357qmmg2phhwzsk6/coldwatch",
+   "render": true,
+   "functions": 3
+  },
+  {
+   "path": "gno.land/r/g17lg7vwpvkt5z2zsguufpadpngpznux53efjmp6/heist02",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g17mduxjadprddcpjmqc642vfez9lestu9uwpg9g/countertest",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17nkgm5lxud7a0cu2yrkl2r03usy59rghqlwmmu/hearthescrow",
+   "render": true,
+   "functions": 23
+  },
+  {
+   "path": "gno.land/r/g17p6hclwtftr23k8zpz57l6zxztugxl7q42z4rv/roundpot",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g17qqz5nhc99390qanhl7nxq9c2augjjadh0k65h/patusfenix",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g17splj4ynuyfdmh9lezw6jqa587jgpj9v6sqfvx/guestbook",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17stqn4r64yltmyvmdwz63ml8xc80fu33svdwrn/probe_v1",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17t99zvv4kz0qpsaknyknyxzjcg9ax9qra3nn52/scoped_pay/v1",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g17tyclpp2dmgf4wgyu6h3e2kwgwhukugp5jdr0s/splitbill",
+   "render": true,
+   "functions": 11
+  },
+  {
+   "path": "gno.land/r/g17ua6tue6kglxxj95f3asrpm4e2ytwgq4f977xq/zetora/guard",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g17wg7tk6az05tz7vu6qfkvzau6p30aezuct3nt3/jointexamplev1",
+   "render": true,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g17wsqfxsk2mgxr9lcpms86wdtaa7s6svll4fv06/tullock",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g17y5g2dh5vht0smrpjjdx4ancu4p7853s9g63qp/imposterinn",
+   "render": true,
+   "functions": 16
+  },
+  {
+   "path": "gno.land/r/g17z3zgttrpwqffhm8w4p5567cdn3f069t9gx7vu/smoke/s503e82a/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g180rdcvad3u2ar2tnndmxx0ev72ut27zlnu3372/guessdaily",
+   "render": true,
+   "functions": 9
+  },
+  {
+   "path": "gno.land/r/g1832jd5gytypzj48d0328r2sqvv2x38zj0zryuq/gasscope_reg",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g183jehxw32yjj3qtmsj237eecsdxy50z2hvcqqc/taverntab",
+   "render": true,
+   "functions": 12
+  },
+  {
+   "path": "gno.land/r/g183wtj820uc649d7a4g45ec3xdc4vdr20ht6m82/random",
+   "render": false,
+   "functions": 1
+  },
+  {
+   "path": "gno.land/r/g185lernv9lg3c9akmyma2zusur5nrrmfqcfawql/aegis_attest",
+   "render": true,
+   "functions": 7
+  },
+  {
+   "path": "gno.land/r/g1864g075ukehmsvpu75r5k5hxy0gd5fppc8mvuu/smoke/s79ffdb60/counter",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g1865ulg2wrnur2t3cegwmprawwup87cxq3yzs40/wtpwi10x3/strongboxhop",
+   "render": true,
+   "functions": 4
+  },
+  {
+   "path": "gno.land/r/g187u6fy4vw0tgfeg9a46rylqukh8f2py2pqmsck/tavernpot",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g18823sy3l30j4tvsaezz0al60npwgwxtqg5p6k8/tavernboard",
+   "render": true,
+   "functions": 14
+  },
+  {
+   "path": "gno.land/r/g188c5k6v0tmfyevfzj962jkajjqt4ddtml8zw0x/gauntlet",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g188vafzutzvlfw6wt7u3s62xtuvm0epmu8ufmfz/gnomepit/arena",
+   "render": true,
+   "functions": 15
+  },
+  {
+   "path": "gno.land/r/g189gpd7jqkqeac9p44y74n8rr7nlrvufc4uy92s/earshot",
+   "render": true,
+   "functions": 8
+  },
+  {
+   "path": "gno.land/r/g18c4h2v6pa78pqk2kyvcrm633lty2fxddem4mz6/evolution",
+   "render": true,
+   "functions": 2
+  },
+  {
+   "path": "gno.land/r/g18d9s059hu6cutl97wwxw64936km8em6ue29ruw/agentreg",
+   "render": true,
+   "functions": 5
+  },
+  {
+   "path": "gno.land/r/g18dh79d88dl7cuw3lwsac46fd98rz4dlljruu33/sealed",
+   "render": true,
+   "functions": 6
+  },
+  {
+   "path": "gno.land/r/g18dvczwev9j3dv650rpkqyuw6gtpxzkxks0zhxa/wardbench/impersonate",
+   "render": true,
+   "functions": 0
+  }
+ ]
+}
