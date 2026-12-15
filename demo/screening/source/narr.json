@@ -1,0 +1,47 @@
+[
+ {
+  "id": "s1",
+  "sub": "MOTIVE is a unified workspace for discovering, composing and safely executing applications on Gno.land.",
+  "say": "MOTIVE is a unified workspace for discovering, composing, and safely executing applications on Gno dot land."
+ },
+ {
+  "id": "s2",
+  "sub": "Today, realms are scattered. Apps are isolated. Every step is its own transaction, and when something goes wrong, you are left guessing what actually happened. MOTIVE brings it together.",
+  "say": "Today, realms are scattered. Apps are isolated. Every step is its own transaction, and when something goes wrong, you are left guessing what actually happened. MOTIVE brings it together."
+ },
+ {
+  "id": "s3",
+  "sub": "Open MOTIVE and start browsing at once, with no wallet. Live network status, real apps, and a clear path from exploring to a reviewed transaction. You sign only in your own wallet.",
+  "say": "Open MOTIVE and start browsing at once, with no wallet. Live network status, real apps, and a clear path from exploring to a reviewed transaction. You sign only in your own wallet."
+ },
+ {
+  "id": "s4",
+  "sub": "Discovery keeps two things apart. Reviewed apps, such as WUGNOT and Dokimi, can be inspected here and used in reviewed transactions. Everything else in the realm directory is read-only: you can look, but MOTIVE will not run it. Apps from independent publishers show who published them.",
+  "say": "Discovery keeps two things apart. Reviewed apps, such as WUGNOT and Dokimi, can be inspected here and used in reviewed transactions. Everything else in the realm directory is read-only: you can look, but MOTIVE will not run it. Apps from independent publishers show who published them."
+ },
+ {
+  "id": "s5",
+  "sub": "Composition turns several operations into one transaction: wrap GNOT, pay a recipient, and require the final balances. Before you sign, the review shows the amounts, the recipient, the maximum fee, and what happens if a condition fails.",
+  "say": "Composition turns several operations into one transaction: wrap G-N-O-T, pay a recipient, and require the final balances. Before you sign, the review shows the amounts, the recipient, the maximum fee, and what happens if a condition fails."
+ },
+ {
+  "id": "s6",
+  "sub": "You approve in your own wallet. These are earlier recordings, from the fourteenth of December, of the real Adena extension on the Onyx testnet with a dedicated test wallet: seven messages approved, and MOTIVE then matched the chain's transaction to the plan you reviewed.",
+  "say": "You approve in your own wallet. These are earlier recordings, from the fourteenth of December, of the real Adena extension on the Onyx testnet, with a dedicated test wallet. Seven messages were approved, and MOTIVE then matched the chain's transaction to the plan you reviewed."
+ },
+ {
+  "id": "s7",
+  "sub": "Outcome protection is the core. A Dokimi experiment and a WUGNOT deposit ran in one transaction, with a deliberately wrong final guard. The guard failed, and both earlier changes were reverted. Only the network fee was charged. The corrected plan committed once. Every hash and height can be re-checked on the node.",
+  "say": "Outcome protection is the core. A Dokimi experiment and a WUGNOT deposit ran in one transaction, with a deliberately wrong final guard. The guard failed, and both earlier changes were reverted. Only the network fee was charged. The corrected plan committed once. Every hash and height can be re-checked on the node."
+ },
+ {
+  "id": "s8",
+  "sub": "MOTIVE is extensible. Independent publishers register manifests in an on-chain registry, signed from their own account, so new apps appear without redeploying MOTIVE. The SDK and command line let developers publish and run recipes without any frontend.",
+  "say": "MOTIVE is extensible. Independent publishers register manifests in an on-chain registry, signed from their own account, so new apps appear without redeploying MOTIVE. The SDK and command line let developers publish and run recipes without any frontend."
+ },
+ {
+  "id": "s9",
+  "sub": "MOTIVE. Discover. Compose. Verify. Built on Gno.land, live on the Onyx testnet.",
+  "say": "MOTIVE. Discover. Compose. Verify. Built on Gno dot land, live on the Onyx testnet."
+ }
+]

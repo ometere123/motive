@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#12141c"><canvas id=c width=1920 height=1080></canvas><script src=imgs.js></script><script>
+const c=document.getElementById('c'),g=c.getContext('2d');const W=1920,H=1080;
+const INK='#12141C',OFF='#F6F4EF',OR='#FF6A3D',MUT='#9aa0b4',LINE='#2a2f40',PAPER='#1b1f2b';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-u,3),eio=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,ob=u=>{const s=1.70158;u-=1;return 1+(s+1)*u*u*u+s*u*u};
+const SANS='Inter, "Helvetica Neue", Arial, sans-serif',MONO='"DejaVu Sans Mono", monospace';
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function bg(t,dim=1){g.fillStyle=INK;g.fillRect(0,0,W,H);
+ const gr=g.createRadialGradient(W*.5+Math.sin(t*.3)*60,H*.42,80,W/2,H/2,W*.75);gr.addColorStop(0,'rgba(60,64,90,.35)');gr.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(246,244,239,.035)';g.lineWidth=1;const o=(t*6)%60;for(let x=-o;x<W;x+=60){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=60){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}}
+function txt(s,x,y,size,col=OFF,w=600,a=1,al='left',font=SANS,ls=0){g.save();g.globalAlpha=a;g.fillStyle=col;g.font=`${w} ${size}px ${font}`;g.textAlign=al;g.textBaseline='alphabetic';if(ls)g.letterSpacing=ls+'px';g.fillText(s,x,y);g.restore()}
+function card(x,y,w,h,{fill=PAPER,stroke=LINE,a=1,sh=1,r=22,lw=2}={}){g.save();g.globalAlpha=a;g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=40*sh;g.shadowOffsetY=18*sh;g.fillStyle=fill;rr(x,y,w,h,r);g.fill();g.shadowColor='transparent';g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();g.restore()}
+function logo(cx,cy,s,p=1,dotp=1,a=1){g.save();g.globalAlpha=a;g.translate(cx,cy);g.scale(s/100,s/100);g.translate(-50,-50);
+ const rect=pr(p,0,.25);if(rect>0){g.fillStyle=INK;g.strokeStyle='rgba(246,244,239,.0)';}
+ g.lineWidth=8;g.strokeStyle=OFF;g.lineCap='butt';
+ const dr=(d,u)=>{g.save();g.setLineDash([140,140]);g.lineDashOffset=140*(1-u);g.stroke(new Path2D(d));g.restore()};
+ const u=eo(pr(p,0,1));if(u>0){dr('M36 26H24v48h12',u);dr('M64 26h12v48H64',u)}
+ const d=dotp<=0?0:ob(cl(dotp));g.fillStyle=OR;g.beginPath();g.arc(50,50,9*d,0,7);g.fill();g.restore()}
+function chip(s,x,y,col=OR,size=26,a=1,tcol=INK){g.save();g.font=`700 ${size}px ${MONO}`;const w=g.measureText(s).width+36;g.restore();g.save();g.globalAlpha=a;g.fillStyle=col;rr(x,y-size-6,w,size+22,10);g.fill();g.restore();txt(s,x+18,y+2,size,tcol,700,a,'left',MONO);return w}
+function fade(t,T,fi=.5,fo=.5){return Math.min(pr(t,0,fi),1-pr(t,T-fo,T))}
+function cap(s,t,a0,sub){const u=eo(pr(t,a0,a0+.7));txt(s,110,170+(1-u)*24,64,OFF,800,u);if(sub)txt(sub,110,232,30,MUT,500,u)}
+const S={};
+S.s1=(t)=>{const T=10;bg(t);const f=fade(t,T,.4,.6);
+ const dotp=pr(t,.2,1.1),p=pr(t,1.1,2.6);const mv=eio(pr(t,2.8,3.8));
+ const cx=lerp(W/2,W/2-300,mv),cy=lerp(H/2,H/2-90,mv),sz=lerp(260,150,mv);
+ g.save();g.globalAlpha=f;
+ // soft glow
+ const gl=g.createRadialGradient(cx,cy,10,cx,cy,380);gl.addColorStop(0,'rgba(255,106,61,'+(.28*(1-mv*.5))+')');gl.addColorStop(1,'rgba(255,106,61,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+ g.restore();
+ const pulse=t<1.1?1+Math.sin(t*9)*.08:1;
+ logo(cx,cy,sz*pulse,p,dotp,f);
+ const wu=eo(pr(t,3.1,4.2));
+ txt('MOTIVE',cx+sz*.75,cy+34,128,OFF,800,wu*f,'left',SANS,18+(1-wu)*30);
+ const lines=['A unified workspace for','discovering, composing and safely','executing applications on Gno.land.'];
+ lines.forEach((l,i)=>{const u=eo(pr(t,4.4+i*.45,5.2+i*.45));txt(l,cx+sz*.75+4,cy+110+i*52+(1-u)*20,40,MUT,500,u*f)});
+ const cu=eo(pr(t,7.2,8));chip('ONYX TESTNET RELEASE',W/2-250,H-170,OR,26,cu*f);
+};
+// fragments
+const frag=[['gno.land/r/demo/counter',-760,-130],['gno.land/r/gnoland/wugnot',520,-200],['gno.land/r/x/boards',-620,230],['gno.land/r/team/vault',640,260],['gno.land/r/lab/dokimi',140,-250],['gno.land/r/pay/split',90,380],['gno.land/r/dao/vote',-780,-20],['gno.land/r/shop/cart',760,-120]];
+S.s2=(t)=>{const T=16;bg(t);const f=fade(t,T,.4,.5);g.save();g.globalAlpha=f;
+ const conv=eio(pr(t,11.2,13.6));
+ frag.forEach((fr,i)=>{const ph=i*1.3;const dx=Math.sin(t*.6+ph)*26,dy=Math.cos(t*.5+ph)*20;const ap=eo(pr(t,.2+i*.18,1+i*.18));
+  const x=lerp(W/2+fr[1]+dx,W/2-180,conv),y=lerp(H/2+fr[2]+dy,H/2-30,conv);const sc=lerp(1,.25,conv),al=(1-pr(t,12.6,13.6))*ap;
+  g.save();g.translate(x,y);g.rotate(Math.sin(ph)*.08*(1-conv));g.scale(sc,sc);card(-190,-40,380,80,{a:al,sh:.6+i%3*.3});txt(fr[0],-165,9,23,OFF,500,al,'left',MONO);g.restore()});
+ // isolation walls (phase 2)
+ const p2=pr(t,5,6)*(1-pr(t,9,9.6));if(p2>0){for(let i=0;i<7;i++){const x=200+i*250;g.save();g.globalAlpha=p2*.5;g.strokeStyle=OR;g.setLineDash([10,12]);g.lineWidth=3;g.beginPath();g.moveTo(x,260);g.lineTo(x,820);g.stroke();g.restore()}
+  ['tx 1','tx 2','tx 3','tx 4'].forEach((s,i)=>{const u=eo(pr(t,5.3+i*.35,6+i*.35))*(1-pr(t,9,9.6));chip(s,330+i*420,900,OR,28,u)})}
+ // question marks
+ const q=eo(pr(t,9.4,10.2))*(1-pr(t,11.2,11.8));if(q>0){txt('?',W/2,H/2+170,420,OR,800,q*.9,'center');}
+ // captions
+ const caps=[[.6,4.6,'Realms are scattered.','Useful apps, spread across the network.'],[4.8,8.9,'Every app is isolated.','Each step is a separate transaction.'],[9.2,11.5,'Did it work?','Which part actually applied?']];
+ caps.forEach(([a,b,s,sub])=>{const u=Math.min(pr(t,a,a+.6),1-pr(t,b-.5,b));if(u>0){txt(s,110,170+(1-u)*20,68,OFF,800,u);txt(sub,110,232,32,MUT,500,u)}});
+ const m=eo(pr(t,12.6,13.6));if(m>0){logo(W/2-180,H/2-30,220*lerp(.6,1,m),1,1,m);txt('MOTIVE brings it together.',W/2,H-210,60,OFF,800,eo(pr(t,13.2,14.2)),'center')}
+ g.restore()};
+S.s5=(t)=>{const T=9;bg(t);const f=fade(t,T,.4,.4);g.save();g.globalAlpha=f;
+ txt('One transaction, many operations',110,170,64,OFF,800,eo(pr(t,.2,1)));txt('You assemble. You review. You sign once.',110,232,32,MUT,500,eo(pr(t,.5,1.2)));
+ const ops=[['1','Wrap GNOT','Turn GNOT into WUGNOT',OR],['2','Send GNOT','Pay the recipient',OR],['3','Guard','Require the final balances','#7de2b0']];
+ const merge=eio(pr(t,3.4,5.2));
+ const fx=W/2-330,fy=330,fw=660;
+ ops.forEach((o,i)=>{const ap=ob(pr(t,1+i*.5,1.9+i*.5));const sx=[260,1060,1500][i]*0+[ -80,W/2-330,W-640][i];const sy=[560,300,560][i];
+  const x=lerp(lerp([180,W/2-330,1080][i],sx,0),fx,merge),y=lerp([560,330,560][i],fy+i*150,merge);
+  const a=cl(ap);g.save();g.translate(x+330,y+55);g.scale(.8+.2*a,.8+.2*a);g.translate(-330,-55);card(0,0,fw,110,{a,stroke:o[3]==OR?LINE:'#7de2b0',lw:o[3]==OR?2:3});
+  g.fillStyle=o[3];rr(24,28,54,54,14);g.fill();txt(o[0],51,68,32,INK,800,1,'center');txt(o[1],100,52,34,OFF,700);txt(o[2],100,88,25,MUT,500);g.restore()});
+ if(merge>0){g.save();g.globalAlpha=merge;g.strokeStyle=OR;g.lineWidth=4;g.setLineDash([]);const bx=fx-34,by=fy-34,bw=fw+68,bh=3*150+14;g.beginPath();g.moveTo(bx+40,by);g.lineTo(bx,by);g.lineTo(bx,by+bh);g.lineTo(bx+40,by+bh);g.moveTo(bx+bw-40,by);g.lineTo(bx+bw,by);g.lineTo(bx+bw,by+bh);g.lineTo(bx+bw-40,by+bh);g.stroke();g.restore();
+  chip('ONE TRANSACTION · ALL OR NOTHING',fx-34,by-18,OR,22,merge)}
+ const r=eo(pr(t,5.6,6.6));if(r>0){const items=['What you do','What you spend','What you receive','Maximum fee','If a condition fails'];items.forEach((s,i)=>{const u=eo(pr(t,5.6+i*.25,6.4+i*.25));g.save();g.globalAlpha=u;g.fillStyle='#7de2b0';g.beginPath();g.arc(1380,420+i*70,10,0,7);g.fill();g.restore();txt(s,1410+(1-u)*20,430+i*70,34,OFF,600,u)});txt('REVIEW BEFORE SIGNING',1380,356,24,OR,700,r,'left',MONO,3)}
+ g.restore()};
+S.s7=(R)=>{const T=14;const pts=[[0,0],[4.5,2.6],[8,3.2],[14,10]];let t=0;for(let i=1;i<pts.length;i++){if(R<=pts[i][0]){const a=pts[i-1],b=pts[i];t=a[1]+(b[1]-a[1])*(R-a[0])/(b[0]-a[0]);break}}if(R>14)t=10;bg(R);const f=fade(R,T,.4,.4);g.save();g.globalAlpha=f;
+ txt('Atomic: the guard decides',110,170,64,OFF,800,eo(pr(t,.2,1)));txt('Illustration of a real Onyx transaction · verify it yourself on the Proof page',110,232,30,MUT,500,eo(pr(t,.4,1.1)));
+ const rev=eio(pr(t,4.3,5.5));
+ const steps=[['1','Register experiment (Dokimi)'],['2','Deposit GNOT → WUGNOT'],['3','Guard: final balance must equal…']];
+ steps.forEach((s,i)=>{const ap=eo(pr(t,.8+i*.5,1.5+i*.5));const y=330+i*150-(1-ap)*18;
+  const isG=i==2;const fail=isG&&pr(t,3.4,3.7)>0;const col=fail?'#ff5a4d':(i<2&&rev>0?'#6b7087':'#7de2b0');
+  card(110,y,860,112,{a:ap,stroke:fail?'#ff5a4d':LINE,lw:fail?4:2});g.save();g.globalAlpha=ap;g.fillStyle=col;rr(134,y+28,56,56,14);g.fill();g.restore();txt(s[0],162,y+68,32,INK,800,ap,'center');
+  txt(s[1],216,y+50,34,rev>0&&i<2?'#8a8fa4':OFF,700,ap);
+  const st=isG?(pr(t,3.4,3.7)>0?'✗ FAILS — final balance is not as required':'checking…'):(rev>.5?'↩ reverted':'✓ applied');
+  txt(st,216,y+88,25,fail?'#ff7a6e':(rev>.5&&!isG?'#ff9a7a':'#7de2b0'),600,ap*(isG?(pr(t,3,3.2)):1));
+  if(rev>.02&&i<2){g.save();g.globalAlpha=rev;g.strokeStyle='#ff9a7a';g.lineWidth=4;g.beginPath();g.moveTo(216,y+38);g.lineTo(216+lerp(0,520,rev),y+38);g.stroke();g.restore()}});
+ // state meter
+ const ap2=eo(pr(t,2.2,3));const v=rev<.5?(pr(t,1.9,2.2)>0?1:0):0;txt('APPLICATION STATE',1090,350,22,OR,700,ap2,'left',MONO,3);
+ card(1090,372,720,130,{a:ap2});txt('Experiments registered',1120,425,28,MUT,500,ap2);txt(String(t<2.4?0:(rev<.5?1:0)),1700,470,84,OFF,800,ap2,'right');
+ card(1090,520,720,130,{a:ap2});txt('WUGNOT deposited',1120,573,28,MUT,500,ap2);txt(t<2.6?'0':(rev<.5?'1':'0'),1700,618,84,OFF,800,ap2,'right');
+ const fe=eo(pr(t,5.7,6.5));card(1090,690,720,150,{a:fe,stroke:OR,lw:3});txt('Network fee',1120,745,28,OR,700,fe);txt('Still charged. This is not part of what was reverted.',1120,790,26,OFF,500,fe);txt('Fees and storage are paid even when the guard fails.',1120,824,22,MUT,500,fe);
+ const co=eo(pr(t,7,8));if(co>0){card(110,820,860,150,{a:co,stroke:'#7de2b0',lw:3});chip('CORRECTED PLAN · COMMITTED ONCE',138,880,'#7de2b0',22,co);txt('block 1863176 · one experiment, one deposit',138,930,28,OFF,600,co);txt('failing attempt: block 1863170 (reverted)',138,962,24,MUT,500,co,'left',MONO)}
+ g.restore()};
+S.s9=(t)=>{const T=12;bg(t);const f=fade(t,T,.5,.8);
+ const gl=g.createRadialGradient(W/2,380,10,W/2,380,520);gl.addColorStop(0,'rgba(255,106,61,'+(.2*f)+')');gl.addColorStop(1,'rgba(255,106,61,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+ logo(W/2,300,190,pr(t,0,1.2),pr(t,.8,1.6),f);
+ txt('MOTIVE',W/2,520,120,OFF,800,eo(pr(t,1,2))*f,'center',SANS,22);
+ ['Discover.','Compose.','Verify.'].forEach((w,i)=>{const u=eo(pr(t,2.4+i*.7,3.1+i*.7));txt(w,W/2+(i-1)*400,650+(1-u)*24,72,i==1?OR:OFF,800,u*f,'center')});
+ const b=eo(pr(t,5,6));txt('Built on Gno.land',W/2,740,40,MUT,600,b*f,'center');
+ const u=eo(pr(t,6,7));txt('motive-hackathon.vercel.app',W/2,830,44,OFF,700,u*f,'center',MONO);txt('github.com/ometere123/motive',W/2,890,34,MUT,600,u*f,'center',MONO);
+ const c2=eo(pr(t,7.5,8.3));chip('ONYX TESTNET RELEASE · NOT MAINNET',W/2-340,950,OR,24,c2*f)};
+const IA=new Image(),IB=new Image();window.imgReady=Promise.all([new Promise(r=>{IA.onload=r;IA.src=window.IMG_A}),new Promise(r=>{IB.onload=r;IB.src=window.IMG_B})]);
+S.s6=(t)=>{const T=20;bg(t);const f=fade(t,T,.4,.5);g.save();g.globalAlpha=f;
+ txt('Wallet authorization',110,160,64,OFF,800,eo(pr(t,.2,1)));
+ chip('EARLIER RECORDED EVIDENCE · 14 DEC 2026 · REAL ADENA 1.24 · ONYX TESTNET · DEDICATED TEST WALLET',110,222,OR,19,eo(pr(t,.5,1.3)));
+ const a=eo(pr(t,1,2));const sw=pr(t,9.6,10.8);
+ // left image
+ const ax=110+(1-a)*-60,ay=300;g.save();g.globalAlpha=a*(1-sw);card(ax,ay,840,540,{a:1-sw,r:18});g.save();g.beginPath();g.roundRect(ax+4,ay+4,832,532,14);g.clip();g.drawImage(IA,ax+4,ay+4,832,532);g.restore();g.restore();
+ txt("Adena's own approval screen (earlier recording)",ax,ay+590,26,MUT,500,a*(1-sw));
+ const items=['Connected to the expected account','Network checked: onyx-1','7 messages shown in Adena\u2019s approval','Cancel: rejection reported, nothing broadcast','Approval returned a transaction hash','Node: committed in block 1865115','Signed messages = the plan you reviewed'];
+ const o1=1-sw;items.forEach((s,i)=>{const u=eo(pr(t,2.4+i*.8,3.1+i*.8));g.save();g.globalAlpha=u*o1;g.fillStyle='#7de2b0';g.beginPath();g.arc(1050,392+i*76,13,0,7);g.fill();g.restore();txt('\u2713',1050,401+i*76,18,INK,900,u*o1,'center');txt(s,1085+(1-u)*24,402+i*76,34,OFF,600,u*o1)});
+ // reconcile crop
+ const b=eo(pr(t,10,11.2));if(b>0){const bw=985*.9,bh=870*.9,bx=1790-bw+(1-b)*80,by=280;card(bx,by,bw,bh,{a:b,r:18});g.save();g.globalAlpha=b;g.beginPath();g.roundRect(bx+4,by+4,bw-8,bh-8,14);g.clip();g.drawImage(IB,bx+4,by+4,bw-8,bh-8);g.restore();
+  txt('MOTIVE reconciles the hash',110,380,46,OFF,800,b);txt('It finds the block, decodes the signed',110,450,34,MUT,500,eo(pr(t,11.4,12.2)));txt('messages from the chain and compares them',110,494,34,MUT,500,eo(pr(t,11.4,12.2)));txt('with the plan you reviewed.',110,538,34,MUT,500,eo(pr(t,11.4,12.2)));
+  const h=eo(pr(t,13,14));txt('TRANSACTION HASH',110,640,22,OR,700,h,'left',MONO,3);txt('e75dd387052be479',110,690,34,OFF,600,h,'left',MONO);txt('7360f29cc20057cd',110,734,34,OFF,600,h,'left',MONO);txt('0befe145e5faecc3',110,778,34,OFF,600,h,'left',MONO);txt('e81c2e6d9e516af8',110,822,34,OFF,600,h,'left',MONO);
+  const k=eo(pr(t,15,16));txt('Block 1865115 · Onyx testnet (onyx-1)',110,900,30,'#7de2b0',700,k);txt('Not a live wallet session in this video.',110,948,26,MUT,500,k)}
+ g.restore()};
+S.thumb=(t)=>{bg(2);const gl=g.createRadialGradient(560,540,10,560,540,700);gl.addColorStop(0,'rgba(255,106,61,.22)');gl.addColorStop(1,'rgba(255,106,61,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+ logo(420,420,360,1,1,1);txt('MOTIVE',700,470,230,OFF,800,1,'left',SANS,10);
+ {g.font=`800 78px ${SANS}`;let x=700;[['Discover.',OFF],['Compose.',OR],['Verify.',OFF]].forEach(([w,c])=>{txt(w,x,620,78,c,800);x+=g.measureText(w).width+40})}
+ txt('One reviewed, protected transaction across Gno.land apps',110,820,52,MUT,600);
+ chip('ONYX TESTNET · LIVE DEMO',110,960,OR,34);txt('motive-hackathon.vercel.app',700,958,38,OFF,700,1,'left',MONO)};
+window.render=(s,t)=>{S[s](t);return true};
+</script>

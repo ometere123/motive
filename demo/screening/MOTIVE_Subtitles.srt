@@ -1,0 +1,206 @@
+1
+00:00:00,800 --> 00:00:05,728
+MOTIVE is a unified workspace for
+discovering, composing and safely executing
+
+2
+00:00:05,778 --> 00:00:07,344
+applications on
+Gno.land.
+
+3
+00:00:10,800 --> 00:00:12,184
+Today, realms are
+scattered.
+
+4
+00:00:12,234 --> 00:00:13,106
+Apps are
+isolated.
+
+5
+00:00:13,156 --> 00:00:17,101
+Every step is its own transaction, and when
+something goes wrong, you are left
+
+6
+00:00:17,151 --> 00:00:18,740
+guessing what actually
+happened.
+
+7
+00:00:18,790 --> 00:00:20,072
+MOTIVE brings it
+together.
+
+8
+00:00:26,800 --> 00:00:29,848
+Open MOTIVE and start browsing at
+once, with no wallet.
+
+9
+00:00:29,898 --> 00:00:34,187
+Live network status, real apps, and a clear
+path from exploring to a reviewed
+
+10
+00:00:34,237 --> 00:00:34,863
+transaction.
+
+11
+00:00:34,913 --> 00:00:36,722
+You sign only in your
+own wallet.
+
+12
+00:00:43,555 --> 00:00:45,328
+Discovery keeps two
+things apart.
+
+13
+00:00:45,378 --> 00:00:49,470
+Reviewed apps, such as WUGNOT and Dokimi,
+can be inspected here and used in
+
+14
+00:00:49,520 --> 00:00:50,685
+reviewed
+transactions.
+
+15
+00:00:50,735 --> 00:00:55,214
+Everything else in the realm directory is
+read-only: you can look, but MOTIVE will
+
+16
+00:00:55,264 --> 00:00:55,821
+not run it.
+
+17
+00:00:55,871 --> 00:00:58,970
+Apps from independent publishers
+show who published them.
+
+18
+00:01:03,435 --> 00:01:08,090
+Composition turns several operations into
+one transaction: wrap GNOT, pay a
+
+19
+00:01:08,140 --> 00:01:10,725
+recipient, and require the
+final balances.
+
+20
+00:01:10,775 --> 00:01:15,869
+Before you sign, the review shows the amounts,
+the recipient, the maximum fee, and
+
+21
+00:01:15,919 --> 00:01:18,002
+what happens if a
+condition fails.
+
+22
+00:01:33,377 --> 00:01:35,039
+You approve in your
+own wallet.
+
+23
+00:01:35,089 --> 00:01:39,457
+These are earlier recordings, from the
+fourteenth of December, of the real Adena
+
+24
+00:01:39,507 --> 00:01:43,543
+extension on the Onyx testnet with a
+dedicated test wallet: seven messages
+
+25
+00:01:43,593 --> 00:01:47,574
+approved, and MOTIVE then matched the
+chain's transaction to the plan you
+
+26
+00:01:47,624 --> 00:01:48,071
+reviewed.
+
+27
+00:01:52,977 --> 00:01:54,640
+Outcome protection is
+the core.
+
+28
+00:01:54,690 --> 00:01:58,564
+A Dokimi experiment and a WUGNOT deposit
+ran in one transaction, with a
+
+29
+00:01:58,614 --> 00:02:00,278
+deliberately wrong
+final guard.
+
+30
+00:02:00,328 --> 00:02:03,428
+The guard failed, and both earlier
+changes were reverted.
+
+31
+00:02:03,478 --> 00:02:05,252
+Only the network fee
+was charged.
+
+32
+00:02:05,302 --> 00:02:07,131
+The corrected plan
+committed once.
+
+33
+00:02:07,181 --> 00:02:10,005
+Every hash and height can be
+re-checked on the node.
+
+34
+00:02:20,977 --> 00:02:22,155
+MOTIVE is
+extensible.
+
+35
+00:02:22,205 --> 00:02:26,715
+Independent publishers register manifests in
+an on-chain registry, signed from
+
+36
+00:02:26,765 --> 00:02:30,516
+their own account, so new apps appear
+without redeploying MOTIVE.
+
+37
+00:02:30,566 --> 00:02:34,901
+The SDK and command line let developers
+publish and run recipes without any
+
+38
+00:02:34,951 --> 00:02:35,428
+frontend.
+
+39
+00:02:41,420 --> 00:02:41,852
+MOTIVE.
+
+40
+00:02:41,902 --> 00:02:42,472
+Discover.
+
+41
+00:02:42,522 --> 00:02:43,023
+Compose.
+
+42
+00:02:43,073 --> 00:02:43,506
+Verify.
+
+43
+00:02:43,556 --> 00:02:46,537
+Built on Gno.land, live on
+the Onyx testnet.
