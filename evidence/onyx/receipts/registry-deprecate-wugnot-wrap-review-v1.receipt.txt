@@ -1,0 +1,6 @@
+Deprecate(app, wugnot-wrap-review, 1) signed by the demo publisher g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr via scripts/onyx-send-unsigned.mjs
+OK!
+GAS USED:   2421518
+HEIGHT:     1865823
+TX HASH:    aYY7YulRxkDKCb7N6Q1IY/XMUV035v7vAEQrwFzSr3Q=
+(fee paid by the demo publisher account, not the release wallet)
