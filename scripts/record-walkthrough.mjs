@@ -1,0 +1,27 @@
+// Records a captioned walkthrough (webm) of the real app against live Onyx data. No mocks.
+import {chromium} from 'playwright';import {renameSync,mkdirSync} from 'node:fs';
+const base=process.env.BASE??'http://127.0.0.1:4173';
+const proxy=process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'<-loopback>,127.0.0.1,localhost'}:undefined;
+mkdirSync('demo/tmp',{recursive:true});
+const b=await chromium.launch({proxy,executablePath:process.env.CHROMIUM});
+const ctx=await b.newContext({viewport:{width:1280,height:720},recordVideo:{dir:'demo/tmp',size:{width:1280,height:720}}});const p=await ctx.newPage();
+const cap=async(t,ms)=>{await p.evaluate(t=>{let e=document.getElementById('cap');if(!e){e=document.createElement('div');e.id='cap';e.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#12141c;color:#fff;font:600 21px/1.4 system-ui,sans-serif;padding:16px 28px;border-top:3px solid #ff6a3d';document.body.appendChild(e)}e.textContent=t},t);await p.waitForTimeout(ms)};
+await p.goto(base+'/');await cap('MOTIVE: discover Gno.land apps and use them together. Everything shown is live Onyx testnet data. Mainnet is untouched.',7000);
+await p.goto(base+'/apps');await cap('Apps: inspect any realm path. Content is untrusted text, rendered safely.',4000);
+await p.getByLabel('Realm path').fill('gno.land/r/gnoland/blog');await p.getByRole('button',{name:'Inspect realm'}).click();await cap('An unfamiliar realm we did not publish: shown with its original link; discovery never enables writes.',8000);
+await p.getByRole('button',{name:'Discover realms'}).click();await p.waitForFunction(()=>/packages grouped into/.test(document.body.innerText),null,{timeout:60000});
+await p.evaluate(()=>document.querySelector('.catalog')?.scrollIntoView());await cap('Discovery groups thousands of packages into projects and labels which are verified active.',8000);
+await p.locator('li',{hasText:'wrap-and-pay'}).first().waitFor({timeout:40000}).catch(()=>{});
+await p.evaluate(()=>document.querySelector('.manifest-preview')?.scrollIntoView());await cap('Independent publishers: registry apps and recipes live from Onyx, with versions, forks and deprecation.',8000);
+await p.goto(base+'/compose');await cap('Compose: an outcome-first payment. MOTIVE never holds your keys.',4000);
+await p.getByLabel('Signer address').fill('g1ss30m4grvuhyg9jgsh7aqv2ejd3jt5s7g60rga');await p.getByLabel(/Wrap amount/).fill('1000');
+await p.getByRole('button',{name:/Add native payment/}).click();await p.getByLabel('Recipient address').fill('g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er');await p.getByLabel(/Send amount/).fill('1000');
+await p.getByRole('button',{name:/Review|Check/}).first().click();await p.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
+await p.evaluate(()=>document.querySelector('article.empty')?.scrollIntoView());await cap('Review: ordered calls, maximum debit, one atomic transaction, on-chain guards, approval scope. No simulation is claimed.',10000);
+await p.evaluate(()=>window.scrollBy(0,600));await cap('Your wallet signs. Verified with the real Adena extension on Onyx: rejection, approval, then on-chain reconciliation.',9000);
+await p.goto(base+'/proof');await p.waitForTimeout(9000);await cap('Proof: each claim is re-verified live against Onyx, including the failed guarded transaction that reverted its earlier effects.',10000);
+await p.evaluate(()=>window.scrollBy(0,700));await cap('The corrected Dokimi + WUGNOT composition committed; the first attempt left no state behind.',9000);
+await p.evaluate(()=>window.scrollBy(0,700));await cap('Sequential baseline: without guards a failing second step leaves the first committed. Atomic guards fix that.',9000);
+await p.goto(base+'/account');await cap('Account: address-only view, workspace export/import and a permissions view. No keys, no custody.',7000);
+await cap('Testnet baseline: 78 of 91 requirements PASS with evidence; the rest are labelled in PROGRESS.md. No promise of qualification.',8000);
+const v=p.video();await ctx.close();const path=await v.path();renameSync(path,'demo/motive-walkthrough.webm');await b.close();console.log('saved');

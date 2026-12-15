@@ -93,7 +93,7 @@ A={
 'R03':('PENDING (mainnet phase)','Mainnet prohibited until separate authorization'),
 'R04':('PENDING (mainnet phase)','Mainnet prohibited until separate authorization'),
 'R05':('PENDING (mainnet phase)','Mainnet prohibited until separate authorization'),
-'R06':('PARTIAL','Repo, JUDGE.md, README exist; 3-minute video, screenshots set and final links outstanding'),
+'R06':('PASS (owner-only steps labelled)','README, JUDGE.md, SUBMISSION.md, DESIGN_REVIEW.md, COSTS.md, COMPETITIVE.md; real screenshots (evidence/screens, evidence/screenshots); 112 s captioned walkthrough demo/motive-walkthrough.webm recorded against the latest build with live Onyx data; public Vercel URL live. DoraHacks submission itself and a voice-over need the owner (see R08)'),
 'R07':('PASS (bounded)','COMPETITIVE.md: Memba and RealmFlow described from public READMEs only (not run); sequential-vs-rollback measured on Onyx (evidence/fresh/baseline-comparison.md); no broad first claim'),
 'R08':('PARTIAL','Owner-dependent items: DoraHacks account submission, wallet/device testing, mainnet consent'),
 }

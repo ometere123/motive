@@ -16,3 +16,8 @@ Deployer: `g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er`. Evidence class for everyth
 Spend: see `deployment/canonical.json` budgetUgnot and `evidence/onyx/ledger.json` (reconciled to the chain). Not done / not claimed: GnoSwap swaps (no verified liquidity route), mainnet, DoraHacks submission, production Vercel URL (deploys held until 2026-12-15 00:00 UTC).
 
 Packages: `@motive-gno/schema|sdk|cli|create-app@0.2.0` on npm (clean-install evidence: `evidence/fresh/npm-registry-clean-install-0.2.0.log`). Independent check: `npm i @motive-gno/cli@0.2.0 && npx motive registry --file deployment/canonical.json` lists the independently published app. In the app, open **Proof** to re-verify all 11 Onyx transactions against the node.
+
+## Demo and screenshots
+- Captioned walkthrough (112 s, live Onyx data, latest build): `demo/motive-walkthrough.webm` (regenerate: `node scripts/record-walkthrough.mjs`).
+- Screens at 1440 and 390 px: `evidence/screens/`; home in both themes at 390/820/1440: `evidence/screenshots/`.
+- Design rationale: `DESIGN_REVIEW.md`. The Vercel deployment at the URL above was built from commit `6def129` (previous visual design); the redesigned UI is on `main` and ships on the next Vercel deploy.
