@@ -1,5 +1,5 @@
 import {useRef,useState} from 'react';
-import {observeTransaction,findTransactionHeight,dokimiCount,decodeTransaction,verifyDecodedAgainstIntent,type DecodedTx,type Network} from '@motive-gno/sdk';
+import {loadAttempts,observeTransaction,findTransactionHeight,dokimiCount,decodeTransaction,verifyDecodedAgainstIntent,type DecodedTx,type Network} from '@motive-gno/sdk';
 import evidence from './evidence/onyx.json';
 import {activeDeployment} from './deployment';
 type Item=(typeof evidence)['items'][number];
@@ -56,6 +56,7 @@ function Reconcile(){
    let plan:{msg:unknown;fee:unknown;memo:unknown}|undefined,signer='',source='';
    const hex=[...atob(r.hashBase64)].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('');
    try{const subs=JSON.parse(localStorage.getItem('motive.submissions')??'[]');const m=Array.isArray(subs)?subs.find((x:{hash?:string})=>x?.hash===hex||x?.hash===r.hashBase64):undefined;if(m){plan=m.tx;signer=m.signer;source='the plan you reviewed and sent to your wallet on this device'}}catch{/* none */}
+   if(!plan){try{const at=loadAttempts(localStorage).find(x=>x.hash&&(x.hash===hex||x.hash===r.hashBase64));if(at){plan={msg:at.tx.msg,fee:at.tx.fee,memo:at.tx.memo};signer=at.signer;source='the plan you reviewed and sent to your wallet on this device'}}catch{/* none */}}
    if(!plan&&review.trim()){try{const j=JSON.parse(review);const t=j.tx??j;plan={msg:t.msg,fee:t.fee,memo:t.memo};signer=j.intent?.signer??t.msg?.[0]?.caller??t.msg?.[0]?.from_address??'';source='the saved review you pasted'}catch{throw new Error('The pasted review is not valid JSON')}}
    const lines=[`Found in block ${r.height} at index ${r.index}; node reports ${r.nodeReportedResult}.`,...d.msg.map(describe),`Fee ${d.fee.gas_fee} (gas limit ${d.fee.gas_wanted}), memo “${d.memo}”.`];
    let ok=true;

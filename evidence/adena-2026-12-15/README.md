@@ -1,0 +1,13 @@
+# Genuine Adena run, 15 Dec 2026 (maturity branch build, fresh browser profile)
+
+Reproduce: `scripts/e2e-adena.mjs` (see its header for env). Extension: the official Chrome Web Store build of Adena **1.24.1** (id `oefglhbffgfkcpboeackfgdagmlnihnh`, downloaded and unpacked fresh), loaded into a **brand-new persistent Chromium profile** under xvfb, driven against the local build of branch `continuation/maturity` (`vite preview`). Wallet: a **new throwaway testnet-only wallet** (`g1vsw3gjnv8fczxwjvzh7at6q2xcvwc6lzcch8r2`) whose seed was generated locally, imported through Adena's own onboarding (questionnaire, 24-word import, password), and never written to the repository or logs. It is not the canonical wallet and holds only testnet funds.
+
+Result: all checks PASS (`run.json`). Verified with the real extension: Adena's own site-connection approval and network-switch approval screens (first run on the fresh profile), connected account equals the expected signer, network onyx-1, the 7-message mixed transaction shown in Adena's approval popup, Cancel is reported by MOTIVE with nothing broadcast, MOTIVE's sign button disabled while the request is unresolved (duplicate-request prevention), a second request opens a fresh popup, approval returns a hash, an unrelated hash is rejected by Proof, the real hash is found on Onyx (block 1888374, index 2, node reports success, fee 33,917 ugnot, wallet-chosen and below the reviewed maximum), and the decoded on-chain messages equal the reviewed plan.
+
+Hash of the executed transaction: `70873835ffe2132faec500433da50fe381bcfa3e2692db1b327a6577b101ba60` (an earlier completed run on the same profile: `9f7420429ea288ff713c4ca299375c94d08e96ccdf273c406d07ee5ca9a2663e`, block 1888336).
+
+Defect found by this run and fixed: the Proof page's "Reconcile" looked up the reviewed plan only in the legacy `motive.submissions` store, so hashes sent through the new attempt-tracking layer were reported as "no reviewed plan found". Proof now also reads `motive.attempts.v1`. (Fixed before the passing run above.)
+
+Funding (testnet, from already-counted accounts; no new faucet use): demo-publisher -> throwaway wallet 500,000 + 650,000 ugnot (heights 1888125, 1888275), demo-recipient -> throwaway 250,000 ugnot (height 1888365); each transfer paid a 100,000 ugnot fee. The review refuses to proceed unless the balance covers its worst-case debit (~1.1 GNOT), which is why the wallet needed more than the amount sent.
+
+Not covered by this real-wallet run (covered only by the mocked-wallet suite `scripts/e2e-wallet.mjs`, labelled as such): cross-tab lock, interrupted-request recovery, storage failure, hash-mismatch blocking. Studio publication through a real wallet was not run. No phone or mobile wallet was used.
