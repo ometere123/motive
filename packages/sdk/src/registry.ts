@@ -95,11 +95,15 @@ export async function forkPublication(child:unknown,parent:{publisher:string;id:
   fee:{gas_wanted:'50000000',gas_fee:'100000ugnot'},memo:'',signatures:null};
 }
 /** Unsigned deprecation. Only the original publisher can deprecate; the registry enforces it by caller. */
-export async function deprecation(publisher:string,id:string,version:number,deployment:Deployment){
- if(!/^g1[0-9a-z]{38}$/.test(publisher)||!/^[a-z][a-z0-9-]{0,47}$/.test(id)||!Number.isInteger(version)||version<1)throw Error('Invalid identity');
- await registryReady(deployment);
- return {msg:[{'@type':'/vm.m_call',caller:publisher,pkg_path:deployment.paths.registry,func:'Deprecate',args:['app',id,String(version)],send:'',max_deposit:''}],
+export function deprecationTx(publisher:string,id:string,version:number,registryPath:string,kind:'app'|'recipe'='app'){
+ if(!/^g1[0-9a-z]{38}$/.test(publisher)||!/^[a-z][a-z0-9-]{0,47}$/.test(id)||!Number.isInteger(version)||version<1||(kind!=='app'&&kind!=='recipe'))throw Error('Invalid identity');
+ return {msg:[{'@type':'/vm.m_call' as const,caller:publisher,pkg_path:registryPath,func:'Deprecate',args:[kind,id,String(version)],send:'',max_deposit:''}],
   fee:{gas_wanted:'30000000',gas_fee:'100000ugnot'},memo:'',signatures:null};
+}
+export async function deprecation(publisher:string,id:string,version:number,deployment:Deployment,kind:'app'|'recipe'='app'){
+ deprecationTx(publisher,id,version,deployment.paths.registry,kind);
+ await registryReady(deployment);
+ return deprecationTx(publisher,id,version,deployment.paths.registry,kind);
 }
 
 /** Unsigned registry publication of a reviewed recipe. Recipes only name reviewed adapters; publishing grants no authority. */

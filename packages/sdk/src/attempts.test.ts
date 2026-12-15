@@ -1,0 +1,46 @@
+import {describe, expect, it} from 'vitest';
+import {authorizeWithAttempt, blockingAttempt, loadAttempts, updateAttempt, abandonAttempt, type KV} from './attempts.ts';
+import {decodeHandoff, encodeHandoff, type ReviewedTx} from './wallet.ts';
+const mem = (): KV => { const m = new Map<string, string>(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v)}; };
+const S = 'g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er';
+const tx: ReviewedTx = {msg: [{'@type': '/bank.MsgSend', from_address: S, to_address: S, amount: '1ugnot'}], fee: {gas_wanted: '1', gas_fee: '1ugnot'}, memo: ''};
+const input = {tx, signer: S, reviewSha256: 'a'.repeat(64), kind: 'test', sequence: '4'};
+describe('wallet attempts', () => {
+  it('interrupted wallet response blocks further authorization, also after reload', async () => {
+    const store = mem(); let calls = 0;
+    const r = await authorizeWithAttempt(store, input, async () => { calls++; return {ok: false, code: 'interrupted', reason: 'x'}; });
+    expect(r.ok).toBe(false); expect(loadAttempts(store)[0]!.state).toBe('unknown');
+    const again = await authorizeWithAttempt(store, input, async () => { calls++; return {ok: true, hash: 'h'}; });
+    expect(again.ok).toBe(false); expect(calls).toBe(1);
+    expect(blockingAttempt(store, S)).toBeTruthy();
+  });
+  it('rejection does not block; a returned hash does until reconciled', async () => {
+    const store = mem();
+    await authorizeWithAttempt(store, input, async () => ({ok: false, code: 'rejected', reason: 'no'}));
+    expect(blockingAttempt(store, S)).toBeUndefined();
+    const ok = await authorizeWithAttempt(store, input, async () => ({ok: true, hash: 'abc'}));
+    expect(ok.ok).toBe(true); expect(blockingAttempt(store, S)?.hash).toBe('abc');
+    updateAttempt(store, loadAttempts(store)[0]!.id, {state: 'reconciled'});
+    expect(blockingAttempt(store, S)).toBeUndefined();
+  });
+  it('abandon refuses when the sequence moved or was not recorded', async () => {
+    const store = mem(); await authorizeWithAttempt(store, input, async () => ({ok: false, code: 'interrupted', reason: 'x'}));
+    const a = loadAttempts(store)[0]!;
+    const acct = (seq: string) => (async () => new Response(JSON.stringify({result: {response: {ResponseBase: {Error: null, Data: btoa(JSON.stringify({BaseAccount: {address: S, coins: '1ugnot', account_number: '1', sequence: seq}}))}}}}))) as unknown as typeof fetch;
+    const status = (inner: typeof fetch): typeof fetch => (async (u: string, o?: unknown) => String(u).includes('/status') ? new Response(JSON.stringify({result: {node_info: {network: 'onyx-1'}, sync_info: {latest_block_height: '5', catching_up: false}}})) : inner(u as never, o as never)) as never;
+    const moved = await abandonAttempt(store, a, status(acct('5')));
+    expect(moved.ok).toBe(false);
+    const nos = await abandonAttempt(store, {...a, sequence: undefined});
+    expect(nos.ok).toBe(false);
+  });
+});
+describe('handoff preserves the reviewed intent', () => {
+  it('round-trips experiment, order, team, reserve and network', () => {
+    const h = {signer: S, wrap: '1000', recipient: S, amount: '5', reserve: '10', team: [{recipient: S, amount: '6'}], experiment: {title: 'Hi', direction: 'increase'}, order: ['send', 'register', 'wrap'] as ('send' | 'register' | 'wrap')[], network: 'onyx-1' as const};
+    const url = encodeHandoff(h, 'https://x.test'); expect(decodeHandoff(url.slice(url.indexOf('#')))).toEqual(h);
+  });
+  it('rejects bad order, bad network and oversize experiment', () => {
+    const enc = (v: unknown) => '#handoff=' + btoa(JSON.stringify(v)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    for (const bad of [{order: ['wrap', 'wrap']}, {order: ['x']}, {network: 'gnoland1'}, {experiment: {title: 'a\u0000'}}, {experiment: {Bad: 'x'}}]) expect(decodeHandoff(enc({signer: S, wrap: '1000', ...bad}))).toBeUndefined();
+  });
+});

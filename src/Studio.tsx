@@ -1,8 +1,9 @@
 import {useEffect,useState} from 'react';
 import {manifestSchema,type Manifest} from '@motive-gno/schema';
-import {publication,recipePublication,importRecipe,exampleRecipe,manifestDigest,registryPage,registryHistory,forkPublication,deprecation,isGnoAddress,type HistoryRow} from '@motive-gno/sdk';
+import {digest,canonicalJson,publication,recipePublication,importRecipe,exampleRecipe,manifestDigest,registryPage,registryHistory,forkPublication,deprecation,isGnoAddress,type HistoryRow} from '@motive-gno/sdk';
 import {requireDeployment} from './deployment';
 import {download} from './Composer';
+import {Authorize} from './WalletAuth';
 
 export function Studio({open}:{open:(app:Manifest)=>void}){
   const [draft,setDraft]=useState<Manifest>();
@@ -12,6 +13,9 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
   const [hist,setHist]=useState<HistoryRow[]>([]);const [me,setMe]=useState('');
   const [recipeText,setRecipeText]=useState('');const [who,setWho]=useState('');
   const [busy,wait]=useState(false);
+  type Staged={kind:string;signer:string;tx:Awaited<ReturnType<typeof publication>>;sha:string;lines:string[];rebuild:()=>Promise<unknown>;file:string};
+  const [staged,setStaged]=useState<Staged>();
+  async function stage(kind:string,signer:string,lines:string[],rebuild:()=>Promise<unknown>,file:string){const tx=await rebuild() as Staged['tx'];const sha=await digest(canonicalJson(tx));setStaged({kind,signer,tx,sha,lines,rebuild,file});report('Review the transaction below. Nothing has been sent to any wallet.')}
   async function run(task:()=>Promise<void>){
     wait(true);report('');
     try{await task()}catch(e){report(e instanceof Error?e.message:'Operation unavailable')}
@@ -43,11 +47,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
     </form>
     {draft&&<><pre className="render">{JSON.stringify(draft,null,2)}</pre>
       <button className="secondary" onClick={()=>download('manifest.json',draft)}>Download manifest</button>
-      <button className="secondary" disabled={busy} onClick={()=>void run(async()=>{
-        const tx=await publication(draft,requireDeployment('onyx-1'));
-        download('publish.unsigned.json',tx);
-        report('Unsigned Onyx publication downloaded. Review public text, fee of 0.1 GNOT and storage limit of 3 GNOT before signing.');
-      })}>Check registry and export publication</button></>}
+      <button className="primary" disabled={busy} onClick={()=>void run(async()=>{const d=requireDeployment('onyx-1');await stage('studio:publish-app',draft.publisher,[`Publish app ${draft.id} v${draft.version} as ${draft.publisher}`,`Manifest digest ${await manifestDigest(draft)}`,'Fee 0.1 GNOT; registry storage deposit capped at 3 GNOT','Public and permanent text'],()=>publication(draft,d),'publish.unsigned.json')})}>Review publication</button></>}
     <h3>Published apps (live from the on-chain registry)</h3>
     <button className="secondary" disabled={busy} onClick={()=>load(0)}>Refresh registry</button>
     {page&&<><p>{page.total} total entries · {page.apps.length} compatible apps on this page</p>
@@ -58,15 +58,22 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
     <p>A recipe only names reviewed adapters and parameters; publishing it grants no authority. The unsigned publication is signed on your own device.</p>
     <label>Recipe JSON<textarea value={recipeText} onChange={e=>setRecipeText(e.target.value.slice(0,8000))} rows={4} className="mono"/></label>
     <button type="button" className="text-button" onClick={()=>setRecipeText(JSON.stringify(exampleRecipe))}>Load example recipe</button>
-    <button type="button" className="secondary" disabled={busy||!recipeText} onClick={()=>void run(async()=>{const chk=importRecipe(recipeText);if(!chk.ok)throw Error(chk.reason);const tx=await recipePublication(JSON.parse(recipeText),requireDeployment('onyx-1'));download('recipe-publication.unsigned.json',tx);report('Unsigned recipe publication downloaded. Review author, ID and digest before signing.')})}>Check and export recipe publication</button>
+    <button type="button" className="primary" disabled={busy||!recipeText} onClick={()=>void run(async()=>{const chk=importRecipe(recipeText);if(!chk.ok)throw Error(chk.reason);const rec=JSON.parse(recipeText) as {id:string;version:number;author:string};const d=requireDeployment('onyx-1');await stage('studio:publish-recipe',rec.author,[`Publish recipe ${rec.id} v${rec.version} as ${rec.author}`,`Recipe digest ${await digest(canonicalJson(rec))}`,'Names reviewed adapters only; grants no authority'],()=>recipePublication(rec,d),'recipe-publication.unsigned.json')})}>Review recipe publication</button>
     <h3>Version history, forks and deprecation</h3>
     <label>Your address (needed to fork or deprecate)<input value={me} onChange={e=>setMe(e.target.value.trim())} placeholder="g1…"/></label>
     <label>Publisher profile (filter by publisher address)<input value={who} onChange={e=>setWho(e.target.value.trim())} placeholder="g1…"/></label>
     {who&&(()=>{const mine=hist.filter(r=>r.publisher===who);return <p role="status">{isGnoAddress(who)?`${mine.length} entries on this page from ${who}: ${mine.filter(r=>r.kind==='app').length} apps, ${mine.filter(r=>r.kind==='recipe').length} recipes, ${mine.filter(r=>r.deprecated).length} deprecated. Publisher identity is the on-chain caller of the registry call; it is not an endorsement.`:'Enter a full Gno address.'}</p>})()}
     {hist.length===0?<p>No entries on this page.</p>:<ul>{hist.filter(r=>!who||r.publisher===who).map(r=><li key={r.identity}><b>{r.id}</b> v{r.version} · {r.publisher.slice(0,10)}… · {r.deprecated?'deprecated':'current'}{r.valid?r.recipe?' · recipe':'':r.kind==='recipe'?' · recipe entry (not an importable recipe)':' · not a valid canonical app payload (ignored)'}{r.parent?` · fork of ${r.parent.id} v${r.parent.version}`:''}
       {r.valid&&r.recipe&&!r.deprecated&&<button className="text-button" onClick={()=>{try{sessionStorage.setItem('motive.recipeImport',JSON.stringify(r.recipe));location.assign('/compose')}catch{report('Session storage unavailable.')}}}>Use recipe</button>}
-      {r.valid&&r.app&&!r.deprecated&&<button className="text-button" disabled={busy||!isGnoAddress(me)||me===r.publisher} title={me===r.publisher?'Publish a new version instead of forking your own app':''} onClick={()=>void run(async()=>{const a=r.app!;const tx=await forkPublication({...a,id:(a.id+'-fork').slice(0,48),version:1,publisher:me,name:(a.name+' (fork)').slice(0,100)},{publisher:r.publisher,id:r.id,version:r.version,digest:await manifestDigest(a)},requireDeployment('onyx-1'));download('fork.unsigned.json',tx);report('Unsigned fork downloaded. It binds the parent digest on-chain; review before signing.')})}>Fork</button>}
-      {!r.deprecated&&<button className="text-button" disabled={busy||me!==r.publisher} title={me!==r.publisher?'Only the publisher can deprecate':''} onClick={()=>void run(async()=>{download('deprecate.unsigned.json',await deprecation(r.publisher,r.id,r.version,requireDeployment('onyx-1')));report('Unsigned deprecation downloaded. The registry only accepts it from the original publisher.')})}>Deprecate</button>}</li>)}</ul>}
+      {r.valid&&r.app&&!r.deprecated&&<button className="text-button" disabled={busy||!isGnoAddress(me)||me===r.publisher} title={me===r.publisher?'Publish a new version instead of forking your own app':''} onClick={()=>void run(async()=>{const a=r.app!;const d=requireDeployment('onyx-1');const parent={publisher:r.publisher,id:r.id,version:r.version,digest:await manifestDigest(a)};const child={...a,id:(a.id+'-fork').slice(0,48),version:1,publisher:me,name:(a.name+' (fork)').slice(0,100)};await stage('studio:fork',me,[`Fork ${r.id} v${r.version} by ${r.publisher} as ${child.id} v1 under ${me}`,`Parent digest bound on-chain: ${parent.digest}`,'Fee 0.1 GNOT; storage capped at 3 GNOT'],()=>forkPublication(child,parent,d),'fork.unsigned.json')})}>Fork</button>}
+      {!r.deprecated&&<button className="text-button" disabled={busy||me!==r.publisher} title={me!==r.publisher?'Only the publisher can deprecate':''} onClick={()=>void run(async()=>{const d=requireDeployment('onyx-1');await stage('studio:deprecate-'+r.kind,r.publisher,[`Deprecate ${r.kind} ${r.id} v${r.version} published by ${r.publisher}`,'The registry accepts this only from the original publisher'],()=>deprecation(r.publisher,r.id,r.version,d,r.kind==='recipe'?'recipe':'app'),'deprecate.unsigned.json')})}>Deprecate</button>}</li>)}</ul>}
+    {staged&&<article className="empty stack" aria-label="Registry transaction review"><span className="eyebrow">REVIEW · SIGNATURE REQUIRED</span><h3>{staged.kind}</h3>
+      <ul>{staged.lines.map(l=><li key={l}>{l}</li>)}</ul>
+      <p>Signer {staged.signer} · gas limit {staged.tx.fee.gas_wanted} · fee {staged.tx.fee.gas_fee}. Review SHA-256 <code>{staged.sha}</code></p>
+      <details><summary>Exact unsigned transaction</summary><pre className="render">{JSON.stringify(staged.tx,null,2)}</pre></details>
+      <Authorize tx={staged.tx as never} signer={staged.signer} sha={staged.sha} kind={staged.kind} before={async()=>{const again=await staged.rebuild();return canonicalJson(again)===canonicalJson(staged.tx)?undefined:'The registry or inputs changed since this review. Review again; nothing was sent to the wallet.'}} onDone={()=>load(start)}/>
+      <button className="text-button" onClick={()=>download(staged.file,staged.tx)}>Advanced: export unsigned transaction instead</button>
+      <button className="text-button" onClick={()=>setStaged(undefined)}>Discard review</button></article>}
     <p role="status">{busy?'Checking live Onyx data…':message}</p>
   </section>
 }

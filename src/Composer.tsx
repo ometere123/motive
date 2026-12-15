@@ -3,7 +3,8 @@ import {dokimiCount} from '@motive-gno/sdk';
 import {reviewPayment} from '@motive-gno/sdk';
 import {requireDeployment} from './deployment';
 import type {Network} from '@motive-gno/sdk';
-import {adena,signWithAdena,isPending,requireFresh,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
+import {requireFresh,encodeHandoff,decodeHandoff,type ReviewedTx} from '@motive-gno/sdk';
+import {Authorize} from './WalletAuth';
 
 export function download(name:string, value:unknown){
   const link=document.createElement('a');
@@ -14,10 +15,10 @@ export function download(name:string, value:unknown){
 }
 
 const key='motive.onyx.payment';
-const blank={signer:'', wrap:'',recipient:'',amount:'',pay:false,reserve:'0',team:[] as {recipient:string,amount:string}[],order:[] as ('register'|'wrap'|'send')[]};
+const blank={signer:'', wrap:'',recipient:'',amount:'',pay:false,reserve:'0',team:[] as {recipient:string,amount:string}[],order:[] as ('register'|'wrap'|'send')[],experiment:undefined as Record<string,string>|undefined};
 function saved():typeof blank{
   const h=typeof location!=='undefined'?decodeHandoff(location.hash):undefined;
-  if(h)return {...blank,signer:h.signer,wrap:h.wrap,pay:!!h.recipient,recipient:h.recipient??'',amount:h.amount??'',reserve:h.reserve??'0',team:h.team??[]};
+  if(h)return {...blank,signer:h.signer,wrap:h.wrap,pay:!!h.recipient,recipient:h.recipient??'',amount:h.amount??'',reserve:h.reserve??'0',team:h.team??[],order:h.order??[],experiment:h.experiment};
   try {
     const draft=JSON.parse(localStorage.getItem(key)??'null');
     if(draft && typeof draft.pay==='boolean' && ['signer','wrap','recipient','amount'].every(k=>typeof draft[k]==='string')){
@@ -27,14 +28,12 @@ function saved():typeof blank{
   } catch { /* invalid local draft */ }
   return blank;
 }
-const PENDING='motive.pendingWalletRequest';
 export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experiment'}){
-  const [experiment,enable]=useState(entry==='experiment');
   const [form,setForm]=useState(entry?blank:saved);
+  const [experiment,enable]=useState(entry==='experiment'||!!form.experiment);
   const [review,setReview]=useState<Awaited<ReturnType<typeof reviewPayment>>>();
   const [message,notice]=useState('');
   const [busy,setBusy]=useState(false);
-  const [signing,setSigning]=useState(false);const [pending,setPendingState]=useState(()=>{try{return localStorage.getItem(PENDING)??''}catch{return ''}});
   const [walletMsg,setWalletMsg]=useState('');const [link,setLink]=useState('');
   if(network!=='onyx-1')return <section className="simple"><h1>Compose</h1><p>Switch to Onyx to review a payment. Mainnet guard activation is pending.</p></section>;
   const present=([...(experiment?['register']:[]),'wrap',...(form.pay?['send']:[])]) as ('register'|'wrap'|'send')[];
@@ -47,21 +46,12 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
     setReview(undefined);
     notice('');
   };
-  /** Re-reviews against the live chain first: a stale review is replaced, never signed. Only one wallet request may be unresolved. */
-  async function authorize(){
-    if(!review||signing)return;
-    setSigning(true);setWalletMsg('Refreshing the review against the chain…');
-    try{
-      const fresh=await reviewPayment({...review.intent,network} as never,requireDeployment(network));
-      try{requireFresh(review as never,fresh)}catch{setReview(fresh);setWalletMsg('The chain moved since this review. A fresh review is shown; read it and authorize again. Nothing was sent to your wallet.');return}
-      try{localStorage.setItem(PENDING,review.sha256);setPendingState(review.sha256)}catch{/* storage optional */}
-      setWalletMsg('Waiting for your wallet…');
-      const r=await signWithAdena(review.tx as unknown as ReviewedTx,review.intent.signer);
-      if(r.ok||!/interrupted|still unresolved/.test(r.reason)){try{localStorage.removeItem(PENDING)}catch{/* ok */}setPendingState('')}
-      if(r.ok&&r.hash){try{const k='motive.submissions';const old=JSON.parse(localStorage.getItem(k)??'[]');localStorage.setItem(k,JSON.stringify([{hash:r.hash,signer:review.intent.signer,tx:{msg:review.tx.msg,fee:review.tx.fee,memo:review.tx.memo},at:new Date().toISOString()},...(Array.isArray(old)?old:[])].slice(0,10)))}catch{/* storage optional */}}
-      setWalletMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Open Proof → Reconcile your transaction: paste the hash and MOTIVE finds the block, decodes the signed messages and compares them with this review. Acceptance is not a verified outcome.`:r.reason);
-    }catch(e){setWalletMsg(e instanceof Error?e.message:'Review refresh failed; nothing was sent to your wallet.')}
-    finally{setSigning(false)}
+  /** Re-reviews against the live chain first: a stale review is replaced, never signed. Returns an error string to stop before the wallet. */
+  async function beforeSign():Promise<string|undefined>{
+    if(!review)return 'No review.';
+    const fresh=await reviewPayment({...review.intent,network} as never,requireDeployment(network));
+    try{requireFresh(review as never,fresh)}catch{setReview(fresh);return 'The chain moved since this review. A fresh review is shown; read it and authorize again. Nothing was sent to your wallet.'}
+    return undefined;
   }
   async function check(fields:FormData){
     setBusy(true);setReview(undefined);notice('Checking balances and matching source files…');
@@ -85,10 +75,10 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
           <h2>Lock an experiment plan</h2>
           <p>Dokimi registrations are public and permanent. Use genuine research only. This form supports printable English text and whole percentages. The Onyx Dokimi guard is active (GPAS passed) and checks the registered plan.</p>
           <button type="button" className="text-button" onClick={async()=>{setBusy(true);try{notice('Onyx Dokimi experiments · '+await dokimiCount())}catch{notice('Count unavailable.')}finally{setBusy(false)}}}>Read live experiment count</button>
-          {['title','hypothesis','metric','control','variant'].map(k=><label key={k}>{k[0].toUpperCase()+k.slice(1)}<input name={k} required maxLength={k==='hypothesis'?400:60}/></label>)}
-          <label>Direction<select name="direction"><option>increase</option><option>decrease</option></select></label>
-          <label>Target change (%)<input name="target" required type="number" min={1} max={99}/></label>
-          <label>Minimum sample<input name="sample" required type="number" min={1} max={9999999}/></label>
+          {['title','hypothesis','metric','control','variant'].map(k=><label key={k}>{k[0].toUpperCase()+k.slice(1)}<input name={k} required maxLength={k==='hypothesis'?400:60} defaultValue={form.experiment?.[k]}/></label>)}
+          <label>Direction<select name="direction" defaultValue={form.experiment?.direction}><option>increase</option><option>decrease</option></select></label>
+          <label>Target change (%)<input name="target" required type="number" min={1} max={99} defaultValue={form.experiment?.target}/></label>
+          <label>Minimum sample<input name="sample" required type="number" min={1} max={9999999} defaultValue={form.experiment?.sample}/></label>
         </>}
         {!entry&&!experiment&&<button className="secondary" type="button" aria-pressed={form.pay} onClick={()=>change({pay:!form.pay})}>{form.pay?'Remove payment':'+ Add native payment'}</button>}
         {form.pay&&<><label>Recipient address<input value={form.recipient} required onChange={e=>change({recipient:e.target.value})}/></label>
@@ -130,9 +120,8 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       <button className="secondary" onClick={()=>download('motive-intent.json',review.intent)}>Export unsigned intent</button>
       <h3>Authorize in your own wallet</h3>
       <p>MOTIVE never holds your keys. Your wallet shows and signs exactly the messages above. The wallet account must equal the signer address and be on Onyx; otherwise nothing is requested.</p>
-      <button className="primary" disabled={busy||!adena()||signing||isPending(review.tx as unknown as ReviewedTx)} onClick={()=>void authorize()}>{signing?'Waiting for your wallet…':adena()?'Sign in Adena':'Adena not detected in this browser'}</button>
-      {pending&&!signing&&<p role="alert">An earlier wallet request ({pending.slice(0,12)}…) was never resolved on this device. Check Activity and your wallet before authorizing again. <button className="text-button" onClick={()=>{localStorage.removeItem(PENDING);setPendingState('')}}>I checked, clear this notice</button></p>}
-      <button className="secondary" onClick={()=>{const i=review.intent;setLink(encodeHandoff({signer:i.signer,wrap:i.wrap,...(i.payment?{recipient:i.payment.recipient,amount:i.payment.amount}:{}),...(i.reserve?{reserve:i.reserve}:{}),...(i.team?.length?{team:i.team}:{})},location.origin))}}>Create cross-device handoff link</button>
+      <Authorize tx={review.tx as unknown as ReviewedTx} signer={review.intent.signer} sha={review.sha256} kind={experiment?'composer:register+wrap':form.pay?'composer:wrap+pay':'composer:wrap'} before={beforeSign}/>
+      <button className="secondary" onClick={()=>{const i=review.intent;setLink(encodeHandoff({signer:i.signer,wrap:i.wrap,network:'onyx-1',...(i.payment?{recipient:i.payment.recipient,amount:i.payment.amount}:{}),...(i.reserve?{reserve:i.reserve}:{}),...(i.team?.length?{team:i.team}:{}),...(i.experiment?{experiment:i.experiment as Record<string,string>}:{}),...(i.order?{order:i.order}:{})},location.origin))}}>Create cross-device handoff link</button>
       {link&&<><p>Open this link on the device that holds your wallet. It carries only the unsigned intent in the URL fragment (never sent to any server) and that device recomputes a fresh review before anything can be signed.</p><input readOnly value={link} aria-label="Handoff link" onFocus={e=>e.currentTarget.select()}/><button className="text-button" onClick={()=>{void navigator.clipboard?.writeText(link).then(()=>setWalletMsg('Link copied.'),()=>setWalletMsg('Copy failed; select the link and copy it manually.'))}}>Copy link</button></>}
       <p role="status">{walletMsg}</p>
     </article>}

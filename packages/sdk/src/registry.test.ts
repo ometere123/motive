@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {decodeHistory,forkPublication,deprecation} from './registry.ts';
+import {decodeHistory,forkPublication,deprecation,deprecationTx} from './registry.ts';
 import {digest} from './onyx.ts';
 import {loadDeployment} from './release.ts';
 const o='g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er',p='g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr';
@@ -29,6 +29,8 @@ describe('registry transaction builders validate before any network call',()=>{
   await expect(forkPublication(app(1),{publisher:p,id:'demo',version:1,digest:'zz'},dep)).rejects.toThrow();
  });
  it('deprecate rejects invalid identities',async()=>{
+  expect(deprecationTx(p,'demo',1,'gno.land/r/x/registry','recipe').msg[0]!.args).toEqual(['recipe','demo','1']);
+  expect(deprecationTx(p,'demo',1,'gno.land/r/x/registry').msg[0]!.args).toEqual(['app','demo','1']);
   for(const [pub,id,v] of [['x','demo',1],[p,'Demo',1],[p,'demo',0],[p,'demo',1.5]] as const)await expect(deprecation(pub,id,v,dep)).rejects.toThrow();
  });
 });
