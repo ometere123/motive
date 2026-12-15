@@ -28,6 +28,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
   return <section className="catalog stack">
     <h2>Publisher studio</h2>
     <p>Create a versioned Onyx app using a public realm view. Publication requires an active registry and a separate desktop signature.</p>
+    <PublishGuide draft={draft} staged={!!staged} listed={!!draft&&!!page?.apps.some(x=>x.id===draft.id&&x.publisher===draft.publisher&&x.version===draft.version)}/>
     <form className="stack" onChange={()=>setDraft(undefined)} onSubmit={event=>{
       event.preventDefault();
       const data=new FormData(event.currentTarget);
@@ -46,6 +47,7 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
       <button className="primary">Build manifest</button>
     </form>
     {draft&&<><pre className="render">{JSON.stringify(draft,null,2)}</pre>
+      <button className="secondary" onClick={()=>open(draft)}>Preview this app</button>
       <button className="secondary" onClick={()=>download('manifest.json',draft)}>Download manifest</button>
       <button className="primary" disabled={busy} onClick={()=>void run(async()=>{const d=requireDeployment('onyx-1');await stage('studio:publish-app',draft.publisher,[`Publish app ${draft.id} v${draft.version} as ${draft.publisher}`,`Manifest digest ${await manifestDigest(draft)}`,'Fee 0.1 GNOT; registry storage deposit capped at 3 GNOT','Public and permanent text'],()=>publication(draft,d),'publish.unsigned.json')})}>Review publication</button></>}
     <h3>Published apps (live from the on-chain registry)</h3>
@@ -76,4 +78,21 @@ export function Studio({open}:{open:(app:Manifest)=>void}){
       <button className="text-button" onClick={()=>setStaged(undefined)}>Discard review</button></article>}
     <p role="status">{busy?'Checking live Onyx data…':message}</p>
   </section>
+}
+
+/** Ten-step publishing checklist with live status; each step maps to a control below. */
+function PublishGuide({draft,staged,listed}:{draft?:Manifest;staged:boolean;listed:boolean}){
+  const steps:[string,string,boolean][]=[
+    ['Know what is supported','MOTIVE hosts declarative apps: a public realm view plus reviewed adapters (today: the WUGNOT wrap review). Apps cannot run arbitrary code or request write access.',true],
+    ['Create or import a manifest','Fill in the form below, or load a manifest file in “Preview a manifest”.',!!draft],
+    ['Validate the schema','Building the manifest validates it against the version 1 schema.',!!draft],
+    ['Check the realm and adapters','The realm path must be a real gno.land realm; the wrap adapter is only allowed on the WUGNOT realm.',!!draft],
+    ['Preview the app','Use “Preview this app” to see what users will see.',!!draft],
+    ['Understand the cost','Publishing is one registry transaction signed in your wallet: a network fee (up to 0.1 GNOT) plus a small storage deposit, shown in the review.',staged],
+    ['Review the transaction','The exact unsigned registry transaction is shown before anything is requested.',staged],
+    ['Authorize in your wallet','Adena shows the same messages. MOTIVE never holds your keys.',staged],
+    ['Verify the registry entry','After the transaction is confirmed, refresh the registry and look for your app and version.',listed],
+    ['Be discovered','Listed apps appear for every MOTIVE user without redeploying the host.',listed]];
+  const cur=steps.findIndex(x=>!x[2]);
+  return <section aria-label="Publishing guide" className="stack"><strong>Publishing guide</strong><ol className="actions">{steps.map(([t,d,done],i)=><li key={t} aria-current={i===cur?'step':undefined}><span><b>{i+1}. {t}</b> <span className={done?'badge ok':'badge'}>{done?'Done':i===cur?'Next':'Later'}</span><br/><small>{d}</small></span></li>)}</ol></section>;
 }
