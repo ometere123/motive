@@ -3,7 +3,7 @@
 # validates a documented manifest, verifies its digest, and loads a live app from Onyx.
 set -euo pipefail
 D=$(mktemp -d); cd "$D"; npm init -y >/dev/null
-npm install --no-audit --no-fund @motive-gno/schema@0.3.0 @motive-gno/sdk@0.3.0 >/dev/null
+npm install --no-audit --no-fund @motive-gno/schema@0.4.0 @motive-gno/sdk@0.4.0 >/dev/null
 cat > consumer.mjs <<'J'
 import {validateManifest} from '@motive-gno/schema';
 import {manifestDigest,registryPage,loadDeployment} from '@motive-gno/sdk';

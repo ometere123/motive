@@ -1,6 +1,6 @@
 {
   "name": "@motive-gno/create-app",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Scaffold an independent MOTIVE-compatible mini-app for Gno.land: validated manifest, recipe and digest check. Use with npm create @motive-gno/app.",
   "license": "MIT",
   "type": "module",
@@ -46,7 +46,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/bin.js"
   },
   "dependencies": {
-    "@motive-gno/schema": "0.3.0"
+    "@motive-gno/schema": "0.4.0"
   },
   "author": {
     "name": "PAPITO",

@@ -1,49 +1,49 @@
 {
-  "schemaVersion": 1,
-  "status": "ACTIVE",
-  "network": "onyx-1",
-  "canonicalAddress": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
-  "packages": {
-    "outcomes": "a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa",
-    "dokimiOutcomes": "cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf",
-    "registry": "7d339109aacd41a9b2327f1f566f36a37cfccaa807b3735b6d0e1cae623bdef2"
+ "schemaVersion": 1,
+ "status": "ACTIVE",
+ "network": "onyx-1",
+ "canonicalAddress": "g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er",
+ "packages": {
+  "outcomes": "a6bbb226ed828a07acd0862ca4daf36438dfb7f56d878f54177a1bf16c4cc7aa",
+  "dokimiOutcomes": "cae320721eb7ab0b19cc479ee8f5db3b75d657d83a98be648f9c3668b6496abf",
+  "registry": "7d339109aacd41a9b2327f1f566f36a37cfccaa807b3735b6d0e1cae623bdef2"
+ },
+ "publicOrigin": "https://motive-hackathon.vercel.app",
+ "repository": "https://github.com/ometere123/motive",
+ "mainnetAuthorized": false,
+ "budgetUgnot": {
+  "aggregateAuthorized": "30000000",
+  "historicalObservedDebit": "1227800",
+  "remainingUpperBound": "28772200",
+  "spentSinceFundingUgnot": "23686300",
+  "remainingUgnotUnderCeiling": "5085900",
+  "note": "Chain debit = 300000000 funded minus on-chain balance. Demo-account funding (publisher, recipient) is counted once, when sent from the release wallet; fees paid by demo accounts come from that funding and are not counted again."
+ },
+ "historicalAddress": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
+ "note": "Active Onyx testnet deployment manifest. The three packages are deployed by the canonical deployer and passed GPAS (re-checked 2026-12-15). Mainnet is not authorized and nothing has been deployed there. Only public configuration belongs here.",
+ "onyxDeployments": {
+  "outcomes": {
+   "txHash": "Vwu1vVB5bI06ZZJkE9wFAs8gZr27++jO3U0caDVCe44=",
+   "height": "1862949",
+   "gasUsed": "5446878",
+   "spentUgnot": "2000000"
   },
-  "publicOrigin": "https://motive-hackathon.vercel.app",
-  "repository": "https://github.com/ometere123/motive",
-  "mainnetAuthorized": false,
-  "budgetUgnot": {
-    "aggregateAuthorized": "30000000",
-    "historicalObservedDebit": "1227800",
-    "remainingUpperBound": "28772200",
-    "spentSinceFundingUgnot": "23686300",
-    "remainingUgnotUnderCeiling": "5085900",
-    "note": "Chain debit = 300000000 funded minus on-chain balance. Demo-account funding (publisher, recipient) is counted once, when sent from the release wallet; fees paid by demo accounts come from that funding and are not counted again."
+  "registry": {
+   "txHash": "DiO6rG6fUGpO1CjvXFG0fob5qmJk4FAAD1Lh5Ft9pBY=",
+   "height": "1862953",
+   "gasUsed": "8258609",
+   "spentUgnot": "2000000"
   },
-  "historicalAddress": "g19aucf2f4dxr3fzd5mypppdecyld9gnql8n0z3y",
-  "note": "This is a null deployment manifest, not an active signer or a verified release. Only public configuration belongs here.",
-  "onyxDeployments": {
-    "outcomes": {
-      "txHash": "Vwu1vVB5bI06ZZJkE9wFAs8gZr27++jO3U0caDVCe44=",
-      "height": "1862949",
-      "gasUsed": "5446878",
-      "spentUgnot": "2000000"
-    },
-    "registry": {
-      "txHash": "DiO6rG6fUGpO1CjvXFG0fob5qmJk4FAAD1Lh5Ft9pBY=",
-      "height": "1862953",
-      "gasUsed": "8258609",
-      "spentUgnot": "2000000"
-    },
-    "dokimioutcomes": {
-      "txHash": "IHLCcd1FoA3sq3a7bRS86Vk9slDMRwZOVb7J9krK9p8=",
-      "height": "1862955",
-      "gasUsed": "4030705",
-      "spentUgnot": "2000000"
-    }
-  },
-  "gpas": {
-    "status": "passed",
-    "source": "https://gpas.onyx.testnets.gno.land/",
-    "observed": "2026-12-14T20:54Z"
+  "dokimioutcomes": {
+   "txHash": "IHLCcd1FoA3sq3a7bRS86Vk9slDMRwZOVb7J9krK9p8=",
+   "height": "1862955",
+   "gasUsed": "4030705",
+   "spentUgnot": "2000000"
   }
+ },
+ "gpas": {
+  "status": "passed",
+  "source": "https://gpas.onyx.testnets.gno.land/",
+  "observed": "2026-12-14T20:54Z"
+ }
 }
