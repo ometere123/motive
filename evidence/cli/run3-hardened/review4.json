@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "intent": {
+    "network": "onyx-1",
+    "signer": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+    "wrap": "1000",
+    "payment": {
+      "recipient": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+      "amount": "1000"
+    }
+  },
+  "observed": {
+    "height": "1883664",
+    "native": "1736400",
+    "wrapped": "6600",
+    "recipientBalance": "356200"
+  },
+  "deadline": "1883724",
+  "finalWrapped": "7600",
+  "maxCost": "1102005",
+  "tx": {
+    "msg": [
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+        "func": "AssertDeadline",
+        "args": [
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "1883724"
+        ],
+        "send": "",
+        "max_deposit": "1ugnot"
+      },
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+        "func": "AssertWugnotExact",
+        "args": [
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "6600"
+        ],
+        "send": "",
+        "max_deposit": "1ugnot"
+      },
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+        "func": "AssertNativeExact",
+        "args": [
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+          "356200"
+        ],
+        "send": "",
+        "max_deposit": "1ugnot"
+      },
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/gnoland/wugnot",
+        "func": "Deposit",
+        "args": [],
+        "send": "1000ugnot",
+        "max_deposit": "1000000ugnot"
+      },
+      {
+        "@type": "/bank.MsgSend",
+        "from_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+        "amount": "1000ugnot"
+      },
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+        "func": "AssertNativeExact",
+        "args": [
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+          "357200"
+        ],
+        "send": "",
+        "max_deposit": "1ugnot"
+      },
+      {
+        "@type": "/vm.m_call",
+        "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+        "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+        "func": "AssertWugnotExact",
+        "args": [
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+          "7600"
+        ],
+        "send": "",
+        "max_deposit": "1ugnot"
+      }
+    ],
+    "fee": {
+      "gas_wanted": "50000000",
+      "gas_fee": "100000ugnot"
+    },
+    "memo": "",
+    "signatures": null
+  },
+  "account": "10087",
+  "sequence": "9",
+  "sha256": "fb7f513a17302767b0b95bf7276b42c9f51bab611966fbfbdc20aaca098566b1"
+}

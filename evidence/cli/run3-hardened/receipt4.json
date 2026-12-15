@@ -1,0 +1,15 @@
+{
+  "status": "confirmed",
+  "reviewSha256": "fb7f513a17302767b0b95bf7276b42c9f51bab611966fbfbdc20aaca098566b1",
+  "signer": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+  "hash": "E0Ymp4F59/IZyT1ayWy/UjRUO/8dNI9Z9MvHn8wbaNQ=",
+  "height": "1883666",
+  "index": 0,
+  "nodeReportedResult": "success",
+  "signedMatchesReview": true,
+  "fee": "exact",
+  "detail": "Decoded fields match; chain, signature, inclusion and outcome remain unverified",
+  "observedAt": "2026-12-15T18:46:02.168Z",
+  "limitation": "Node-reported block data only; block and results may be served by different nodes. Inclusion proof, signature, reviewed messages and intended outcome are not verified.",
+  "recoveryFile": "motive-recovery-fb7f513a1730.json"
+}

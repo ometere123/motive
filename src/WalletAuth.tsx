@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {adena,walletState,connectAdena,switchToOnyx,watchWallet,authorizeWithAttempt,blockingAttempt,loadAttempts,reconcileAttempt,abandonAttempt,getNativeAccount,type WalletState,type ReviewedTx,type Attempt} from '@motive-gno/sdk';
+import {adena,walletState,connectAdena,switchToOnyx,watchWallet,authorizeWithAttempt,blockingAttempt,loadAttempts,storageWorks,withAuthorizationLock,reconcileAttempt,abandonAttempt,getNativeAccount,type WalletState,type ReviewedTx,type Attempt} from '@motive-gno/sdk';
 
 const store=():{getItem(k:string):string|null;setItem(k:string,v:string):void}=>{try{localStorage.getItem('x');return localStorage}catch{return {getItem:()=>null,setItem:()=>{}}}};
 
@@ -26,14 +26,16 @@ export function WalletBar({signer,onState}:{signer?:string;onState?:(s:WalletSta
 
 /** Attempt resolution: shown whenever an earlier request for this signer is unresolved, including after a refresh. */
 function Unresolved({signer,onChange}:{signer:string;onChange:()=>void}){
-  const a=blockingAttempt(store(),signer);const [hash,setHash]=useState(a?.hash??'');const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);
+  const a=blockingAttempt(store(),signer);const [hash,setHash]=useState(a?.hash??'');const [msg,setMsg]=useState('');const [busy,setBusy]=useState(false);const [attest,setAttest]=useState(false);
   if(!a)return null;
   const go=async(f:()=>Promise<{ok:boolean;reason:string}>)=>{setBusy(true);try{const r=await f();setMsg(r.reason);onChange()}finally{setBusy(false)}};
   return <div role="alert" className="stack empty"><strong>An earlier wallet request is unresolved</strong>
     <p>{a.kind} · review {a.reviewSha256.slice(0,12)}… · state <b>{a.state}</b> · account sequence {a.sequence??'not recorded'}{a.hash?<> · hash <code>{a.hash}</code></>:null}. Another authorization is blocked until this is reconciled.</p>
     <label>Transaction hash<input value={hash} onChange={e=>setHash(e.target.value.trim())} placeholder="paste or confirm the hash"/></label>
     <button className="secondary" disabled={busy||!hash} onClick={()=>void go(()=>reconcileAttempt(store(),a,hash))}>Reconcile by hash</button>
-    <button className="secondary" disabled={busy} onClick={()=>void go(()=>abandonAttempt(store(),a))}>The wallet request was not approved (check chain)</button>
+    <label><input type="checkbox" checked={attest} onChange={e=>setAttest(e.target.checked)}/> I closed or rejected this request in my wallet</label>
+    <button className="secondary" disabled={busy} onClick={()=>void go(()=>abandonAttempt(store(),a,{attest}))}>Release this request</button>
+    <small>Release works when the plan's deadline has passed, or when you confirm above. A hash that does not match the reviewed plan never releases it.</small>
     <p role="status">{msg}</p></div>;
 }
 export function AttemptLog({signer}:{signer?:string}){
@@ -43,9 +45,10 @@ export function AttemptLog({signer}:{signer?:string}){
 }
 
 /** Shared authorize step: Composer and Publisher Studio both go through this. `before` returns an error string to stop (e.g. the review went stale). */
-export function Authorize({tx,signer,sha,kind,before,onDone}:{tx:ReviewedTx;signer:string;sha:string;kind:string;before?:()=>Promise<string|undefined>;onDone?:(hash?:string)=>void}){
+export function Authorize({tx,signer,sha,kind,deadline,before,onDone}:{tx:ReviewedTx;signer:string;sha:string;kind:string;deadline?:string;before?:()=>Promise<string|undefined>;onDone?:(hash?:string)=>void}){
   const [busy,setBusy]=useState(false);const [msg,setMsg]=useState('');const [w,setW]=useState<WalletState>();const [,tick]=useState(0);
-  const blocked=!!blockingAttempt(store(),signer);
+  const blocked=!!blockingAttempt(store(),signer)||!storageWorks(store());
+  useEffect(()=>{const f=(e:StorageEvent)=>{if(e.key?.startsWith('motive.attempts'))tick(n=>n+1)};window.addEventListener('storage',f);return()=>window.removeEventListener('storage',f)},[]);
   async function go(){
     if(busy)return;setBusy(true);setMsg('Checking before anything reaches the wallet…');
     try{
@@ -53,13 +56,16 @@ export function Authorize({tx,signer,sha,kind,before,onDone}:{tx:ReviewedTx;sign
       let acct:{account?:string;sequence?:string}={};
       try{const a=await getNativeAccount('onyx-1',signer);if(a.exists)acct={account:a.account,sequence:a.sequence}}catch{/* sequence optional */}
       setMsg('Waiting for your wallet…');
-      const r=await authorizeWithAttempt(store(),{tx,signer,reviewSha256:sha,kind,accountNumber:acct.account,sequence:acct.sequence});
+      const lk=await withAuthorizationLock(()=>authorizeWithAttempt(store(),{tx,signer,reviewSha256:sha,kind,deadline,accountNumber:acct.account,sequence:acct.sequence}));
+      if(!lk.ok){setMsg(lk.reason);return}
+      const r=lk.value;
       setMsg(r.ok?`Wallet accepted the request${r.hash?` · transaction ${r.hash}`:''}. Reconciling is required before another request; acceptance is not a verified outcome.`:r.reason);
       if(r.ok){onDone?.(r.hash);if(r.hash){const at=r.attempt;if(at)await reconcileAttempt(store(),at,r.hash).then(x=>setMsg(m=>m+' '+(x.ok?x.reason:'Not yet confirmed on the node: '+x.reason)))}}
     }catch(e){setMsg(e instanceof Error?e.message:'The request failed before reaching the wallet.')}
     finally{setBusy(false);tick(n=>n+1)}
   }
   return <div className="stack"><WalletBar signer={signer} onState={setW}/>
+    {!storageWorks(store())&&<p role="alert">This browser is blocking local storage, so MOTIVE cannot keep the duplicate-request protection. Signing is disabled. Allow site storage (or leave private mode) and reload.</p>}
     <Unresolved signer={signer} onChange={()=>tick(n=>n+1)}/>
     <button className="primary" disabled={busy||blocked||!w?.connected||!w?.onOnyx||w.address!==signer} onClick={()=>void go()}>{busy?'Working…':!adena()?'Adena not detected in this browser':'Sign in Adena'}</button>
     <p role="status">{msg}</p><AttemptLog signer={signer}/></div>;

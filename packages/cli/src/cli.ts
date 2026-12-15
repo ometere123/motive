@@ -21,6 +21,8 @@ export const usage = `motive <command> [options]
   recipe --file <recipe.json> --signer <g1...> --params <values.json>   build the same unsigned intent/handoff the app builds
 review/execute are the only commands that can sign (see below). Everything else is read-only.
   review --deployment <canonical.json> --intent <intent.json> --out <review.json>   fresh Onyx review (nothing is signed)
+  recover --deployment <canonical.json> --review <review.json> --approve <sha256> --recovery <file>   resolve an ambiguous broadcast (never signs)
+  reconcile --deployment <canonical.json> --review <review.json> --approve <sha256> --hash <tx hash>
   execute --deployment <canonical.json> --review <review.json> --approve <review sha256> --key <gnokey key name> [--home <keyring dir>] [--password-env <ENV_VAR_NAME>] [--out <receipt.json>]
 Signing is delegated to your own gnokey keyring and key name; MOTIVE never stores keys. Onyx testnet only.`;
 
@@ -40,6 +42,8 @@ const spec: Record<string, {flags: string[]; positional?: boolean; network?: boo
   registry: {flags: ['--file', '--start', '--recipe', '--version', '--out']},
   recipe: {flags: ['--file', '--signer', '--params']},
   review: {flags: ['--deployment', '--intent', '--out']},
+  recover: {flags: ['--deployment', '--review', '--approve', '--recovery', '--out']},
+  reconcile: {flags: ['--deployment', '--review', '--approve', '--hash', '--out']},
   execute: {flags: ['--deployment', '--review', '--approve', '--key', '--home', '--password-env', '--out']},
 };
 async function readBounded(path: string, max = 1_048_576): Promise<string> {
@@ -105,6 +109,20 @@ export async function run(argv: string[], io: IO = {out: console.log, err: conso
         const {makeReview} = await import('./execute.js');
         const r = await makeReview(await readJson(o['--intent']), await readJson(o['--deployment']));
         await writeFile(o['--out'], JSON.stringify(r, null, 2)); json({reviewSha256: r.sha256, maxCost: r.maxCost, sequence: r.sequence, messages: r.tx.msg.length, next: 'Read the review file, then run execute with --approve <sha256>. Nothing was signed.'}); return 0;
+      }
+      case 'recover': {
+        need('--deployment', '--review', '--approve', '--recovery');
+        const {recover} = await import('./execute.js');
+        const r = await recover({recovery: await readJson(o['--recovery']), review: await readJson(o['--review']), deployment: await readJson(o['--deployment']), approve: o['--approve']});
+        if (o['--out']) await writeFile(o['--out'], JSON.stringify(r, null, 2));
+        json(r); return r.status === 'confirmed' ? 0 : 3;
+      }
+      case 'reconcile': {
+        need('--deployment', '--review', '--approve', '--hash');
+        const {reconcileByHash} = await import('./execute.js');
+        const r = await reconcileByHash({review: await readJson(o['--review']), deployment: await readJson(o['--deployment']), approve: o['--approve'], hash: o['--hash']});
+        if (o['--out']) await writeFile(o['--out'], JSON.stringify(r, null, 2));
+        json(r); return r.status === 'confirmed' ? 0 : 3;
       }
       case 'execute': {
         need('--deployment', '--review', '--approve', '--key');

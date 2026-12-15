@@ -41,6 +41,9 @@ ok(!(await sign().isDisabled()),'After rejection the user may authorize again');
 // interrupted: wallet never answers, page reloads
 await p.evaluate(()=>window.__set({mode:'hang'}));await sign().click();await p.waitForFunction(()=>window.__w.calls===2,null,{timeout:30000});
 ok(await sign().isDisabled(),'Unresolved request disables the button');
+{const t2=await ctx.newPage();await t2.goto(base+'/compose');await t2.getByLabel('Signer address').fill(S);await t2.getByLabel(/Wrap amount/).fill('1000');await t2.getByRole('button',{name:/Review|Check/}).first().click();
+ await t2.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});await t2.getByText(/An earlier wallet request is unresolved/).waitFor({timeout:10000});
+ ok(await t2.getByRole('button',{name:/Sign in Adena|Working/}).isDisabled(),'A second tab sees the unresolved request and cannot authorize simultaneously');await t2.close();}
 await p.reload();
 await p.getByLabel('Signer address').fill(S);await p.getByLabel(/Wrap amount/).fill('1000');await p.getByRole('button',{name:/Review|Check/}).first().click();
 await p.getByRole('heading',{name:/Authorize in your own wallet/}).waitFor({timeout:30000});
@@ -52,11 +55,17 @@ ok(!/mnemonic|private|seed/i.test(JSON.stringify(rec)),'Record holds no key mate
 await p.getByLabel('Transaction hash').fill('0'.repeat(64));await p.getByRole('button',{name:'Reconcile by hash'}).click();
 await p.waitForFunction(()=>/not found|unavailable|Invalid|differs/i.test(document.querySelector('[role=alert] [role=status]')?.textContent||''),null,{timeout:30000});
 ok(await sign().isDisabled(),'An unrelated hash does not release the block');
-await p.getByRole('button',{name:/not approved \(check chain\)/}).click();
-await p.waitForFunction(()=>!/An earlier wallet request is unresolved/.test(document.body.innerText)||/moved from|unavailable/.test(document.body.innerText),null,{timeout:30000});
-const released=!(await p.getByText(/An earlier wallet request is unresolved/).count());ok(released,'Unchanged on-chain sequence lets the user explicitly release a lost request');
+await p.getByRole('button',{name:'Release this request'}).click();
+await p.getByText(/Not released/).waitFor({timeout:30000});ok(await sign().isDisabled(),'An unchanged account sequence alone does not release an uncertain request');
+await p.getByLabel(/I closed or rejected this request/).check();await p.getByRole('button',{name:'Release this request'}).click();
+await p.waitForFunction(()=>!/An earlier wallet request is unresolved/.test(document.body.innerText),null,{timeout:30000});ok(true,'Explicit user confirmation releases it and is recorded as an attestation');
+ok(await p.evaluate(()=>/ATTESTATION/.test(JSON.parse(localStorage.getItem('motive.attempts.v1'))[0].note)),'Release is recorded as an attestation, not as proof');
 // disconnect
 await p.getByRole('button',{name:/Disconnect on this page/}).click();ok(await p.getByRole('button',{name:'Connect Adena'}).count()>0&&await sign().isDisabled(),'Disconnect disables signing until reconnected');
+// persistence failure blocks authorization
+{const c2=await b.newContext();await c2.addInitScript(()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(String(k).startsWith('motive.attempts'))throw new Error('quota');return o.call(this,k,v)}});
+ const q=await c2.newPage();await q.goto(base+'/compose');await q.getByLabel('Signer address').fill(S);await q.getByLabel(/Wrap amount/).fill('1000');await q.getByRole('button',{name:/Review|Check/}).first().click();
+ await q.getByText(/blocking local storage/).waitFor({timeout:30000});ok(true,'Storage failure is announced and signing is disabled rather than silently unprotected');await c2.close();}
 // full-intent handoff
 await p.goto(base+'/compose');await p.getByRole('button',{name:/Register a Dokimi experiment/}).click();
 await p.getByLabel('Signer address').fill('g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er');await p.getByLabel(/Wrap amount/).fill('1000');

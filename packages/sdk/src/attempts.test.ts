@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {authorizeWithAttempt, blockingAttempt, loadAttempts, updateAttempt, abandonAttempt, type KV} from './attempts.ts';
+import {withAuthorizationLock, storageWorks, authorizeWithAttempt, blockingAttempt, loadAttempts, updateAttempt, abandonAttempt, type KV} from './attempts.ts';
 import {decodeHandoff, encodeHandoff, type ReviewedTx} from './wallet.ts';
 const mem = (): KV => { const m = new Map<string, string>(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v)}; };
 const S = 'g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er';
@@ -28,9 +28,9 @@ describe('wallet attempts', () => {
     const a = loadAttempts(store)[0]!;
     const acct = (seq: string) => (async () => new Response(JSON.stringify({result: {response: {ResponseBase: {Error: null, Data: btoa(JSON.stringify({BaseAccount: {address: S, coins: '1ugnot', account_number: '1', sequence: seq}}))}}}}))) as unknown as typeof fetch;
     const status = (inner: typeof fetch): typeof fetch => (async (u: string, o?: unknown) => String(u).includes('/status') ? new Response(JSON.stringify({result: {node_info: {network: 'onyx-1'}, sync_info: {latest_block_height: '5', catching_up: false}}})) : inner(u as never, o as never)) as never;
-    const moved = await abandonAttempt(store, a, status(acct('5')));
+    const moved = await abandonAttempt(store, a, {}, status(acct('5')));
     expect(moved.ok).toBe(false);
-    const nos = await abandonAttempt(store, {...a, sequence: undefined});
+    const nos = await abandonAttempt(store, {...a, sequence: undefined}, {attest: true});
     expect(nos.ok).toBe(false);
   });
 });
@@ -42,5 +42,43 @@ describe('handoff preserves the reviewed intent', () => {
   it('rejects bad order, bad network and oversize experiment', () => {
     const enc = (v: unknown) => '#handoff=' + btoa(JSON.stringify(v)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     for (const bad of [{order: ['wrap', 'wrap']}, {order: ['x']}, {network: 'gnoland1'}, {experiment: {title: 'a\u0000'}}, {experiment: {Bad: 'x'}}]) expect(decodeHandoff(enc({signer: S, wrap: '1000', ...bad}))).toBeUndefined();
+  });
+});
+
+describe('hardening', () => {
+  const statusAt = (h: string, seq: string): typeof fetch => (async (u: string) => String(u).includes('/status') ? new Response(JSON.stringify({result: {node_info: {network: 'onyx-1'}, sync_info: {latest_block_height: h, catching_up: false}}})) : new Response(JSON.stringify({result: {response: {ResponseBase: {Error: null, Data: btoa(JSON.stringify({BaseAccount: {address: S, coins: '1ugnot', account_number: '1', sequence: seq}}))}}}}))) as never;
+  it('refuses to ask the wallet when storage does not persist', async () => {
+    const broken: KV = {getItem: () => null, setItem: () => {}};
+    expect(storageWorks(broken)).toBe(false);
+    let calls = 0; const r = await authorizeWithAttempt(broken, input, async () => { calls++; return {ok: true, hash: 'h'}; });
+    expect(r.ok).toBe(false); expect(calls).toBe(0);
+    const throwing: KV = {getItem: () => null, setItem: () => { throw new Error('quota'); }};
+    expect((await authorizeWithAttempt(throwing, input, async () => ({ok: true, hash: 'h'}))).ok).toBe(false);
+  });
+  it('an unchanged sequence alone does not release; deadline or attestation does', async () => {
+    const store = mem(); await authorizeWithAttempt(store, {...input, deadline: '100'}, async () => ({ok: false, code: 'interrupted', reason: 'x'}));
+    const a = loadAttempts(store)[0]!;
+    expect((await abandonAttempt(store, a, {}, statusAt('50', '4'))).ok).toBe(false);
+    expect(blockingAttempt(store, S)).toBeTruthy();
+    expect((await abandonAttempt(store, a, {}, statusAt('101', '4'))).ok).toBe(true);
+    expect(blockingAttempt(store, S)).toBeUndefined();
+    const s2 = mem(); await authorizeWithAttempt(s2, input, async () => ({ok: false, code: 'interrupted', reason: 'x'}));
+    const b = loadAttempts(s2)[0]!;
+    expect((await abandonAttempt(s2, b, {}, statusAt('500', '4'))).ok).toBe(false);
+    expect((await abandonAttempt(s2, b, {attest: true}, statusAt('500', '4'))).ok).toBe(true);
+    expect(loadAttempts(s2)[0]!.note).toMatch(/ATTESTATION/);
+  });
+  it('a mismatching hash keeps the block', async () => {
+    const store = mem(); await authorizeWithAttempt(store, input, async () => ({ok: true, hash: 'abc'}));
+    updateAttempt(store, loadAttempts(store)[0]!.id, {state: 'mismatch', hash: 'zzz'});
+    expect(blockingAttempt(store, S)).toBeTruthy();
+  });
+  it('cross-tab lock: second holder is refused; missing Web Locks fails closed', async () => {
+    let held = false;
+    const locks = {request: async (_n: string, _o: {ifAvailable: boolean}, cb: (l: unknown) => Promise<unknown>) => { if (held) return cb(null); held = true; try { return await cb({}); } finally { held = false; } }};
+    let inner: unknown;
+    const outer = await withAuthorizationLock(async () => { inner = await withAuthorizationLock(async () => 1, locks as never); return 2; }, locks as never);
+    expect(outer.ok).toBe(true); expect((inner as {ok: boolean}).ok).toBe(false);
+    expect((await withAuthorizationLock(async () => 1, undefined as never)).ok).toBe(false);
   });
 });
