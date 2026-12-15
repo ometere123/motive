@@ -75,3 +75,19 @@ describe('recipe parity between CLI and SDK (E21)', () => {
     expect((await cli('recipe', '--file', write('u.json', unapproved), '--signer', signer, '--params', write('p.json', values))).code).toBe(1);
   });
 });
+
+describe('execute safety (offline refusals)', () => {
+  it('refuses a missing/incorrect approval hash, bad key names and foreign RPCs before any signing', async () => {
+    const {execute} = await import('./execute.ts');
+    const {readFileSync} = await import('node:fs');
+    const review = JSON.parse(readFileSync(new URL('../../../evidence/cli/run1/review.json', import.meta.url), 'utf8'));
+    const deployment = JSON.parse(readFileSync(new URL('../../../deployment/canonical.json', import.meta.url), 'utf8'));
+    const calls: string[][] = [];
+    const run = (_c: string, a: string[]) => { calls.push(a); return {status: 0, stdout: '', stderr: ''}; };
+    await expect(execute({review, deployment, key: 'k', approve: 'x', run})).rejects.toThrow(/64-hex/);
+    await expect(execute({review, deployment, key: 'k', approve: '0'.repeat(64), run})).rejects.toThrow(/does not match/);
+    await expect(execute({review, deployment, key: '../evil', approve: review.sha256, run})).rejects.toThrow(/Invalid key name/);
+    await expect(execute({review, deployment, key: 'k', approve: review.sha256, run, rpc: 'https://evil.example'})).rejects.toThrow(/official Onyx RPC/);
+    expect(calls.length).toBe(0);
+  });
+});

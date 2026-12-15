@@ -19,7 +19,10 @@ export const usage = `motive <command> [options]
   deployment --file <canonical.json> --network <n>
   registry --file <canonical.json> [--start <n>]   list registry apps (digest- and publisher-verified)
   recipe --file <recipe.json> --signer <g1...> --params <values.json>   build the same unsigned intent/handoff the app builds
-Read-only: this tool never holds keys, signs or broadcasts.`;
+review/execute are the only commands that can sign (see below). Everything else is read-only.
+  review --deployment <canonical.json> --intent <intent.json> --out <review.json>   fresh Onyx review (nothing is signed)
+  execute --deployment <canonical.json> --review <review.json> --approve <review sha256> --key <gnokey key name> [--home <keyring dir>] [--password-env <ENV_VAR_NAME>] [--out <receipt.json>]
+Signing is delegated to your own gnokey keyring and key name; MOTIVE never stores keys. Onyx testnet only.`;
 
 export type IO = {out: (s: string) => void; err: (s: string) => void};
 const spec: Record<string, {flags: string[]; positional?: boolean; network?: boolean}> = {
@@ -34,8 +37,10 @@ const spec: Record<string, {flags: string[]; positional?: boolean; network?: boo
   verify: {flags: ['--plan', '--decoded', '--observation']},
   'compare-decoded': {flags: ['--expected', '--actual', '--signer']},
   deployment: {flags: ['--file', '--network'], network: true},
-  registry: {flags: ['--file', '--start']},
+  registry: {flags: ['--file', '--start', '--recipe', '--version', '--out']},
   recipe: {flags: ['--file', '--signer', '--params']},
+  review: {flags: ['--deployment', '--intent', '--out']},
+  execute: {flags: ['--deployment', '--review', '--approve', '--key', '--home', '--password-env', '--out']},
 };
 async function readBounded(path: string, max = 1_048_576): Promise<string> {
   const meta = await stat(path);
@@ -95,19 +100,45 @@ export async function run(argv: string[], io: IO = {out: console.log, err: conso
         const d = loadDeployment(await readJson(o['--file']), network);
         json({network: d.network, owner: d.owner, paths: d.paths, sourceDigests: d.sourceDigests, scope: 'public configuration check; activation on chain is not verified'}); return 0;
       }
+      case 'review': {
+        need('--deployment', '--intent', '--out');
+        const {makeReview} = await import('./execute.js');
+        const r = await makeReview(await readJson(o['--intent']), await readJson(o['--deployment']));
+        await writeFile(o['--out'], JSON.stringify(r, null, 2)); json({reviewSha256: r.sha256, maxCost: r.maxCost, sequence: r.sequence, messages: r.tx.msg.length, next: 'Read the review file, then run execute with --approve <sha256>. Nothing was signed.'}); return 0;
+      }
+      case 'execute': {
+        need('--deployment', '--review', '--approve', '--key');
+        const {execute} = await import('./execute.js');
+        const r = await execute({review: await readJson(o['--review']), deployment: await readJson(o['--deployment']), approve: o['--approve'], key: o['--key'], home: o['--home'], passwordFromStdin: o['--password-env'] ? (process.env[o['--password-env']] ?? (() => { throw new Error('Named password variable is not set'); })()) : undefined});
+        if (o['--out']) await writeFile(o['--out'], JSON.stringify(r, null, 2));
+        json(r); return r.status === 'confirmed' ? 0 : 3;
+      }
       case 'recipe': {
         need('--file', '--signer', '--params');
         const plan = importRecipe(await readBounded(o['--file'], 65536));
         if (!plan.ok) throw new Error(plan.reason);
         const r = plan.intent(await readJson(o['--params']), o['--signer']);
         if (!r.ok) throw new Error(r.reason);
-        json({title: plan.title, handoff: r.handoff, link: encodeHandoff(r.handoff, 'https://motive.invalid'), scope: 'unsigned intent only; review and signing happen in the app and your wallet'}); return 0;
+        const h = r.handoff;
+        json({title: plan.title, handoff: h, intent: {network: 'onyx-1', signer: h.signer, wrap: h.wrap, ...(h.recipient ? {payment: {recipient: h.recipient, amount: h.amount}} : {}), ...(h.reserve ? {reserve: h.reserve} : {}), ...(h.team ? {team: h.team} : {})}, link: encodeHandoff(r.handoff, 'https://motive.invalid'), scope: 'unsigned intent only; review and signing happen in the app and your wallet'}); return 0;
       }
       case 'registry': {
         need('--file');
         const d = loadDeployment(await readJson(o['--file']), 'onyx-1');
         const start = Number(o['--start'] ?? '0');
         if (!Number.isInteger(start) || start < 0 || start > 100000) throw new Error('Invalid --start');
+        if (o['--recipe']) {
+          const {registryHistory} = await import('@motive-gno/sdk');
+          const want = Number(o['--version'] ?? '1');
+          for (let at = 0; at < 200; at += 5) {
+            const h = await registryHistory(at, d);
+            const row = h.rows.find(r => r.kind === 'recipe' && r.id === o['--recipe'] && r.version === want && r.valid && r.recipe);
+            if (row?.deprecated) throw new Error('That recipe version is deprecated');
+            if (row?.recipe) { if (o['--out']) await writeFile(o['--out'], JSON.stringify(row.recipe, null, 2)); json({recipe: row.recipe, publisher: row.publisher, version: row.version, scope: 'version-pinned registry recipe; digest and publisher verified'}); return 0; }
+            if (at + 5 >= h.total) break;
+          }
+          throw new Error('Recipe version not found in the registry');
+        }
         const page = await registryPage(start, d);
         json({network: 'onyx-1', registry: d.paths.registry, start, total: page.total, apps: page.apps, scope: 'entries whose digest, publisher identity and schema were verified; publication does not grant execution authority'}); return 0;
       }

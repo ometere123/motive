@@ -1,0 +1,14 @@
+{
+  "status": "confirmed",
+  "reviewSha256": "d10d3fc7209e3b781d283b98aa01575c9b9b2817eab07f07236450fea4ccd986",
+  "signer": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+  "hash": "k4UnKDAgIb3AB88Noy+0lDMpvVB2q85NYohsR6QsVTA=",
+  "height": "1880576",
+  "index": 0,
+  "nodeReportedResult": "success",
+  "signedMatchesReview": true,
+  "fee": "exact",
+  "detail": "Decoded fields match; chain, signature, inclusion and outcome remain unverified",
+  "observedAt": "2026-12-15T15:36:11.292Z",
+  "limitation": "Node-reported block data only; block and results may be served by different nodes. Inclusion proof, signature, reviewed messages and intended outcome are not verified."
+}

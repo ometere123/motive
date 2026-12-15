@@ -18,7 +18,8 @@ export function Proof({network}:{network:Network}){
    const r=await observeTransaction('onyx-1',item.height,item.hash);
    const ok=r.nodeReportedResult===item.expected;
    const intended=(item as {intended?:unknown}).intended;
-   const v=intended?verifyDecodedAgainstIntent(r.transactionBase64,intended,dep?.owner??''):null;
+   const m0=(intended as {msg?:{caller?:string;from_address?:string}[]}|undefined)?.msg?.[0];const who=m0?.caller??m0?.from_address??dep?.owner??'';
+   const v=intended?verifyDecodedAgainstIntent(r.transactionBase64,intended,who,item.id==='adena-wallet-execution'?'at-most':'exact'):null;
    const decoded=v?v.decoded:(()=>{try{return decodeTransaction(r.transactionBase64)}catch{return null}})();
    const intent=v?(v.matches?'Decoded messages, order, fee and memo equal the plan MOTIVE authorized.':`Decoded transaction differs from the authorized plan: ${v.reason}`):'No message plan recorded for this item (package upload).';
    const good=ok&&(!v||v.matches);

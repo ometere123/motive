@@ -51,7 +51,7 @@ export async function reconcileAttempt(store: KV, a: Attempt, hash: string, fetc
   try {
     const height = await findTransactionHeight(a.network, hash, fetcher);
     const o = await observeTransaction(a.network, height, hash, fetcher);
-    const v = verifyDecodedAgainstIntent(o.transactionBase64, a.tx, a.signer, 'at-most');
+    const v = verifyDecodedAgainstIntent(o.transactionBase64, {msg: a.tx.msg, fee: a.tx.fee, memo: a.tx.memo}, a.signer, 'at-most');
     if (!v.matches) { updateAttempt(store, a.id, {state: 'mismatch', hash, height, note: v.reason}); return {ok: false, reason: `On-chain transaction differs from the reviewed plan: ${v.reason}`, height}; }
     updateAttempt(store, a.id, {state: 'reconciled', hash, height, note: `Node reported ${o.nodeReportedResult}`});
     return {ok: true, reason: `Included at height ${height}; signed messages match the reviewed plan; node-reported result: ${o.nodeReportedResult}.`, height, result: o.nodeReportedResult as 'success' | 'failure'};
