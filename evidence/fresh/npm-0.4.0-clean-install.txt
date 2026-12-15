@@ -1,0 +1,7 @@
+# npm 0.4.0 registry verification, 2026-12-15 (clean temp directory outside the monorepo)
+@motive-gno/schema@0.4.0 dist.integrity = 'sha512-AglNaOUfKLcXFBqV2SgHn8agZ8MNECMC9uCp8if5FrDF+HM0RCn36+1yN9j/98NZUwFoSqoe177712DfhtDKWA==' license = 'MIT' 
+@motive-gno/sdk@0.4.0 dist.integrity = 'sha512-Zi8STH+GCe+i2n1BuDNkkKEYOmiApym/8bqmx6e9Aa+hmMbhJskpzhfk2u0Kidt8kZMqGnlGfGU0spY7TVprOA==' license = 'MIT' 
+@motive-gno/cli@0.4.0 dist.integrity = 'sha512-Mnksr9PYnFVXfRhi4g1zfczwNxJj7CTOJ6g5ymY6CNFR6Lrl5O8E8gkucLzrSVAh7VwT3hXF0Eb4M8RetnPfFw==' license = 'MIT' 
+@motive-gno/create-app@0.4.0 dist.integrity = 'sha512-8PAwFViZc6LqsbEFyYk3hL7HU8yMtBmNQMLVTkvwCzJXGhskgod8VDzGvK3F9/Vf/drLyV4fJnjU6aamEwwexg==' license = 'MIT' 
+install of all four: ok; bins: motive, create-app; 'motive doctor --network onyx-1' returned live status; 'motive' usage lists review and execute; SDK exports connectAdena, authorizeWithAttempt, reconcileAttempt, deprecationTx, decodeHandoff;
+'create-app demo-app --id demo-app --publisher g15wf2d4... --realm gno.land/r/gnoland/wugnot' created 6 files, depends on @motive-gno/sdk ^0.4.0, npm install ok, 'npm run validate' printed 'Schema valid' twice.
