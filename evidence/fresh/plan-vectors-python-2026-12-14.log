@@ -1,0 +1,9 @@
+PASS baseline 1fa11bbabec64289
+PASS different-fee 340a9d2b23c68de6
+PASS different-network d0191b35d15e6bd1
+PASS different-signer 489ba6518dc6194d
+PASS unicode-memo 1c8cc4160b39cd89
+PASS two-actions-order-a 4b0bfcee7fe1f8d1
+PASS two-actions-order-b 2fe4fc006aab75bb
+PASS large-amount e5fbbeff285b78bc
+PASS every vector has a distinct digest (network, signer, fee, order and content all bind)

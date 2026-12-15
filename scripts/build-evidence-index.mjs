@@ -17,6 +17,10 @@ const meta={
  'baseline-sequential-send':['Baseline: payment as its own transaction','success','E24 baseline. The same kind of send without an atomic guard; it committed on its own.'],
  'recipe-publish-wrap-and-pay':['Registry: recipe published (wrap-and-pay v1)','success','A reusable recipe published by its author. It names reviewed adapters only and grants no authority.'],
  'registry-fork-wrap-review':['Registry: fork with parent digest','success','A fork published under a new ID, binding the digest of its parent version on-chain.'],
+ 'eq-atomic-failing':['Equivalent operations, ATOMIC: deposit + send + wrong final guard','failure','E24 equivalent comparison. The same deposit and send as the sequential run, in one transaction; the wrong final guard reverted both.'],
+ 'eq-seq-1-deposit':['Equivalent operations, SEQUENTIAL 1/3: deposit','success','E24 equivalent comparison. The deposit committed on its own.'],
+ 'eq-seq-2-send':['Equivalent operations, SEQUENTIAL 2/3: send','success','E24 equivalent comparison. The send committed on its own.'],
+ 'eq-seq-3-assert':['Equivalent operations, SEQUENTIAL 3/3: the same wrong assertion','failure','E24 equivalent comparison. The assertion failed, but the earlier deposit and send stay committed: nothing was reverted.'],
  'baseline-sequential-assert':['Baseline: balance assertion as a separate transaction','failure','E24 baseline. The assertion failed, but the earlier separate send stays committed: nothing was reverted.'],
 };
 const items=[];

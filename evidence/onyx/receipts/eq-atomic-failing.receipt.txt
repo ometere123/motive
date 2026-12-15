@@ -1,0 +1,6 @@
+Signed by the demo publisher g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr via scripts/onyx-send-unsigned.mjs (fee paid by that account, not the release wallet)
+GAS USED:   26054219
+HEIGHT:     1880617
+TX HASH:    JkVFu1VHimsoL6qqLihUWsh+Tkv/ljDrafjtQYBJXK0=
+msg:5,success:false,log:--= Error =--
+Data: errors.FmtError{format:"native balance mismatch", args:[]interface {}(nil)}

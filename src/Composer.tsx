@@ -112,6 +112,7 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
         <dt>Approval scope</dt><dd>This transaction only, signer {review.intent.signer}, account sequence {review.sequence}, until the deadline above. No token approval is granted.</dd>
         <dt>Preflight</dt><dd>Reads made near block {review.observed.height} (node observation). No simulation was run by this page; any wallet or node dry-run is a preview and not a receipt. The real outcome is known only after commit.</dd></dl>
       <p>Single Onyx transaction · on-chain checks. The wrap uses exactly {review.intent.wrap} ugnot. Minimum retained native balance {review.intent.reserve??'0'} ugnot.</p>
+      <Conditions msgs={review.tx.msg as never}/>
       <ol>{review.tx.msg.map((m,i)=><li key={i}>{'func' in m?m.func+' · '+m.args.join(' → '):'Send '+m.amount+' to '+m.to_address}</li>)}</ol>
       <details><summary>Exact unsigned transaction</summary><pre className="render">{JSON.stringify(review.tx,null,2)}</pre></details>
       <small>Account {review.account} · sequence {review.sequence}<br/>Review SHA-256 · {review.sha256}</small>
@@ -126,4 +127,17 @@ export function Composer({network,entry}:{network:Network,entry?:'wrap'|'experim
       <p role="status">{walletMsg}</p>
     </article>}
   </section>;
+}
+
+type GM={'@type':string;func?:string;args?:string[]};
+const label:Record<string,string>={AssertDeadline:'Deadline',AssertNativeExact:'Native GNOT balance',AssertWugnotExact:'WUGNOT balance',AssertNativeAtLeast:'Minimum native balance'};
+/** Explicit condition cards derived only from the guard messages inside the reviewed transaction: what must be true at the start and at the end, or everything reverts. */
+function Conditions({msgs}:{msgs:GM[]}){
+  const g=msgs.filter(m=>m.func?.startsWith('Assert'));
+  const seen:Record<string,number>={};const total:Record<string,number>={};g.forEach(m=>{total[m.func!]=(total[m.func!]??0)+1});
+  return <section aria-label="Conditions" className="stack"><strong>Conditions that must hold</strong><div className="cards">
+    {g.map((m,i)=>{const k=m.func!;const n=seen[k]=(seen[k]??0)+1;const when=k==='AssertDeadline'?'Before commit':total[k]===1?'At the end':n===1?'At the start':'At the end (required)';
+      const a=m.args??[];const body=k==='AssertDeadline'?`Block height must not pass ${a[1]}.`:`${label[k]??k} of ${(a[1]??'').slice(0,12)}… must be exactly ${a[2]}${k==='AssertNativeAtLeast'?' or more':''}.`;
+      return <div key={i} className="card"><small>{when}</small><p>{body}</p></div>})}
+    <div className="card"><small>If any condition fails</small><p>The whole transaction reverts. Fees may still be charged.</p></div></div></section>;
 }

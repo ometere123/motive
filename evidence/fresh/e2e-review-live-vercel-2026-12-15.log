@@ -1,0 +1,7 @@
+PASS Form shows the approval policy field (E01)
+PASS Atomic label limited to one transaction; no rollback promise (E06)
+PASS Enforcement tier displayed (E09)
+PASS Approval scope, signer and no-allowance displayed (E09)
+PASS Preflight provenance states height, no simulation and not a receipt (E11)
+PASS Review panel makes no confirmation claim (E23)
+PASS Review shows maximum debit

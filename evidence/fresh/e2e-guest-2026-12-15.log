@@ -1,0 +1,9 @@
+PASS Home loads without a wallet
+PASS Discovery lists live packages for a guest
+PASS Unfamiliar realm renders as untrusted content with original link (D05)
+PASS Unfamiliar realm writes are not enabled by discovery (D05)
+PASS Guest can open the receipt reconciliation form
+PASS Unknown hash is reported as not found, never as confirmed (E23)
+PASS Address-only view is labelled and cannot sign
+PASS Switching network clears realm detail and discovery results (U02)
+PASS Mainnet context is labelled

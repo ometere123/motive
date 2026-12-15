@@ -122,3 +122,7 @@ textarea{min-height:110px}input[type=file]{padding:10px}input[type=checkbox],inp
 .network label{display:none}.network-status{font-size:.68rem}
 .simple{max-width:940px}.simple .empty,.simple .proof-list>*{margin-top:16px}.simple .primary{margin-top:16px}
 p,li,dd,small,h1,h2,h3,label{overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.6rem}
+.cards .card{border:2px solid var(--ink);border-radius:10px;padding:.55rem .7rem;background:var(--paper);min-width:0}
+.cards .card small{display:block;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.cards .card p{margin:.2rem 0 0}

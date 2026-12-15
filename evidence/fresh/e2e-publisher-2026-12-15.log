@@ -1,0 +1,3 @@
+PASS Publisher summary shows counts and the no-endorsement note
+PASS List is filtered to that publisher
+PASS Invalid address is refused

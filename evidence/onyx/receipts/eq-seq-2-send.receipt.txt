@@ -1,0 +1,5 @@
+Signed by the demo publisher g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr via scripts/onyx-send-unsigned.mjs (fee paid by that account, not the release wallet)
+OK!
+GAS USED:   932995
+HEIGHT:     1880619
+TX HASH:    pv9KvnWMdboGIdtYDOZBT+qzOH9ixAPqqJ2JuB6t4VY=

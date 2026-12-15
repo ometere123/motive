@@ -3,9 +3,9 @@
 Last checkpoint: see `git log -1`. Branch `main` of public repo `ometere123/motive`; author and maintainer PAPITO.
 
 ## Done and verified this session
-- npm workspaces: `@motive-gno/schema|sdk|cli|create-app` 0.1.0 **published** (public, MIT; 0.1.1 carries PAPITO author metadata) and re-tested from the registry in a clean directory: `evidence/fresh/npm-registry-clean-install-2026-12-14.log`. App, CLI and SDK share one engine.
+- npm workspaces: `@motive-gno/schema|sdk|cli|create-app` 0.1.0 **published** (public, MIT; 0.1.1 carries PAPITO author metadata) and re-tested from the registry in a clean directory: `evidence/fresh/npm-registry-clean-install-0.2.0.log`. App, CLI and SDK share one engine.
 - Fail-closed deployment loader (`loadDeployment`), protected plan composition/verification (`plan.ts`), unit tests (`npm test`), `npm run verify` (works without GitHub Actions), free-runner CI, manual `release-packages` workflow.
-- Pinned Gno toolchain built; native local checks pass (`evidence/fresh/native-local-2026-12-14.log`, plus `verify-owner-packages-local.sh` with a fixture owner). Mocked-RPC browser regression passes (emulation only).
+- Pinned Gno toolchain built; native local checks pass (`evidence/fresh/local-suite-2026-12-14b.log`, plus `verify-owner-packages-local.sh` with a fixture owner). Mocked-RPC browser regression passes (emulation only).
 
 ## Real blockers
 1. **Adena/real-device wallet tests (F08, U08)**: need an actual wallet on a device; adapter is unit-tested with a labeled mock.

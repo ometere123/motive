@@ -4,7 +4,7 @@
 import {readFileSync, writeFileSync, mkdtempSync} from 'node:fs';import {spawnSync} from 'node:child_process';import {tmpdir,homedir} from 'node:os';import {join} from 'node:path';
 const [file,key]=process.argv.slice(2);const RPC='https://rpc.onyx.testnets.gno.land';
 const tx=JSON.parse(readFileSync(file,"utf8"));
-const signer=tx.msg[0].caller;
+const signer=tx.msg[0].caller??tx.msg[0].from_address;
 const abci=async(p,d)=>{const u=new URL(RPC+'/abci_query');u.searchParams.set('path',JSON.stringify(p));u.searchParams.set('data','0x'+Buffer.from(d).toString('hex'));return Buffer.from((await (await fetch(u)).json()).result.response.ResponseBase.Data??'','base64').toString()};
 const acct=JSON.parse(await abci('auth/accounts/'+signer,'')).BaseAccount;
 const dir=mkdtempSync(join(tmpdir(),'pub-'));const p=join(dir,'tx.json');writeFileSync(p,JSON.stringify(tx));

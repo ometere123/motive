@@ -1,0 +1,5 @@
+PASS Malformed workspace is rejected
+PASS Imported app persists across reload
+PASS Permissions view states no signing/key custody
+PASS Export round-trips the imported workspace
+PASS Export contains no secrets

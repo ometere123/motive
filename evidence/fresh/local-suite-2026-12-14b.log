@@ -1,0 +1,58 @@
+=== verify-local e8ea144 2026-12-14T22:00:59Z
+indirect: TX HASH:    mWs09zvwFJlIykSQaV9I9ruq7QG370P47bft1RyqdeA=
+fail: TX HASH:    hWSIHLMp+GL0e6s9xFutUT2zzh101L4qz9lgKx6j7p0=
+success: TX HASH:    N+k2GkKl1hbHkLkWF60iytWT1UpXTCHK8MatjpONQJM=
+PASS: intermediary rejected; final failure rolled back the preceding mutation; corrected transaction committed. Local fixtures only.
+bank-fail: TX HASH:    4i+tGvxtzAUSeaiYY4ZPB2T6taQ7C6m3nnMQqw99ujU=
+bank-success: TX HASH:    eA3HCgPjJpdaoBto+PhTWtf9jMsrHe7X817umAlQojI=
+PASS: native send rolled back and corrected native send committed. Local fixtures only.
+PASS: local registry v1/v2 immutability, duplicate and digest rejection, owner-only deprecation. Prototype only.
+exit=0
+=== verify-registry-local e8ea144 2026-12-14T22:01:09Z
+PASS: local registry identity, immutable v1/v2, duplicate and digest rejection, owner deprecation, parent digest and fork provenance.
+GAS USED:   3647005
+TOTAL TX COST:  233500ugnot
+TX HASH:    Yad2WFA0sKd5m1biaZcxE3KGtMPIuLkPzHLtJttO8t0=
+GAS USED:   3670391
+TOTAL TX COST:  233500ugnot
+TX HASH:    gkoTbssSV64ZkWaE/qpgtX9g/AyOeRFvLP7sggMXCjI=
+PASS: live dev registry page returned two claimed copies. Only the matching signing identity was admitted by the host decoder.
+exit=0
+=== verify-wugnot-local e8ea144 2026-12-14T22:01:17Z
+expired: TX HASH:    +SnshJE5jlK6qXbV3R9+tKMXZWnyXN3UTHRpsMUjha0=
+GAS USED:   1179525
+signer: TX HASH:    jPCvBHOjcd7CZCkRjZHqoD6l7fc1lHISP5KDRBLbXlw=
+GAS USED:   1176808
+invalid: TX HASH:    j6zXF3dUUkGEfR0jjDERT5E7sO2hU9+GPYRbMskGwZw=
+GAS USED:   1328902
+negative: TX HASH:    FYeFe+wwxFjZAz3n13T+/yqWknNX70yN2G3S8fONvS4=
+GAS USED:   6022318
+attached: TX HASH:    Tmsd6AII2/FMkfVqOcfA0mupjNuS0lXsD6Q9u6KXutg=
+GAS USED:   1785063
+intermediary: TX HASH:    gTR/lpud1kS5cOT93nMYop9rlnYgdVu7byxyzuRmc4U=
+GAS USED:   2019258
+fail: TX HASH:    l2prODgE6T/5lbrEahBu8zrRbbaZiP785HxdlEN0MBM=
+GAS USED:   17517156
+success: TX HASH:    iUzc3DTmKF+d0fOwPYjVScfTwNlcDJ5s50KIUmsKN2E=
+GAS USED:   17514151
+STORAGE FEE:    104300ugnot
+TOTAL TX COST:  129300ugnot
+PASS: local upstream WUGNOT deposit rollback and success, and expired deadline. Not public-chain execution.
+composition-fail: TX HASH:    D0ved6gBFRY57v51y/8y+UGgyTDUzx9tYUx2MFqFbm0=
+GAS USED:   28190235
+composition-success: TX HASH:    PVkcIt1Vb6GFAcqn6R4I44jGHDe1fZ7VQTdsm6m/FjM=
+GAS USED:   28187230
+PASS: local WUGNOT and native transfer composition rolls back and commits as a single transaction.
+exit=0
+=== verify-dokimi-local e8ea144 2026-12-14T22:01:27Z
+fail: TX HASH:    EwdaXe0ry4Q4QPnSSzDF7vZAn6GpE5LTcrFn3RCC8c4=
+GAS USED:   25403668
+success: TX HASH:    2uPwRjTSm6HBLVd4emIbrMJ8UV2gKoh7I4bTh29Nk20=
+GAS USED:   25400663
+STORAGE FEE:    622200ugnot
+TOTAL TX COST:  657200ugnot
+PASS: pinned local Dokimi registration and WUGNOT deposit revert and commit together. No public write.
+exit=0
+=== verify-owner-packages-local e8ea144 2026-12-14T22:01:34Z
+Prepare address-specific source bundle first.
+exit=0

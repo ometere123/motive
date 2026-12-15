@@ -1084,6 +1084,185 @@
    "summary": "Recipe imported from the registry, parameters changed, fresh review approved by its SHA-256, signed with a local gnokey key, broadcast by the CLI and reconciled against the reviewed plan, with no web frontend.",
    "height": "1880576",
    "hash": "k4UnKDAgIb3AB88Noy+0lDMpvVB2q85NYohsR6QsVTA="
+  },
+  {
+   "id": "eq-atomic-failing",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertDeadline",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "1880674"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "5600"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "355200"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/gnoland/wugnot",
+      "func": "Deposit",
+      "args": [],
+      "send": "1000ugnot",
+      "max_deposit": "1000000ugnot"
+     },
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+      "amount": "1000ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "356201"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     },
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertWugnotExact",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "6600"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "100000ugnot"
+    },
+    "memo": "motive equivalent-ops atomic (wrong final guard)"
+   },
+   "title": "Equivalent operations, ATOMIC: deposit + send + wrong final guard",
+   "expected": "failure",
+   "summary": "E24 equivalent comparison. The same deposit and send as the sequential run, in one transaction; the wrong final guard reverted both.",
+   "height": "1880617",
+   "hash": "JkVFu1VHimsoL6qqLihUWsh+Tkv/ljDrafjtQYBJXK0=",
+   "gasUsed": "26054219"
+  },
+  {
+   "id": "eq-seq-1-deposit",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/gnoland/wugnot",
+      "func": "Deposit",
+      "args": [],
+      "send": "1000ugnot",
+      "max_deposit": "1000000ugnot"
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "100000ugnot"
+    },
+    "memo": "motive equivalent-ops sequential 1/3 deposit"
+   },
+   "title": "Equivalent operations, SEQUENTIAL 1/3: deposit",
+   "expected": "success",
+   "summary": "E24 equivalent comparison. The deposit committed on its own.",
+   "height": "1880618",
+   "hash": "fZDPmmcK/xxSRO7AhwzG9OjasfqNdzShGnjSQoSCyyg=",
+   "gasUsed": "10072335"
+  },
+  {
+   "id": "eq-seq-2-send",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/bank.MsgSend",
+      "from_address": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "to_address": "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+      "amount": "1000ugnot"
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "100000ugnot"
+    },
+    "memo": "motive equivalent-ops sequential 2/3 send"
+   },
+   "title": "Equivalent operations, SEQUENTIAL 2/3: send",
+   "expected": "success",
+   "summary": "E24 equivalent comparison. The send committed on its own.",
+   "height": "1880619",
+   "hash": "pv9KvnWMdboGIdtYDOZBT+qzOH9ixAPqqJ2JuB6t4VY=",
+   "gasUsed": "932995"
+  },
+  {
+   "id": "eq-seq-3-assert",
+   "intended": {
+    "msg": [
+     {
+      "@type": "/vm.m_call",
+      "caller": "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+      "pkg_path": "gno.land/r/g1yu7fn0cwgxk0znyrp9gf3yhjn96dmwy9c8n6er/motive/outcomes/v1",
+      "func": "AssertNativeExact",
+      "args": [
+       "g15wf2d4qru6t6zu67ffs3f23dq809vw29s780dr",
+       "g1ydyd7ypxlw8cu6wkwcjhrts5d6w6t2vq0mdd4d",
+       "356201"
+      ],
+      "send": "",
+      "max_deposit": "1ugnot"
+     }
+    ],
+    "fee": {
+     "gas_wanted": "50000000",
+     "gas_fee": "100000ugnot"
+    },
+    "memo": "motive equivalent-ops sequential 3/3 wrong assertion"
+   },
+   "title": "Equivalent operations, SEQUENTIAL 3/3: the same wrong assertion",
+   "expected": "failure",
+   "summary": "E24 equivalent comparison. The assertion failed, but the earlier deposit and send stay committed: nothing was reverted.",
+   "height": "1880620",
+   "hash": "ICAgDxvlaZKuALCWbuhLiaUZJ7y/+SzDG7Wnr98R0rM=",
+   "gasUsed": "6345427"
   }
  ]
 }

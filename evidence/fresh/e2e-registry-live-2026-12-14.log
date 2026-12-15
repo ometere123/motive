@@ -1,0 +1,4 @@
+PASS registry app listed, opened and read live; # wrapped GNOT ($wugnot)  * **Decimals**: 0 * **Total supply | page errors: 0
+PASS Deprecate disabled until the publisher address is entered
+PASS Unsigned deprecation exported for the exact entry ["app","wugnot-wrap-review","2"]
+PASS Unsigned fork exported with parent id, version and digest

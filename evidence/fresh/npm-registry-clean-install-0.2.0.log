@@ -1,0 +1,8 @@
+cli ok
+--- create-app: scaffold, install, check
+Schema valid; publisher, adapters, state and execution are not verified.
+Schema valid; publisher, adapters, state and execution are not verified.
+create-app ok
+--- TypeScript declarations (strict, NodeNext)
+types ok
+PASS: packages verified in a clean directory

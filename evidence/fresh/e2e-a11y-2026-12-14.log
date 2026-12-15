@@ -1,0 +1,26 @@
+PASS /: keyboard reaches 10 distinct controls
+PASS /: every focused control has a visible indicator (0 without)
+PASS /apps: keyboard reaches 17 distinct controls
+PASS /apps: every focused control has a visible indicator (0 without)
+PASS /compose: keyboard reaches 14 distinct controls
+PASS /compose: every focused control has a visible indicator (0 without)
+PASS /activity: keyboard reaches 11 distinct controls
+PASS /activity: every focused control has a visible indicator (0 without)
+PASS /proof: keyboard reaches 13 distinct controls
+PASS /proof: every focused control has a visible indicator (0 without)
+PASS /account: keyboard reaches 11 distinct controls
+PASS /account: every focused control has a visible indicator (0 without)
+PASS Enter on a focused nav button opens the Proof screen
+PASS Reduced motion removes animations and transitions (0 offenders)
+PASS / @320px reflows without horizontal scrolling (overflow 0px)
+PASS /apps @320px reflows without horizontal scrolling (overflow 0px)
+PASS /compose @320px reflows without horizontal scrolling (overflow 0px)
+PASS /proof @320px reflows without horizontal scrolling (overflow 0px)
+PASS axe @320px zoom: no violations
+PASS / @640px reflows without horizontal scrolling (overflow 0px)
+PASS /apps @640px reflows without horizontal scrolling (overflow 0px)
+PASS /compose @640px reflows without horizontal scrolling (overflow 0px)
+PASS /proof @640px reflows without horizontal scrolling (overflow 0px)
+PASS axe @640px zoom: no violations
+PASS 200% text size: no horizontal overflow (0px)
+ALL PASS
